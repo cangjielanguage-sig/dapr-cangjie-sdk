@@ -1,4 +1,5 @@
 [dependencies]
+httpclient4cj = { git = "https://gitcode.com/Cangjie-TPC/httpclient4cj.git", output-type = "static" }
 
 [package]
   cjc-version = "0.53.4"
