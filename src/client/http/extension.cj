@@ -1,19 +1,20 @@
 package dapr_cangjie_sdk.client.http
 
-import std.io.*
-import net.http.*
 import encoding.json.*
 import serialization.serialization.*
-import std.collection.*
+import httpclient4cj.*
 
-extend HttpResponse {
-    public func readText(): String {
-        StringReader(this.body).readToEnd()
+extend Response {
+    public func getAs<T>(): T where T <: Serializable<T> {
+        this.getBody().getOrThrow().getAs<T>()
     }
-    public func readJson(): JsonValue {
-        JsonValue.fromStr(this.readText())
+}
+
+extend ResponseBody {
+    public func getJson(): JsonValue {
+        JsonValue.fromStr(this.getString())
     }
-    public func readAs<T>(): T where T <: Serializable<T> {
-        T.deserialize(DataModel.fromJson(this.readJson()))
+    public func getAs<T>(): T where T <: Serializable<T> {
+        T.deserialize(DataModel.fromJson(this.getJson()))
     }
 }

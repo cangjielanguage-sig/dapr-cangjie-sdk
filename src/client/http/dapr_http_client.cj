@@ -3,16 +3,16 @@ package dapr_cangjie_sdk.client.http
 import dapr_cangjie_sdk.client.*
 import dapr_cangjie_sdk.client.exception.*
 import std.collection.*
-import net.http.*
 import encoding.url.*
+import httpclient4cj.*
 
 public class DaprHttpClient <: DaprClient {
     public DaprHttpClient(
         let host: String,
-        let port: Int16
+        let port: Int32,
+        let httpClient: HttpClient
     ) {}
 
-    private let httpClient: Client = ClientBuilder().build()
 
     public func getSecret(
         storeName: String,
@@ -39,9 +39,11 @@ public class DaprHttpClient <: DaprClient {
 
         println(url)
 
-        let res = httpClient.get(url)
-        match (res.status) {
-            case 200 => res.readAs<HashMap<String, String>>()
+        let res = httpClient.newCall(
+            Request.builder().url(url).get().build()
+        ).execute()
+        match (res.getCode()) {
+            case 200 => res.getAs<HashMap<String, String>>()
             case 204 => throw DaprException(
                 "Secret not found"
             )
