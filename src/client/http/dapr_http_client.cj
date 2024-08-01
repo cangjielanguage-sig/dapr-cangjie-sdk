@@ -59,4 +59,50 @@ public class DaprHttpClient <: DaprClient {
             )
         }
     }
+
+    public func getBulkSecret(
+        storeName: String,
+        meta: Map<String, String>
+    ): Map<String, Map<String, String>> {
+        if (storeName == "") {
+            throw IllegalArgumentException("empty storeName")
+        }
+        var url = "http://${host}:${port}/v1.0/secrets/${storeName}/bulk"
+
+        let query = Form()
+        for ((k, v) in meta) {
+            query.add("metadata.${k}", v)
+        }
+
+        if (!meta.isEmpty()) {
+            url += "?${query.toEncodeString()}"
+        }
+
+        let res = httpClient.newCall(
+            Request.builder().url(url).get().build()
+        ).execute()
+        match (res.getCode()) {
+            case 200 =>
+                res.getAs<HashMap<
+                    String, HashMap<String, String>
+                >>() |> map { entry =>
+                    (entry as (String, Map<String, String>)).getOrThrow()
+                } |> collectHashMap
+            case 204 => throw DaprException(
+                "Secret not found"
+            )
+            case 400 => throw DaprException(
+                "Secret store is missing or misconfigured"
+            )
+            case 403 => throw DaprException(
+                "Access denied"
+            )
+            case 500 => throw DaprException(
+                "Failed to get secret or no secret stores defined"
+            )
+            case code => throw DaprException(
+                "Failed to access Dapr server with status: ${code}"
+            )
+        }
+    }
 }

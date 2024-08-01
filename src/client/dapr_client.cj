@@ -33,4 +33,28 @@ public interface DaprClient {
         meta: Map<String, String>
     ): Map<String, String>
 
+    /**
+     * Gets all the secrets in a secret store.
+     * 
+     * @param storeName The name of the secret store to get the secret from.
+     * @return A map containing the secret names as fields and a map of secret keys and values as the field value.
+     */
+    func getBulkSecret(
+        storeName: String
+    ): Map<String, Map<String, String>> {
+        getBulkSecret(storeName, EmptyMap<String, String>())
+    }
+
+    /**
+     * Gets all the secrets in a secret store.
+     * 
+     * @param storeName The name of the secret store to get the secret from.
+     * @param meta Optional metadata.
+     * @return A map containing the secret names as fields and a map of secret keys and values as the field value.
+     */
+    func getBulkSecret(
+        storeName: String,
+        meta: Map<String, String>
+    ): Map<String, Map<String, String>>
+
 }
