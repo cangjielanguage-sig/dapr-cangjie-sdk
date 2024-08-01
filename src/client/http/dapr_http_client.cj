@@ -37,8 +37,6 @@ public class DaprHttpClient <: DaprClient {
             url += "?${query.toEncodeString()}"
         }
 
-        println(url)
-
         let res = httpClient.newCall(
             Request.builder().url(url).get().build()
         ).execute()
