@@ -6,8 +6,6 @@ import std.unittest.testmacro.*
 import std.collection.*
 import httpclient4cj.*
 
-import encoding.url.*
-
 @Test
 class TestSecret {
     @TestCase
@@ -51,5 +49,54 @@ class TestSecret {
 
         let res = client.getSecret("teststore", "k1")
         @Assert(res["k1"], "v1")
+    }
+
+    @TestCase
+    func getSecret_returnMultipleSecret() {
+        let client = TestDaprHttpClientBuilder()
+            .ok()
+            .json("""
+            {
+                "k1": "v1",
+                "k2": "v2"
+            }
+            """)
+            .request{ req =>
+                @Assert(req.getUrl().queryForm.isEmpty())
+                @Assert(req.getUrl().path, "/v1.0/secrets/teststore/k1")
+            }
+            .build()
+
+        let res = client.getSecret("teststore", "k1")
+        @Assert(res["k1"], "v1")
+        @Assert(res["k2"], "v2")
+    }
+
+    @TestCase
+    func getSecret_withoutStore() {
+        let client = TestDaprHttpClientBuilder()
+            .request{ req =>
+                @Assert(req.getUrl().queryForm.isEmpty())
+                @Assert(req.getUrl().path, "/v1.0/secrets//k1")
+            }
+            .build()
+
+        @AssertThrows[IllegalArgumentException]({
+            client.getSecret("", "k1")
+        })
+    }
+
+    @TestCase
+    func getSecret_withoutKey() {
+        let client = TestDaprHttpClientBuilder()
+            .request{ req =>
+                @Assert(req.getUrl().queryForm.isEmpty())
+                @Assert(req.getUrl().path, "/v1.0/secrets/teststore/")
+            }
+            .build()
+
+        @AssertThrows[IllegalArgumentException]({
+            client.getSecret("teststore", "")
+        })
     }
 }
