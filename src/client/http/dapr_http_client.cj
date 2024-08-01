@@ -88,9 +88,6 @@ public class DaprHttpClient <: DaprClient {
                 >>() |> map { entry =>
                     (entry as (String, Map<String, String>)).getOrThrow()
                 } |> collectHashMap
-            case 204 => throw DaprException(
-                "Secret not found"
-            )
             case 400 => throw DaprException(
                 "Secret store is missing or misconfigured"
             )
