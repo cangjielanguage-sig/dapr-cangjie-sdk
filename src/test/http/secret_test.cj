@@ -99,4 +99,47 @@ class TestSecret {
             client.getSecret("teststore", "")
         })
     }
+
+    @TestCase
+    func getBulkSecret_validRequest() {
+         let client = TestDaprHttpClientBuilder()
+            .ok()
+            .json("""
+            {
+                "s1": {
+                    "k1": "v1"
+                },
+                "s2": {
+                    "k2": "v2"
+                }
+            }
+            """)
+            .request{ req =>
+                @Assert(req.getUrl().queryForm.get("metadata.m1"), "meta1")
+                @Assert(req.getUrl().queryForm.get("metadata.m2"), "meta2")
+                @Assert(req.getUrl().path, "/v1.0/secrets/teststore/bulk")
+            }
+            .build()
+
+        let res = client.getBulkSecret("teststore", HashMap<String, String>([
+            ("m1", "meta1"),
+            ("m2", "meta2")
+        ]))
+        @Assert(res["s1"]["k1"], "v1")       
+        @Assert(res["s2"]["k2"], "v2")       
+    }
+
+    @TestCase
+    func getBulkSecret_withoutStore() {
+        let client = TestDaprHttpClientBuilder()
+            .request{ req =>
+                @Assert(req.getUrl().queryForm.isEmpty())
+                @Assert(req.getUrl().path, "/v1.0/secrets//bulk")
+            }
+            .build()
+
+        @AssertThrows[IllegalArgumentException]({
+            client.getBulkSecret("")
+        })
+    }
 }
