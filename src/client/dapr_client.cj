@@ -6,6 +6,14 @@ import httpclient4cj.*
 
 public interface DaprClient {
 
+    /**
+     * Invokes a method on a remote Dapr app.
+     *
+     * @param appId The App ID associated with the remote app.
+     * @param methodName The name of the method or url to invoke on the remote app.
+     * @param request The request to pass to the method being invoked.
+     * @return The response returned by the invoked method on the remote app.
+     */
     func invokeMethod(
         appId: String,
         methodName: String,
