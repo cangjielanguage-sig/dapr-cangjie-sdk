@@ -20,7 +20,8 @@ case "$1" in
         cjcov --root=./ -i src --html-details -o reports/cov
         ;;
     *)
-        echo "Invalid argument. Please use 'a' or 'b'."
+        echo "Invalid argument."
+        echo "Usage: $0 [build|test|cov]"
         exit 1
         ;;
 esac
