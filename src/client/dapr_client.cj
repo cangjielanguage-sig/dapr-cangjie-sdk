@@ -2,8 +2,15 @@ package dapr_cangjie_sdk.client
 
 import std.collection.*
 import dapr_cangjie_sdk.util.*
+import httpclient4cj.*
 
 public interface DaprClient {
+
+    func invokeMethod(
+        appId: String,
+        methodName: String,
+        request: Request
+    ): Response
 
     /**
      * Gets the value of a secret for a given secret store.

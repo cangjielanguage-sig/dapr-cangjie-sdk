@@ -13,6 +13,28 @@ public class DaprHttpClient <: DaprClient {
         let httpClient: HttpClient
     ) {}
 
+    public func invokeMethod(
+        appId: String,
+        methodName: String,
+        request: Request
+    ): Response {
+        if (appId == "") {
+            throw IllegalArgumentException("empty appId")
+        }
+        if (methodName == "") {
+            throw IllegalArgumentException("empty methodName")
+        }
+        let url = request.getUrl().replace(
+            scheme: "http",
+            hostName: host,
+            port: port.toString(),
+            path: "/v1.0/invoke/${appId}/method/${methodName}"
+        )
+        httpClient.newCall(
+            request.newBuilder().url(url)
+                .build()
+        ).execute()
+    }
 
     public func getSecret(
         storeName: String,
