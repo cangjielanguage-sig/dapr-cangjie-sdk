@@ -17,7 +17,7 @@ case "$1" in
         ;;
     cov)
         echo "Executing coverage report generation, please ensure that the test has been run"
-        cjcov --root=./ -i src --html-details -o reports/cov
+        cjcov --root=./ -i src -e src/test --html-details -o reports/cov
         ;;
     *)
         echo "Invalid argument."
