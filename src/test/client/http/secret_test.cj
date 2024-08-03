@@ -1,4 +1,4 @@
-package dapr_cangjie_sdk.test.http
+package dapr_cangjie_sdk.test.client.http
 
 import dapr_cangjie_sdk.client.http.*
 import dapr_cangjie_sdk.client.exception.*
