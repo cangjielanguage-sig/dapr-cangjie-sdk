@@ -1,6 +1,7 @@
 package dapr_cangjie_sdk.test.http
 
 import dapr_cangjie_sdk.client.http.*
+import dapr_cangjie_sdk.client.exception.*
 import std.unittest.*
 import std.unittest.testmacro.*
 import std.collection.*
@@ -100,6 +101,17 @@ class TestSecret {
         })
     }
 
+    @TestCase[code in [204, 400, 403, 500, 502]]
+    func getSecret_returnStatus(code: Int64) {
+        let client = TestDaprHttpClientBuilder()
+            .code(code)
+            .build()
+
+        @AssertThrows[DaprException]({
+            client.getSecret("teststore", "k1")
+        })
+    }
+
     @TestCase
     func getBulkSecret_validRequest() {
          let client = TestDaprHttpClientBuilder()
@@ -140,6 +152,17 @@ class TestSecret {
 
         @AssertThrows[IllegalArgumentException]({
             client.getBulkSecret("")
+        })
+    }
+
+    @TestCase[code in [400, 403, 500, 502]]
+    func getBulkSecret_returnStatus(code: Int64) {
+        let client = TestDaprHttpClientBuilder()
+            .code(code)
+            .build()
+
+        @AssertThrows[DaprException]({
+            client.getBulkSecret("teststore")
         })
     }
 }
