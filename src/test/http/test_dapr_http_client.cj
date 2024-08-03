@@ -86,6 +86,8 @@ class TestDaprHttpClientBuilder {
                         .build(),
                     requestInterceptor
                 )).build())
+            .host("mockhost")
+            .port(3500)
             .build()
     }
 }
