@@ -32,8 +32,8 @@ public class EmptyEquatableCollection<T> <: EmptyCollection<T> & EquatableCollec
     public func contains(_: T): Bool {
         false
     }
-    public func containsAll(_: Collection<T>): Bool {
-        false
+    public func containsAll(element: Collection<T>): Bool {
+        element.isEmpty()
     }
 }
 
@@ -46,8 +46,8 @@ public class EmptyMap<K, V> <: Map<K, V> where K <: Equatable<K> {
         false
     }
 
-    public func containsAll(_: Collection<K>): Bool {
-        false
+    public func containsAll(elements: Collection<K>): Bool {
+        elements.isEmpty()
     }
 
     public func put(_: K, _: V): Option<V> {
