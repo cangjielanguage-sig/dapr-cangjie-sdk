@@ -4,7 +4,7 @@ import dapr_cangjie_sdk.client.DaprClient
 import httpclient4cj.*
 
 public class DaprHttpClientBuilder {
-    var apiHost: String = ""
+    var apiHost: String = "localhost"
     var apiPort: Int32 = 3500
     var client: HttpClient = HttpClient.builder().build()
 
