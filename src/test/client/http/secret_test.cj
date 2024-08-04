@@ -101,15 +101,23 @@ class TestSecret {
         })
     }
 
-    @TestCase[code in [204, 400, 403, 500, 502]]
-    func getSecret_returnStatus(code: Int64) {
+    @TestCase
+    func getSecret_returnError() {
         let client = TestDaprHttpClientBuilder()
-            .code(code)
+            .code(500)
+            .json("""
+            {
+                "errorCode": "ERR_SECRET_GET",
+                "message": "failed getting secret with key k1 from secret store teststore: secret k1 not found"
+            }
+            """)
             .build()
-
-        @AssertThrows[DaprException]({
+        
+        let e = @AssertThrows[DaprException]({
             client.getSecret("teststore", "k1")
         })
+        @Assert(e.errorCode, "ERR_SECRET_GET")
+        @Assert(e.msg, "failed getting secret with key k1 from secret store teststore: secret k1 not found")
     }
 
     @TestCase
@@ -155,14 +163,22 @@ class TestSecret {
         })
     }
 
-    @TestCase[code in [400, 403, 500, 502]]
-    func getBulkSecret_returnStatus(code: Int64) {
+    @TestCase
+    func getBulkSecret_returnError() {
         let client = TestDaprHttpClientBuilder()
-            .code(code)
+            .code(401)
+            .json("""
+            {
+                "errorCode": "ERR_SECRET_STORE_NOT_FOUND",
+                "message": "failed finding secret store with key teststore"
+            }
+            """)
             .build()
 
-        @AssertThrows[DaprException]({
+        let e = @AssertThrows[DaprException]({
             client.getBulkSecret("teststore")
         })
+        @Assert(e.errorCode, "ERR_SECRET_STORE_NOT_FOUND")
+        @Assert(e.msg, "failed finding secret store with key teststore")
     }
 }

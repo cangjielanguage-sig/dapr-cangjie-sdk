@@ -64,21 +64,7 @@ public class DaprHttpClient <: DaprClient {
         ).execute()
         match (res.getCode()) {
             case 200 => res.getAs<HashMap<String, String>>()
-            case 204 => throw DaprException(
-                "Secret not found"
-            )
-            case 400 => throw DaprException(
-                "Secret store is missing or misconfigured"
-            )
-            case 403 => throw DaprException(
-                "Access denied"
-            )
-            case 500 => throw DaprException(
-                "Failed to get secret or no secret stores defined"
-            )
-            case code => throw DaprException(
-                "Failed to access Dapr server with status: ${code}"
-            )
+            case _ => throw res.getAs<DaprException>()
         }
     }
 
@@ -110,18 +96,7 @@ public class DaprHttpClient <: DaprClient {
                 >>() |> map { entry =>
                     (entry as (String, Map<String, String>)).getOrThrow()
                 } |> collectHashMap
-            case 400 => throw DaprException(
-                "Secret store is missing or misconfigured"
-            )
-            case 403 => throw DaprException(
-                "Access denied"
-            )
-            case 500 => throw DaprException(
-                "Failed to get secret or no secret stores defined"
-            )
-            case code => throw DaprException(
-                "Failed to access Dapr server with status: ${code}"
-            )
+            case _ => throw res.getAs<DaprException>()
         }
     }
 }
