@@ -2,7 +2,10 @@ package dapr_cangjie_sdk.client.http
 
 import dapr_cangjie_sdk.client.*
 import dapr_cangjie_sdk.client.exception.*
+import dapr_cangjie_sdk.util.*
 import std.collection.*
+import std.sync.*
+import std.time.*
 import encoding.url.*
 import httpclient4cj.*
 
@@ -99,4 +102,46 @@ public class DaprHttpClient <: DaprClient {
             case _ => throw res.getAs<DaprException>()
         }
     }
+
+    /**
+     * Perform health-check of Dapr sidecar.
+     *
+     * @return True if sidecar is healthy.
+     */
+    public func checkHealth(): Bool {
+        var url = "http://${host}:${port}/v1.0/healthz"
+        let res = httpClient.newCall(
+            Request.builder().url(url).get().build()
+        ).execute()
+        res.getCode() >= 200 && res.getCode() < 300
+    }
+
+    /**
+     * Perform health-check of Dapr sidecar's outbound APIs.
+     * 
+     * @return True if sidecar is healthy.
+     */
+    public func checkOutboundHealth(): Bool {
+        var url = "http://${host}:${port}/v1.0/healthz/outbound"
+        let res = httpClient.newCall(
+            Request.builder().url(url).get().build()
+        ).execute()
+        res.getCode() >= 200 && res.getCode() < 300
+    }
+
+    /**
+     * Calls checkOutboundHealth() until the sidecar is reporting as healthy.
+     */
+    public func waitForSidecar(): () -> Unit {
+        let stopped = Box(false)
+        let stop = { => stopped.value = true}
+        while (true) {
+            if (checkOutboundHealth()) {
+                break
+            }
+            sleep(Duration.millisecond * 500)
+        }
+        return stop
+    }
 }
+

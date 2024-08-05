@@ -72,4 +72,24 @@ public interface DaprClient {
         meta: Map<String, String>
     ): Map<String, Map<String, String>>
 
+    /**
+     * Perform health-check of Dapr sidecar.
+     *
+     * @return True if sidecar is healthy.
+     */
+    func checkHealth(): Bool
+
+    /**
+     * Perform health-check of Dapr sidecar's outbound APIs.
+     * 
+     * @return True if sidecar is healthy.
+     */
+    func checkOutboundHealth(): Bool
+
+    /**
+     * Calls checkOutboundHealth() until the sidecar is reporting as healthy.
+     *
+     * @return A function that can be called to stop waiting.
+     */
+    func waitForSidecar(): () -> Unit
 }
