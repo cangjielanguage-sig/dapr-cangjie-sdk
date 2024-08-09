@@ -1,6 +1,7 @@
 # Dapr Cangjie SDK
 
 **Dapr** 是一个可移植的、事件驱动的运行时，它使任何开发人员能够轻松构建出弹性的、无状态和有状态的应用程序，并可运行在云平台或边缘计算中。
+
 **Dapr Cangjie SDK**是**Dapr SDK**的**仓颉**实现，实现了一个支持使用 HTTP 协议访问 Dapr 边车的客户端。
 
 [点击此链接了解 Dapr](https://learn.microsoft.com/zh-cn/shows/open-at-microsoft/introduction-to-dapr?wt.mc_id=studentamb_401116)
