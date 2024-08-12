@@ -6,6 +6,7 @@ import dapr_cangjie_sdk.util.*
 import std.collection.*
 import std.sync.*
 import std.time.*
+import serialization.serialization.*
 import encoding.url.*
 import httpclient4cj.*
 
@@ -37,6 +38,42 @@ public class DaprHttpClient <: DaprClient {
             request.newBuilder().url(url)
                 .build()
         ).execute()
+    }
+    
+    public func publishEvent(
+        pubsubName: String,
+        topic: String,
+        data: Array<UInt8>,
+        dataContentType: String,
+        meta: Map<String, String>
+    ): Unit {
+        if (pubsubName == "") {
+            throw IllegalArgumentException("empty pubsubName")
+        }
+        if (topic == "") {
+            throw IllegalArgumentException("empty topic")
+        }
+
+        var url = "http://${host}:${port}/v1.0/publish/${pubsubName}/${topic}"
+        let query = Form()
+        for ((k, v) in meta) {
+            query.add("metadata.${k}", v)
+        }
+
+        if (!meta.isEmpty()) {
+            url += "?${query.toEncodeString()}"
+        }
+
+        let res = httpClient.newCall(
+            Request.builder().url(url).post(RealRequestBody.create(
+                MediaType.parse(dataContentType),
+                data
+            )).build()
+        ).execute()
+        match (res.getCode()) {
+            case 204 => return
+            case _ => throw res.getAs<DaprException>()
+        }
     }
 
     public func getSecret(

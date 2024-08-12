@@ -1,7 +1,11 @@
 package dapr_cangjie_sdk.client
 
-import std.collection.*
+import dapr_cangjie_sdk.*
 import dapr_cangjie_sdk.util.*
+
+import std.collection.*
+import serialization.serialization.*
+import encoding.json.*
 import httpclient4cj.*
 
 public interface DaprClient {
@@ -19,6 +23,116 @@ public interface DaprClient {
         methodName: String,
         request: Request
     ): Response
+
+    /**
+     * Publishes a message to a given topic.
+     *
+     * @param pubsubName The name of pubsub component.
+     * @param topic The name of the topic.
+     */
+    func publishEvent(
+        pubsubName: String,
+        topic: String
+    ): Unit {
+        publishEvent(
+            pubsubName, topic,
+            EmptyMap<String, String>()
+        )
+    }
+    
+    /**
+     * Publishes a message to a given topic.
+     *
+     * @param pubsubName The name of pubsub component.
+     * @param topic The name of the topic.
+     * @param meta Optional metadata. This can include the following:\n
+     *   ttlInSeconds - The number of seconds for the message to expire\n
+     *   rawPayload - Boolean to determine if Dapr should publish the event without wrapping it as CloudEvent\n
+     * @note Additional metadata parameters are available based on each pubsub component.
+     */
+    func publishEvent(
+        pubsubName: String,
+        topic: String,
+        meta: Map<String, String>
+    ): Unit {
+        publishEvent(
+            pubsubName, topic,
+            Array<Byte>(),
+            "",
+            meta
+        )
+    }
+
+    /**
+     * Publishes a message to a given topic.
+     *
+     * @param pubsubName The name of pubsub component.
+     * @param topic The name of the topic.
+     * @param data The event data, which can be a serializable object, or a cloud event.
+     */
+    func publishEvent(
+        pubsubName: String,
+        topic: String,
+        data: DataModel
+    ): Unit {
+        publishEvent(
+            pubsubName,
+            topic,
+            data,
+            EmptyMap<String, String>()
+        )
+    }
+
+    /**
+     * Publishes a message to a given topic.
+     *
+     * @param pubsubName The name of pubsub component.
+     * @param topic The name of the topic.
+     * @param data The event data, which can be a serializable object, or a cloud event.
+     * @param meta Optional metadata. This can include the following:\n
+     *   ttlInSeconds - The number of seconds for the message to expire\n
+     *   rawPayload - Boolean to determine if Dapr should publish the event without wrapping it as CloudEvent\n
+     * @note Additional metadata parameters are available based on each pubsub component.
+     */
+    func publishEvent(
+        pubsubName: String,
+        topic: String,
+        data: DataModel,
+        meta: Map<String, String>
+    ): Unit {
+        publishEvent(
+            pubsubName, topic,
+            data.toJson().toJsonString().toArray(),
+            if (isCloudEvent(data)) {
+                "application/cloudevents+json"
+            } else if (data is DataModelStruct) {
+                "application/json"
+            } else {
+                ""
+            },
+            meta
+        )
+    }
+
+    /**
+     * Publishes a message to a given topic.
+     *
+     * @param pubsubName The name of pubsub component.
+     * @param topic The name of the topic.
+     * @param data The event data, which can be a string, a serialized object, or a cloud event.
+     * @param dataContentType The MIME type of the data.
+     * @param meta Optional metadata. This can include the following:\n
+     *   ttlInSeconds - The number of seconds for the message to expire\n
+     *   rawPayload - Boolean to determine if Dapr should publish the event without wrapping it as CloudEvent\n
+     * @note Additional metadata parameters are available based on each pubsub component.
+     */
+    func publishEvent(
+        pubsubName: String,
+        topic: String,
+        data: Array<Byte>,
+        dataContentType: String,
+        meta: Map<String, String>
+    ): Unit
 
     /**
      * Gets the value of a secret for a given secret store.
