@@ -8,7 +8,7 @@
 
 ## 请给我帮个忙！
 
-我正在申请成为[微软学生大使](https://mvp.microsoft.com/zh-CN/studentambassadors?wt.mc_id=studentamb_40111)，请点击 [这个链接](https://mvp.microsoft.com/?wt.mc_id=studentamb_401116) 贡献一次PV，祝我一臂之力！
+我正在申请成为[微软学生大使](https://mvp.microsoft.com/zh-CN/studentambassadors?wt.mc_id=studentamb_401116)，请点击 [这个链接](https://mvp.microsoft.com/?wt.mc_id=studentamb_401116) 贡献一次PV，祝我一臂之力！
 
 您只需点击并打开微软学生大使网页即可，无需进一步操作。Contributor ID会自动记录PV。
 
