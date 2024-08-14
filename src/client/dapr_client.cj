@@ -125,6 +125,7 @@ public interface DaprClient {
      *   ttlInSeconds - The number of seconds for the message to expire\n
      *   rawPayload - Boolean to determine if Dapr should publish the event without wrapping it as CloudEvent\n
      * @note Additional metadata parameters are available based on each pubsub component.
+     * @return A BulkPublishResponse containing information about failed entries.
      */
     func publishEvent(
         pubsubName: String,
@@ -133,6 +134,44 @@ public interface DaprClient {
         dataContentType: String,
         meta: Map<String, String>
     ): Unit
+
+    /**
+     * Publishes multiple messages to a given topic.
+     *
+     * @param pubsubName The name of pubsub component.
+     * @param topic The name of the topic.
+     * @param data The event data, which can be an array of strings, serialized objects, or cloud events.
+     * @return A BulkPublishResponse containing information about failed entries.
+     */
+    func bulkPublishEvent(
+        pubsubName: String,
+        topic: String,
+        data: Array<DataModel>
+    ): BulkPublishResponse {
+        bulkPublishEvent(
+            pubsubName,
+            topic,
+            data,
+            EmptyMap<String, String>()
+        )
+    }
+
+    /**
+     * Publishes multiple messages to a given topic.
+     *
+     * @param pubsubName The name of pubsub component.
+     * @param topic The name of the topic.
+     * @param data The event data, which can be an array of strings, serialized objects, or cloud events.
+     * @param meta Optional metadata. This can include the following:\n
+     *   rawPayload - Boolean to determine if Dapr should publish the event without wrapping it as CloudEvent\n
+     *   maxBulkPubBytes - Maximum bytes to publish in a bulk publish request\n
+     */
+    func bulkPublishEvent(
+        pubsubName: String,
+        topic: String,
+        data: Array<DataModel>,
+        meta: Map<String, String>
+    ): BulkPublishResponse
 
     /**
      * Gets the value of a secret for a given secret store.

@@ -1,5 +1,6 @@
 package dapr_cangjie_sdk.client.http
 
+import dapr_cangjie_sdk.*
 import dapr_cangjie_sdk.client.*
 import dapr_cangjie_sdk.client.exception.*
 import dapr_cangjie_sdk.util.*
@@ -8,6 +9,7 @@ import std.sync.*
 import std.time.*
 import serialization.serialization.*
 import encoding.url.*
+import encoding.json.*
 import httpclient4cj.*
 
 public class DaprHttpClient <: DaprClient {
@@ -72,6 +74,59 @@ public class DaprHttpClient <: DaprClient {
         ).execute()
         match (res.getCode()) {
             case 204 => return
+            case _ => throw res.getAs<DaprException>()
+        }
+    }
+
+    public func bulkPublishEvent(
+        pubsubName: String,
+        topic: String,
+        data: Array<DataModel>,
+        meta: Map<String, String>
+    ): BulkPublishResponse {
+        if (pubsubName == "") {
+            throw IllegalArgumentException("empty pubsubName")
+        }
+        if (topic == "") {
+            throw IllegalArgumentException("empty topic")
+        }
+
+        var url = "http://${host}:${port}/v1.0-alpha1/publish/bulk/${pubsubName}/${topic}"
+        let query = Form()
+        for ((k, v) in meta) {
+            query.add("metadata.${k}", v)
+        }
+
+        if (!meta.isEmpty()) {
+            url += "?${query.toEncodeString()}"
+        }
+
+        let request = ArrayList<BulkPublishRequest>()
+        for (i in 0..data.size) {
+            request.append(BulkPublishRequest(
+                "${i}",
+                data[i],
+                if (isCloudEvent(data[i])) {
+                    "application/cloudevents+json"
+                } else if (data[i] is DataModelStruct) {
+                    "application/json"
+                } else if (data[i] is DataModelString) {
+                    "text/plain"
+                } else {
+                    throw IllegalArgumentException("the type of event at position ${i} is not supported.")
+                }
+            ))
+        }
+
+        let res = httpClient.newCall(
+            Request.builder().url(url).post(RealRequestBody.create(
+                MediaType.parse("application/json"),
+                request.serialize().toJson().toJsonString()
+            )).build()
+        ).execute()
+        match (res.getCode()) {
+            case 204 => BulkPublishResponse([])
+            case 500 => res.getAs<BulkPublishResponse>()
             case _ => throw res.getAs<DaprException>()
         }
     }
