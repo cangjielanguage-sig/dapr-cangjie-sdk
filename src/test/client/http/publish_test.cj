@@ -12,7 +12,7 @@ import serialization.serialization.*
 @Test
 class TestPublish {
     @TestCase
-    func publicEvent_withEmptyPubsubName() {
+    func publishEvent_withEmptyPubsubName() {
         let client = TestDaprHttpClientBuilder()
             .code(500)
             .request{ req =>
@@ -27,7 +27,7 @@ class TestPublish {
     }
 
     @TestCase
-    func publicEvent_withEmptyTopic() {
+    func publishEvent_withEmptyTopic() {
         let client = TestDaprHttpClientBuilder()
             .code(500)
             .request{ req =>
@@ -42,7 +42,7 @@ class TestPublish {
     }
 
     @TestCase
-    func publicEvent_wrapsException() {
+    func publishEvent_wrapsException() {
         let client = TestDaprHttpClientBuilder()
             .code(500)
             .json("""
@@ -65,7 +65,7 @@ class TestPublish {
     }
     
     @TestCase
-    func publicEvent_withNoContent() {
+    func publishEvent_withNoContent() {
         let client = TestDaprHttpClientBuilder()
             .code(204)
             .request{ req =>
@@ -78,7 +78,7 @@ class TestPublish {
     }
     
     @TestCase
-    func publicEvent_withNoContent_withMetaData() {
+    func publishEvent_withNoContent_withMetaData() {
         let client = TestDaprHttpClientBuilder()
             .code(204)
             .request{ req =>
@@ -93,7 +93,7 @@ class TestPublish {
     }
 
     @TestCase
-    func publicEvent_withStringContent() {
+    func publishEvent_withStringContent() {
         let client = TestDaprHttpClientBuilder()
             .code(204)
             .request{ req =>
@@ -106,7 +106,7 @@ class TestPublish {
     }
     
     @TestCase
-    func publicEvent_withStringContent_withMetaData() {
+    func publishEvent_withStringContent_withMetaData() {
         let client = TestDaprHttpClientBuilder()
             .code(204)
             .request{ req =>
@@ -124,7 +124,7 @@ class TestPublish {
     }
 
     @TestCase
-    func publicEvent_withJsonContent() {
+    func publishEvent_withJsonContent() {
         let client = TestDaprHttpClientBuilder()
             .code(204)
             .request{ req =>
@@ -142,7 +142,7 @@ class TestPublish {
     }
     
     @TestCase
-    func publicEvent_withJsonContent_withMetaData() {
+    func publishEvent_withJsonContent_withMetaData() {
         let client = TestDaprHttpClientBuilder()
             .code(204)
             .request{ req =>
@@ -165,7 +165,7 @@ class TestPublish {
     }
 
     @TestCase
-    func publicEvent_withCloudEventContent() {
+    func publishEvent_withCloudEventContent() {
         let client = TestDaprHttpClientBuilder()
             .code(204)
             .request{ req =>
@@ -185,7 +185,7 @@ class TestPublish {
     }
     
     @TestCase
-    func publicEvent_withCloudEventContent_withMetaData() {
+    func publishEvent_withCloudEventContent_withMetaData() {
         let client = TestDaprHttpClientBuilder()
             .code(204)
             .request{ req =>
