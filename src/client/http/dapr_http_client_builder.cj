@@ -1,7 +1,5 @@
 package dapr_cangjie_sdk.client.http
 
-import dapr_cangjie_sdk.client.DaprClient
-import httpclient4cj.*
 
 public class DaprHttpClientBuilder {
     var apiHost: String = "localhost"

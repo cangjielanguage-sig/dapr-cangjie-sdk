@@ -1,7 +1,5 @@
 package dapr_cangjie_sdk.client
 
-import serialization.serialization.*
-
 public class FailedEntry <: Serializable<FailedEntry> {
     public FailedEntry(
         public var entryId: String,

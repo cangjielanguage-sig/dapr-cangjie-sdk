@@ -1,8 +1,5 @@
 package dapr_cangjie_sdk.test.client.http
 
-import dapr_cangjie_sdk.client.DaprClient
-import dapr_cangjie_sdk.client.http.*
-import httpclient4cj.*
 import std.io.*
 
 class StringSource <: Source {

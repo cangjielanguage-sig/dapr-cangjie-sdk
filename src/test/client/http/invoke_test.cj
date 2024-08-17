@@ -1,10 +1,6 @@
 package dapr_cangjie_sdk.test.client.http
 
-import dapr_cangjie_sdk.client.http.*
-import std.unittest.*
 import std.unittest.testmacro.*
-import std.collection.*
-import httpclient4cj.*
 
 @Test
 class TestInvoke {

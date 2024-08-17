@@ -1,9 +1,6 @@
 package dapr_cangjie_sdk.test.util
 
-import std.unittest.*
 import std.unittest.testmacro.*
-
-import dapr_cangjie_sdk.util.*
 
 @Test
 class TestEmptyIterator {

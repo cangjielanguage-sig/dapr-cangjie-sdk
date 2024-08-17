@@ -1,7 +1,5 @@
 package dapr_cangjie_sdk.client
 
-import serialization.serialization.*
-
 internal class BulkPublishRequest <: Serializable<BulkPublishRequest> {
     public BulkPublishRequest(
         public var entryId: String,

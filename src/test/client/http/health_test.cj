@@ -1,7 +1,5 @@
 package dapr_cangjie_sdk.test.client.http
 
-import dapr_cangjie_sdk.client.http.*
-import std.unittest.*
 import std.unittest.testmacro.*
 import std.sync.*
 import std.time.*

@@ -1,8 +1,5 @@
 package dapr_cangjie_sdk
 
-import std.time.*
-import serialization.serialization.*
-
 public class CloudEventBuilder<T> where T <: Serializable<T> & Equatable<T> {
     private var cloudEventSpecversion: String = "1.0"
     private var cloudEventType: ?String = None
