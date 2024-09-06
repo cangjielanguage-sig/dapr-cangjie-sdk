@@ -1,4 +1,4 @@
 version = 0
 
 [requires]
-  httpclient4cj = {commitId = "8c107c0fc12bccc2e5cfdd39b9ca3705590b96dc", git = "https://gitcode.com/Cangjie-TPC/httpclient4cj.git", output-type = "static"}
+  httpclient4cj = {commitId = "f2fbf8a5a5369fed8d82fdc172bb0b18924d6197", git = "https://gitcode.com/Cangjie-TPC/httpclient4cj.git", output-type = "static"}
