@@ -6,3 +6,4 @@
 
 *.macrocall
 *.gcno
+*.gcda
