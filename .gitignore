@@ -7,3 +7,4 @@
 *.macrocall
 *.gcno
 *.gcda
+cjpm.lock
