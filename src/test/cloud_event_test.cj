@@ -198,7 +198,7 @@ class TestCloudEvent {
         @Assert(evt.time,
             DateTime.parse("2018-04-05T17:31:00Z", DateTimeFormat.RFC3339))
         @Assert(evt.datacontenttype, "application/octet-stream")
-        @Assert(evt.binaryData, Array<Byte>([1, 2]))
+        @Assert(evt.binaryData, [1u8, 2])
         @Assert(evt.pubsubname, "mypubsubname")
         @Assert(evt.topic, "mytopic")
         @Assert(evt.traceid, "Z987-0987-0987")

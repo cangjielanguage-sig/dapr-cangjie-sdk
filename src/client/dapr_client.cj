@@ -237,4 +237,19 @@ public interface DaprClient {
      * @return A function that can be called to stop waiting.
      */
     func waitForSidecar(): () -> Unit
+
+    /**
+     * Gets the Dapr sidecar information.
+     * 
+     * @return The Dapr sidecar information.
+     */
+    func getMetadata(): GetMetadataResponse
+
+    /**
+     * Add a custom label to the Dapr sidecar information.
+     * 
+     * @param attributeName Custom attribute name.
+     * @param attributeValue Custom attribute value.
+     */
+    func setMetadata(attributeName: String, attributeValue: String): Unit
 }

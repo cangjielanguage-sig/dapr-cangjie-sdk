@@ -2,6 +2,7 @@ package dapr_cangjie_sdk.client.http
 
 import std.sync.*
 import std.time.*
+import dapr_cangjie_sdk.client.GetMetadataResponse
 
 public class DaprHttpClient <: DaprClient {
     public DaprHttpClient(
@@ -225,6 +226,36 @@ public class DaprHttpClient <: DaprClient {
             sleep(Duration.millisecond * 500)
         }
         return stop
+    }
+
+    public func getMetadata(): GetMetadataResponse {
+        var url = "http://${host}:${port}/v1.0/metadata"
+
+        let res = httpClient.newCall(
+            Request.builder().url(url).get().build()
+        ).execute()
+        match (res.getCode()) {
+            case 200 => res.getAs<GetMetadataResponse>()
+            case _ => throw Exception("getting metadata failed")
+        }
+    }
+
+    public func setMetadata(attributeName: String, attributeValue: String): Unit {
+        if (attributeName == "") {
+            throw IllegalArgumentException("empty attributeName")
+        }
+        
+        var url = "http://${host}:${port}/v1.0/metadata/${attributeName}"
+
+        let res = httpClient.newCall(
+            Request.builder().url(url).put(RealRequestBody.create(
+                MediaType.parse("text/plain"),
+                attributeValue
+            )).build()
+        ).execute()
+        if (res.getCode() < 200 || res.getCode() >= 300) {
+            throw Exception("setting metadata failed")
+        }
     }
 }
 
