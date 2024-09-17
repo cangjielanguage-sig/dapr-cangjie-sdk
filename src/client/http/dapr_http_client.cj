@@ -2,7 +2,6 @@ package dapr_cangjie_sdk.client.http
 
 import std.sync.*
 import std.time.*
-import dapr_cangjie_sdk.client.GetMetadataResponse
 
 public class DaprHttpClient <: DaprClient {
     public DaprHttpClient(
@@ -185,6 +184,88 @@ public class DaprHttpClient <: DaprClient {
                 } |> collectHashMap
             case _ => throw res.getAs<DaprException>()
         }
+    }
+
+    public func getConfiguration(
+        storeName: String,
+        keys: Iterable<String>
+    ): Map<String, ConfigurationItem> {
+        if (storeName == "") {
+            throw IllegalArgumentException("empty storeName")
+        }
+        var url = "http://${host}:${port}/v1.0/configuration/${storeName}"
+
+        let query = Form()
+        for (k in keys) {
+            query.add("key", k)
+        }
+
+        if (!query.isEmpty()) {
+            url += "?${query.toEncodeString()}"
+        }
+
+        let res = httpClient.newCall(
+            Request.builder().url(url).get().build()
+        ).execute()
+        match (res.getCode()) {
+            case 200 => res.getAs<HashMap<String, ConfigurationItem>>()
+            case 204 => EmptyMap<String, ConfigurationItem>()
+            case _ => throw res.getAs<DaprException>()
+        }
+    }
+
+    public func subscribeConfiguration(
+        storeName: String,
+        keys: Iterable<String>
+    ): String {
+        if (storeName == "") {
+            throw IllegalArgumentException("empty storeName")
+        }
+        var url = "http://${host}:${port}/v1.0/configuration/${storeName}/subscribe"
+
+        let query = Form()
+        for (k in keys) {
+            query.add("key", k)
+        }
+
+        if (!query.isEmpty()) {
+            url += "?${query.toEncodeString()}"
+        }
+
+        let res = httpClient.newCall(
+            Request.builder().url(url).get().build()
+        ).execute()
+        match (res.getCode()) {
+            case 200 => res.getAs<SubscribeConfigurationResponse>().id
+            case _ => throw res.getAs<DaprException>()
+        }
+    }
+
+    public func unsubscribeConfiguration(
+        storeName: String,
+        subscriptionId: String
+    ): Unit {
+        if (storeName == "") {
+            throw IllegalArgumentException("empty storeName")
+        }
+        if (subscriptionId == "") {
+            throw IllegalArgumentException("empty subscriptionId")
+        }
+        var url = "http://${host}:${port}/v1.0/configuration/${storeName}/${subscriptionId}/unsubscribe"
+
+        let res = httpClient.newCall(
+            Request.builder().url(url).get().build()
+        ).execute()
+        match (res.getCode()) {
+            case 200 | 500 => 
+                let r = res.getAs<UnsubscribeConfigurationResponse>()
+                if (r.ok ?? false) {
+                    return
+                } else {
+                    throw DaprException("", r.message ?? "")
+                }
+            case _ => throw res.getAs<DaprException>()
+        }   
     }
 
     /**

@@ -216,6 +216,66 @@ public interface DaprClient {
         storeName: String,
         meta: Map<String, String>
     ): Map<String, Map<String, String>>
+    
+    
+    /**
+     * Gets all configuration items from a store.
+     *
+     * @param storeName The name of the configuration store, which can be found in the metadata.name field in the component file.
+     * @return A map containing all configuration items.
+     */
+    func getConfiguration(
+        storeName: String
+    ): Map<String, ConfigurationItem> {
+        getConfiguration(storeName, [])
+    }
+
+    /**
+     * Gets configuration items from a store.
+     *
+     * @param storeName The name of the configuration store, which can be found in the metadata.name field in the component file.
+     * @param keys Specifies the keys to retrieve.
+     * @return A map containing configuration items.
+     */
+    func getConfiguration(
+        storeName: String,
+        keys: Iterable<String>
+    ): Map<String, ConfigurationItem>
+
+    /**
+     * Subscribes all configuration items from a store.
+     *
+     * @param storeName The name of the configuration store, which can be found in the metadata.name field in the component file.
+     * @return The returned id parameter can be used to unsubscribe to the specific set of keys provided on the subscribe API call. This should be retained by the application.
+     */
+    func subscribeConfiguration(
+        storeName: String
+    ): String {
+        subscribeConfiguration(storeName, [])
+    }
+
+    /**
+     * Subscribes configuration items from a store.
+     *
+     * @param storeName The name of the configuration store, which can be found in the metadata.name field in the component file.
+     * @param keys Specifies the keys to subscribe.
+     * @return The returned id parameter can be used to unsubscribe to the specific set of keys provided on the subscribe API call. This should be retained by the application.
+     */
+    func subscribeConfiguration(
+        storeName: String,
+        keys: Iterable<String>
+    ): String
+
+    /**
+     * Unsubscribes configuration
+     *
+     * @param storeName The name of the configuration store, which can be found in the metadata.name field in the component file.
+     * @param subscriptionId The value returned from the subscribe API.
+     */
+    func unsubscribeConfiguration(
+        storeName: String,
+        subscriptionId: String
+    ): Unit
 
     /**
      * Perform health-check of Dapr sidecar.
