@@ -268,6 +268,81 @@ public class DaprHttpClient <: DaprClient {
         }   
     }
 
+    public func lock(
+        storeName: String,
+        resourceId: String,
+        lockOwner: String,
+        expiryInSeconds: Int
+    ): Bool {
+        if (storeName == "") {
+            throw IllegalArgumentException("empty storeName")
+        }
+        if (resourceId == "") {
+            throw IllegalArgumentException("empty resourceId")
+        }
+        if (lockOwner == "") {
+            throw IllegalArgumentException("empty resourceId")
+        }
+        if (expiryInSeconds <= 0) {
+            throw IllegalArgumentException("expiryInSeconds cannot be negative or zero")
+        }
+
+        let request = LockRequest(
+            resourceId,
+            lockOwner,
+            expiryInSeconds
+        )
+
+        var url = "http://${host}:${port}/v1.0-alpha1/lock/${storeName}"
+        let res = httpClient.newCall(
+            Request.builder().url(url).post(
+                RealRequestBody.create(
+                    MediaType.parse("application/json"),
+                    request.serialize().toJson().toJsonString()
+                )
+            ).build()
+        ).execute()
+        match (res.getCode()) {
+            case 200 => res.getAs<LockResponse>().success
+            case _ => throw res.getAs<DaprException>()
+        }
+    }
+
+    public func unlock(
+        storeName: String,
+        resourceId: String,
+        lockOwner: String
+    ): UnlockResponseStatus {
+        if (storeName == "") {
+            throw IllegalArgumentException("empty storeName")
+        }
+        if (resourceId == "") {
+            throw IllegalArgumentException("empty resourceId")
+        }
+        if (lockOwner == "") {
+            throw IllegalArgumentException("empty resourceId")
+        }
+
+        let request = UnlockRequest(
+            resourceId,
+            lockOwner
+        )
+
+        var url = "http://${host}:${port}/v1.0-alpha1/unlock/${storeName}"
+        let res = httpClient.newCall(
+            Request.builder().url(url).post(
+                RealRequestBody.create(
+                    MediaType.parse("application/json"),
+                    request.serialize().toJson().toJsonString()
+                )
+            ).build()
+        ).execute()
+        match (res.getCode()) {
+            case 200 => res.getAs<UnlockResponse>().status
+            case _ => throw res.getAs<DaprException>()
+        }
+    }
+
     /**
      * Perform health-check of Dapr sidecar.
      *

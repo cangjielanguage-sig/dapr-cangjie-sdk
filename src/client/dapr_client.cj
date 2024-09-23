@@ -278,6 +278,36 @@ public interface DaprClient {
     ): Unit
 
     /**
+     * Acquires a lock by supplying a named lock owner and the resource ID to lock
+     *
+     * @param storeName The name of the configuration store, which can be found in the metadata.name field in the component file.
+     * @param resourceId The ID of the resource to lock.
+     * @param lockOwner The name of the lock owner. Should be set to a unique value per-request.
+     * @param expiryInSeconds The time in seconds to hold the lock before it expires.
+     * @return True if the locking is successful.
+     */
+    func lock(
+        storeName: String,
+        resourceId: String,
+        lockOwner: String,
+        expiryInSeconds: Int
+    ): Bool
+
+    /**
+     * Unlocks an existing lock based on the lock owner and resource id
+     * 
+     * @param storeName The name of the configuration store, which can be found in the metadata.name field in the component file.
+     * @param resourceId The ID of the resource to lock.
+     * @param lockOwner The name of the lock owner. Should be set to a unique value per-request.
+     * @return Unlock result.
+     */
+    func unlock(
+        storeName: String,
+        resourceId: String,
+        lockOwner: String
+    ): UnlockResponseStatus
+
+    /**
      * Perform health-check of Dapr sidecar.
      *
      * @return True if sidecar is healthy.
