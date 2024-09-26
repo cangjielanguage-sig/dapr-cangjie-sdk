@@ -413,5 +413,80 @@ public class DaprHttpClient <: DaprClient {
             throw Exception("setting metadata failed")
         }
     }
+
+    public func encrypt(
+        storeName: String,
+        stream: InputStream,
+        keyName: String,
+        encryptOptions: EncryptOptions
+    ): InputStream {
+        if (storeName == "") {
+            throw IllegalArgumentException("empty storeName")
+        }
+
+        if (keyName == "") {
+            throw IllegalArgumentException("empty keyName")
+        }
+        
+        var url = "http://${host}:${port}/v1.0-alpha1/crypto/${storeName}/encrypt"
+
+        let res = httpClient.newCall(
+            Request.builder().url(url).put(StreamRequestBody(
+                stream
+            ))
+            .header("dapr-key-name", keyName)
+            .header(
+                "dapr-key-wrap-algorithm",
+                encryptOptions.keyWrapAlgorithm.toString()
+            )
+            .header(
+                "dapr-omit-decryption-key-name",
+                encryptOptions.omitDecryptionKeyName?.toString() ?? ""
+            )
+            .header(
+                "dapr-decryption-key-name",
+                encryptOptions.decryptionKeyName ?? ""
+            )
+            .header(
+                "dapr-data-encryption-cipher",
+                encryptOptions.dataEncryptionCipher?.toString() ?? ""
+            )
+            .build()
+        ).execute()
+
+        return match (res.getCode()) {
+            case 200 => res.getBody().getOrThrow().getSource() |> toInputStream
+            case _ => throw res.getAs<DaprException>()
+        }
+    }
+
+    public func decrypt(
+        storeName: String,
+        stream: InputStream,
+        keyName: String
+    ): InputStream {
+        if (storeName == "") {
+            throw IllegalArgumentException("empty storeName")
+        }
+
+        if (keyName == "") {
+            throw IllegalArgumentException("empty keyName")
+        }
+        
+        var url = "http://${host}:${port}/v1.0-alpha1/crypto/${storeName}/decrypt"
+
+        let res = httpClient.newCall(
+            Request.builder().url(url).put(StreamRequestBody(
+                stream
+            ))
+            .header("dapr-key-name", keyName)
+            .build()
+        ).execute()
+        
+        return match (res.getCode()) {
+            case 200 => res.getBody().getOrThrow().getSource() |> toInputStream
+            case _ => throw res.getAs<DaprException>()
+        }
+    }
 }
 

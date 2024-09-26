@@ -14,3 +14,11 @@ extend ResponseBody {
         T.deserialize(DataModel.fromJson(this.getJson()))
     }
 }
+
+public func toInputStream(source: Source): InputStream {
+    let result = ByteArrayStream()
+    try (r = source) {
+        while (source.read(result, 4096) > 0) {}
+    } catch (e: EOFException) {}
+    return result
+}

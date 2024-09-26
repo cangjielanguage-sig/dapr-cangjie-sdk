@@ -342,4 +342,35 @@ public interface DaprClient {
      * @param attributeValue Custom attribute value.
      */
     func setMetadata(attributeName: String, attributeValue: String): Unit
+
+
+    /**
+     * Encrypts a value provided as a byte array using a specified key and crypto component.
+     *
+     * @param storeName The name of the configuration store, which can be found in the metadata.name field in the component file.
+     * @param stream The data to be encrypted.
+     * @param keyName The name of the key to use for the encryption operation.
+     * @param encryptOptions Options for encryption.
+     * @return The encrypted data.
+     */
+    func encrypt(
+        storeName: String,
+        stream: InputStream,
+        keyName: String,
+        encryptOptions: EncryptOptions
+    ): InputStream
+
+    /**
+     * Decrypts a value provided as a byte array using a specified key and crypto component.
+     * 
+     * @param storeName The name of the configuration store, which can be found in the metadata.name field in the component file.
+     * @param stream The data to be decrypted.
+     * @param keyName The name of the key to use for the decryption operation.
+     * @return The decrypted data.
+     */
+    func decrypt(
+        storeName: String,
+        stream: InputStream,
+        keyName: String
+    ): InputStream
 }
