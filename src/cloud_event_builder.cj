@@ -18,72 +18,72 @@ public class CloudEventBuilder<T> where T <: Serializable<T> & Equatable<T> {
 
     public func specversion(specversion: String) {
         cloudEventSpecversion = specversion
-        this
+        return this
     }
 
     public func eventType(eventType: String) {
         cloudEventType = eventType
-        this
+        return this
     }
 
     public func source(source: String) {
         cloudEventSource = source
-        this
+        return this
     }
 
     public func subject(subject: String) {
         cloudEventSubject = subject
-        this
+        return this
     }
 
     public func id(id: String) {
         cloudEventId = id
-        this
+        return this
     }
 
     public func time(time: DateTime) {
         cloudEventTime = time
-        this
+        return this
     }
 
     public func datacontenttype(datacontenttype: String) {
         cloudEventDatacontenttype = datacontenttype
-        this
+        return this
     }
 
     public func data(data: T) {
         cloudEventData = data
-        this
+        return this
     }
 
     public func binaryData(binaryData: Array<Byte>) {
         cloudEventBinaryData = binaryData
-        this
+        return this
     }
 
     public func pubsubname(pubsubname: String) {
         cloudEventPubsubname = pubsubname
-        this
+        return this
     }
 
     public func topic(topic: String) {
         cloudEventTopic = topic
-        this
+        return this
     }
 
     public func traceid(traceid: String) {
         cloudEventTraceid = traceid
-        this
+        return this
     }
 
     public func traceparent(traceparent: String) {
         cloudEventTraceparent = traceparent
-        this
+        return this
     }
 
     public func tracestate(tracestate: String) {
         cloudEventTracestate = tracestate
-        this
+        return this
     }
 
     public func build(): CloudEvent<T> {
@@ -99,7 +99,7 @@ public class CloudEventBuilder<T> where T <: Serializable<T> & Equatable<T> {
             throw IllegalStateException("missing event type")
         }
 
-        CloudEvent<T>(
+        return CloudEvent<T>(
             cloudEventSpecversion,
             cloudEventType.getOrThrow(),
             cloudEventSource.getOrThrow(),

@@ -26,7 +26,7 @@ public interface DaprClient {
         pubsubName: String,
         topic: String
     ): Unit {
-        publishEvent(
+        return publishEvent(
             pubsubName, topic,
             EmptyMap<String, String>()
         )
@@ -47,7 +47,7 @@ public interface DaprClient {
         topic: String,
         meta: Map<String, String>
     ): Unit {
-        publishEvent(
+        return publishEvent(
             pubsubName, topic,
             Array<Byte>(),
             "",
@@ -67,7 +67,7 @@ public interface DaprClient {
         topic: String,
         data: DataModel
     ): Unit {
-        publishEvent(
+        return publishEvent(
             pubsubName,
             topic,
             data,
@@ -92,7 +92,7 @@ public interface DaprClient {
         data: DataModel,
         meta: Map<String, String>
     ): Unit {
-        publishEvent(
+        return publishEvent(
             pubsubName, topic,
             data.toJson().toJsonString().toArray(),
             if (isCloudEvent(data)) {
@@ -140,7 +140,7 @@ public interface DaprClient {
         topic: String,
         data: Array<DataModel>
     ): BulkPublishResponse {
-        bulkPublishEvent(
+        return bulkPublishEvent(
             pubsubName,
             topic,
             data,
@@ -176,7 +176,7 @@ public interface DaprClient {
         storeName: String,
         key: String
     ): Map<String, String> {
-        getSecret(storeName, key, EmptyMap<String, String>())
+        return getSecret(storeName, key, EmptyMap<String, String>())
     }
 
     /**
@@ -202,7 +202,7 @@ public interface DaprClient {
     func getBulkSecret(
         storeName: String
     ): Map<String, Map<String, String>> {
-        getBulkSecret(storeName, EmptyMap<String, String>())
+        return getBulkSecret(storeName, EmptyMap<String, String>())
     }
 
     /**
@@ -227,7 +227,7 @@ public interface DaprClient {
     func getConfiguration(
         storeName: String
     ): Map<String, ConfigurationItem> {
-        getConfiguration(storeName, [])
+        return getConfiguration(storeName, [])
     }
 
     /**
@@ -251,7 +251,7 @@ public interface DaprClient {
     func subscribeConfiguration(
         storeName: String
     ): String {
-        subscribeConfiguration(storeName, [])
+        return subscribeConfiguration(storeName, [])
     }
 
     /**

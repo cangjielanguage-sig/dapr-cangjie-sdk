@@ -8,20 +8,20 @@ public class DaprHttpClientBuilder {
 
     public func host(host: String) {
         apiHost = host
-        this
+        return this
     }
 
     public func port(port: Int32) {
         apiPort = port
-        this
+        return this
     }
 
     public func httpClient(httpClient: HttpClient) {
         client = httpClient
-        this
+        return this
     }
 
     public func build(): DaprClient {
-        DaprHttpClient(apiHost, apiPort, client)
+        return DaprHttpClient(apiHost, apiPort, client)
     }
 }

@@ -27,7 +27,8 @@ public class DaprHttpClient <: DaprClient {
             port: port.toString(),
             path: "/v1.0/invoke/${appId}/method/${methodName}"
         )
-        httpClient.newCall(
+
+        return httpClient.newCall(
             request.newBuilder().url(url)
                 .build()
         ).execute()
@@ -63,6 +64,7 @@ public class DaprHttpClient <: DaprClient {
                 data
             )).build()
         ).execute()
+
         match (res.getCode()) {
             case 204 => return
             case _ => throw res.getAs<DaprException>()
@@ -115,7 +117,7 @@ public class DaprHttpClient <: DaprClient {
                 request.serialize().toJson().toJsonString()
             )).build()
         ).execute()
-        match (res.getCode()) {
+        return match (res.getCode()) {
             case 204 => BulkPublishResponse([])
             case 500 => res.getAs<BulkPublishResponse>()
             case _ => throw res.getAs<DaprException>()
@@ -148,7 +150,7 @@ public class DaprHttpClient <: DaprClient {
         let res = httpClient.newCall(
             Request.builder().url(url).get().build()
         ).execute()
-        match (res.getCode()) {
+        return match (res.getCode()) {
             case 200 => res.getAs<HashMap<String, String>>()
             case _ => throw res.getAs<DaprException>()
         }
@@ -175,7 +177,7 @@ public class DaprHttpClient <: DaprClient {
         let res = httpClient.newCall(
             Request.builder().url(url).get().build()
         ).execute()
-        match (res.getCode()) {
+        return match (res.getCode()) {
             case 200 =>
                 res.getAs<HashMap<
                     String, HashMap<String, String>
@@ -207,7 +209,7 @@ public class DaprHttpClient <: DaprClient {
         let res = httpClient.newCall(
             Request.builder().url(url).get().build()
         ).execute()
-        match (res.getCode()) {
+        return match (res.getCode()) {
             case 200 => res.getAs<HashMap<String, ConfigurationItem>>()
             case 204 => EmptyMap<String, ConfigurationItem>()
             case _ => throw res.getAs<DaprException>()
@@ -235,7 +237,7 @@ public class DaprHttpClient <: DaprClient {
         let res = httpClient.newCall(
             Request.builder().url(url).get().build()
         ).execute()
-        match (res.getCode()) {
+        return match (res.getCode()) {
             case 200 => res.getAs<SubscribeConfigurationResponse>().id
             case _ => throw res.getAs<DaprException>()
         }
@@ -256,7 +258,7 @@ public class DaprHttpClient <: DaprClient {
         let res = httpClient.newCall(
             Request.builder().url(url).get().build()
         ).execute()
-        match (res.getCode()) {
+        return match (res.getCode()) {
             case 200 | 500 => 
                 let r = res.getAs<UnsubscribeConfigurationResponse>()
                 if (r.ok ?? false) {
@@ -302,7 +304,7 @@ public class DaprHttpClient <: DaprClient {
                 )
             ).build()
         ).execute()
-        match (res.getCode()) {
+        return match (res.getCode()) {
             case 200 => res.getAs<LockResponse>().success
             case _ => throw res.getAs<DaprException>()
         }
@@ -337,7 +339,7 @@ public class DaprHttpClient <: DaprClient {
                 )
             ).build()
         ).execute()
-        match (res.getCode()) {
+        return match (res.getCode()) {
             case 200 => res.getAs<UnlockResponse>().status
             case _ => throw res.getAs<DaprException>()
         }
@@ -353,7 +355,7 @@ public class DaprHttpClient <: DaprClient {
         let res = httpClient.newCall(
             Request.builder().url(url).get().build()
         ).execute()
-        res.getCode() >= 200 && res.getCode() < 300
+        return res.getCode() >= 200 && res.getCode() < 300
     }
 
     /**
@@ -366,7 +368,7 @@ public class DaprHttpClient <: DaprClient {
         let res = httpClient.newCall(
             Request.builder().url(url).get().build()
         ).execute()
-        res.getCode() >= 200 && res.getCode() < 300
+        return res.getCode() >= 200 && res.getCode() < 300
     }
 
     /**
@@ -390,7 +392,7 @@ public class DaprHttpClient <: DaprClient {
         let res = httpClient.newCall(
             Request.builder().url(url).get().build()
         ).execute()
-        match (res.getCode()) {
+        return match (res.getCode()) {
             case 200 => res.getAs<GetMetadataResponse>()
             case _ => throw Exception("getting metadata failed")
         }

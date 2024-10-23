@@ -7,7 +7,7 @@ public class FailedEntry <: Serializable<FailedEntry> {
     ) {}
 
     public func serialize(): DataModel {
-        DataModelStruct()
+        return DataModelStruct()
             .add(field<String>("entryId", entryId))
             .add(field<String>("error", error))
     }
@@ -17,7 +17,7 @@ public class FailedEntry <: Serializable<FailedEntry> {
             case d: DataModelStruct => d
             case _ => throw Exception("this data is not DataModelStruct")
         }
-        FailedEntry(
+        return FailedEntry(
             String.deserialize(dms.get("entryId")),
             String.deserialize(dms.get("error"))
         )
@@ -30,7 +30,7 @@ public class BulkPublishResponse <: Serializable<BulkPublishResponse> {
     ) {}
 
     public func serialize(): DataModel {
-        DataModelStruct()
+        return DataModelStruct()
             .add(field<Array<FailedEntry>>("failedEntries", failedEntries))
     }
 
@@ -39,7 +39,7 @@ public class BulkPublishResponse <: Serializable<BulkPublishResponse> {
             case d: DataModelStruct => d
             case _ => throw Exception("this data is not DataModelStruct")
         }
-        BulkPublishResponse(
+        return BulkPublishResponse(
             Array<FailedEntry>.deserialize(dms.get("failedEntries"))
         )
     }

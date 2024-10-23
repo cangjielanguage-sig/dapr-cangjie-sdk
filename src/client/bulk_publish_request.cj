@@ -8,7 +8,7 @@ internal class BulkPublishRequest <: Serializable<BulkPublishRequest> {
     ) {}
 
     public func serialize(): DataModel {
-        DataModelStruct()
+        return DataModelStruct()
             .add(field<String>("entryId", entryId))
             .add(Field("event", event))
             .add(field<String>("contentType", contentType))
@@ -19,7 +19,7 @@ internal class BulkPublishRequest <: Serializable<BulkPublishRequest> {
             case d: DataModelStruct => d
             case _ => throw Exception("this data is not DataModelStruct")
         }
-        BulkPublishRequest(
+        return BulkPublishRequest(
             String.deserialize(dms.get("entryId")),
             dms.get("event"),
             String.deserialize(dms.get("contentType"))
