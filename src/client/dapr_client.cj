@@ -1,5 +1,7 @@
 package dapr_cangjie_sdk.client
 
+private let emptyStringMap = EmptyMap<String, String>()
+
 public interface DaprClient {
 
     /**
@@ -28,7 +30,7 @@ public interface DaprClient {
     ): Unit {
         return publishEvent(
             pubsubName, topic,
-            EmptyMap<String, String>()
+            emptyStringMap
         )
     }
     
@@ -71,7 +73,7 @@ public interface DaprClient {
             pubsubName,
             topic,
             data,
-            EmptyMap<String, String>()
+            emptyStringMap
         )
     }
 
@@ -144,7 +146,7 @@ public interface DaprClient {
             pubsubName,
             topic,
             data,
-            EmptyMap<String, String>()
+            emptyStringMap
         )
     }
 
@@ -166,6 +168,41 @@ public interface DaprClient {
     ): BulkPublishResponse
 
     /**
+     * Invokes a Dapr output binding.
+     *
+     * @param bindingName The name of the binding store.
+     * @param operation Dapr bindings support various operations, such as `create`. See the [different specs](https://docs.dapr.io/reference/components-reference/supported-bindings/) on each binding to see the list of supported operations.
+     * @param data The payload to be sent to the output binding.
+     */
+    func invokeBinding(
+        bindingName: String,
+        operation: String,
+        data: DataModel
+    ): Response {
+        return invokeBinding(
+            bindingName,
+            operation,
+            data,
+            emptyStringMap
+        )
+    }
+
+    /**
+     * Invokes a Dapr output binding.
+     *
+     * @param bindingName The name of the binding store.
+     * @param operation Dapr bindings support various operations, such as `create`. See the [different specs](https://docs.dapr.io/reference/components-reference/supported-bindings/) on each binding to see the list of supported operations.
+     * @param data The payload to be sent to the output binding.
+     * @param meta Optional metadata.
+     */
+    func invokeBinding(
+        bindingName: String,
+        operation: String,
+        data: DataModel,
+        meta: Map<String, String>
+    ): Response
+
+    /**
      * Gets the value of a secret for a given secret store.
      * 
      * @param storeName The name of the secret store to get the secret from.
@@ -176,7 +213,7 @@ public interface DaprClient {
         storeName: String,
         key: String
     ): Map<String, String> {
-        return getSecret(storeName, key, EmptyMap<String, String>())
+        return getSecret(storeName, key, emptyStringMap)
     }
 
     /**
@@ -202,7 +239,7 @@ public interface DaprClient {
     func getBulkSecret(
         storeName: String
     ): Map<String, Map<String, String>> {
-        return getBulkSecret(storeName, EmptyMap<String, String>())
+        return getBulkSecret(storeName, emptyStringMap)
     }
 
     /**

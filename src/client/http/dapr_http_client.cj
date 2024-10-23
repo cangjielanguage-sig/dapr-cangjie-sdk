@@ -124,6 +124,41 @@ public class DaprHttpClient <: DaprClient {
         }
     }
 
+    public func invokeBinding(
+        bindingName: String,
+        operation: String,
+        data: DataModel,
+        meta: Map<String, String>
+    ): Response {
+        if (bindingName == "") {
+            throw IllegalArgumentException("empty bindingName")
+        }
+        if (operation == "") {
+            throw IllegalArgumentException("empty operation")
+        }
+        let url = "http://${host}:${port}/v1.0/bindings/${bindingName}"
+        let request = InvokeBindingRequest(
+            data,
+            HashMap(meta),
+            operation
+        )
+
+        let res = httpClient.newCall(
+            Request.builder().url(url).post(
+                RealRequestBody.create(
+                    MediaType.parse("application/json"),
+                    request.serialize().toJson().toJsonString()
+                )
+            ).build()
+        ).execute()
+
+        return if (res.getCode() >= 200 && res.getCode() < 300) {
+            res
+        } else {
+            throw res.getAs<DaprException>()
+        }
+    }
+
     public func getSecret(
         storeName: String,
         key: String,
