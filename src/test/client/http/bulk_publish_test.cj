@@ -3,7 +3,7 @@ package dapr_cangjie_sdk.test.client.http
 import std.unittest.testmacro.*
 
 @Test
-class TestBulkPublish {
+class BulkPublishTest {
     @TestCase
     func bulkPublishEvent_withEmptyPubsubName() {
         let client = TestDaprHttpClientBuilder()

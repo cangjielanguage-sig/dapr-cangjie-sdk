@@ -5,7 +5,7 @@ import std.sync.*
 import std.time.*
 
 @Test
-class TestHealth {
+class HealthTest {
     @TestCase
     func checkHealth_ready() {
         let client = TestDaprHttpClientBuilder()

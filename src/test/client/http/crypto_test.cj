@@ -4,7 +4,7 @@ import std.unittest.testmacro.*
 import std.io.*
 
 @Test
-class TestCrypto {
+class CryptoTest {
     @TestCase
     func encrypt_emptyStoreName() {
         let client = TestDaprHttpClientBuilder()

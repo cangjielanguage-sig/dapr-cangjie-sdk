@@ -3,7 +3,7 @@ package dapr_cangjie_sdk.test.client.http
 import std.unittest.testmacro.*
 
 @Test
-class TestSecret {
+class SecretTest {
     @TestCase
     func getSecret_validRequest() {
          let client = TestDaprHttpClientBuilder()

@@ -3,7 +3,7 @@ package dapr_cangjie_sdk.test.util
 import std.unittest.testmacro.*
 
 @Test
-class TestEmptyIterator {
+class EmptyIteratorTest {
     @TestCase
     func next_returnNone() {
         @Assert(EmptyIterator<Object>().next().isNone())
@@ -11,7 +11,7 @@ class TestEmptyIterator {
 }
 
 @Test
-class TestEmptyCollection {
+class EmptyCollectionTest {
     @TestCase
     func size_return0() {
         let x = EmptyCollection<Object>()
@@ -36,7 +36,7 @@ class TestEmptyCollection {
 }
 
 @Test
-class TestEmptyEquatableCollection {
+class EmptyEquatableCollectionTest {
     @TestCase
     func contains_returnFalse() {
         @Assert(EmptyEquatableCollection<Bool>().contains(true), false)
@@ -57,7 +57,7 @@ class TestEmptyEquatableCollection {
 }
 
 @Test
-class TestEmptyMap {
+class EmptyMapTest {
     let unit = { => }()
     @TestCase
     func get_returnNone() {

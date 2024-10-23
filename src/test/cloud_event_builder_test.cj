@@ -3,7 +3,7 @@ package dapr_cangjie_sdk.test
 import std.unittest.testmacro.*
 
 @Test
-class TestCloudEventBuilder {
+class CloudEventBuilderTest {
     @TestCase
     func build_withNoId() {
         @AssertThrows[IllegalStateException]({

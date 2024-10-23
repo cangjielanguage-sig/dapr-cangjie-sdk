@@ -4,7 +4,7 @@ import std.unittest.testmacro.*
 import encoding.url.*
 
 @Test
-class TestConfiguration {
+class ConfigurationTest {
     @TestCase
     func getConfiguration_emptyStoreName() {
         let client = TestDaprHttpClientBuilder()

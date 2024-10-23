@@ -4,7 +4,7 @@ import std.unittest.testmacro.*
 import encoding.url.*
 
 @Test
-class TestLock {
+class LockTest {
     @TestCase
     func lock_emptyStoreName() {
         let client = TestDaprHttpClientBuilder()

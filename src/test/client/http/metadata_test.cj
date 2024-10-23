@@ -3,7 +3,7 @@ package dapr_cangjie_sdk.test.client.http
 import std.unittest.testmacro.*
 
 @Test
-class TestMetadata {
+class MetadataTest {
     @TestCase
     func getMetadata_success() {
         let client = TestDaprHttpClientBuilder()

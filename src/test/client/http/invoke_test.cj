@@ -3,7 +3,7 @@ package dapr_cangjie_sdk.test.client.http
 import std.unittest.testmacro.*
 
 @Test
-class TestInvoke {
+class InvokeTest {
     @TestCase
     func invokeMethod_validRequest() {
         let client = TestDaprHttpClientBuilder()

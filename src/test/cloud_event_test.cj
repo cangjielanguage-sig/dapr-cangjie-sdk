@@ -37,7 +37,7 @@ class TestData <: Serializable<TestData> & Equatable<TestData> {
     }
 }
 @Test
-class TestCloudEvent {
+class CloudEventTest {
     @TestCase
     func deserialize_withObjectData() {
         let content = """
