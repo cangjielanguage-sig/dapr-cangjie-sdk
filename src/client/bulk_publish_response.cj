@@ -1,46 +1,18 @@
 package dapr_cangjie_sdk.client
 
-public class FailedEntry <: Serializable<FailedEntry> {
+import hongtools.macros.*
+
+@HTSerializable
+public class FailedEntry {
     public FailedEntry(
         public var entryId: String,
         public var error: String
     ) {}
-
-    public func serialize(): DataModel {
-        return DataModelStruct()
-            .add(field<String>("entryId", entryId))
-            .add(field<String>("error", error))
-    }
-
-    public static func deserialize(dm: DataModel): FailedEntry {
-        let dms = match (dm) {
-            case d: DataModelStruct => d
-            case _ => throw Exception("this data is not DataModelStruct")
-        }
-        return FailedEntry(
-            String.deserialize(dms.get("entryId")),
-            String.deserialize(dms.get("error"))
-        )
-    }
 }
 
-public class BulkPublishResponse <: Serializable<BulkPublishResponse> {
+@HTSerializable
+public class BulkPublishResponse {
     public BulkPublishResponse(
         public var failedEntries: Array<FailedEntry>
     ) {}
-
-    public func serialize(): DataModel {
-        return DataModelStruct()
-            .add(field<Array<FailedEntry>>("failedEntries", failedEntries))
-    }
-
-    public static func deserialize(dm: DataModel): BulkPublishResponse {
-        let dms = match (dm) {
-            case d: DataModelStruct => d
-            case _ => throw Exception("this data is not DataModelStruct")
-        }
-        return BulkPublishResponse(
-            Array<FailedEntry>.deserialize(dms.get("failedEntries"))
-        )
-    }
 }
