@@ -17,7 +17,7 @@
 ## 说明 / Notice
 本项目是 [SIGCANGJIE / 仓颉兴趣组](https://gitcode.com/SIGCANGJIE) 培育的社区项目。
 
-![2380adae4fd36919cfb48d186d9de288151942f07848394f2767cee26de8436b.png](https://raw.gitcode.com/PermissionDog/json2cangjie/attachment/uploads/11c6a220-b84c-475a-ab44-04ba72af0137/2380adae4fd36919cfb48d186d9de288151942f07848394f2767cee26de8436b.png '2380adae4fd36919cfb48d186d9de288151942f07848394f2767cee26de8436b.png')
+<center><img src="https://raw.gitcode.com/SIGCANGJIE/homepage/attachment/uploads/eda83126-b3fc-4e77-b09e-cd213274004f/sigcangjie.png" /></center>
 
 This project is supervised by [@zhangyin-gitcode](https://gitcode.com/zhangyin_gitcode) (HUAWEI Developer Advocate)
 
