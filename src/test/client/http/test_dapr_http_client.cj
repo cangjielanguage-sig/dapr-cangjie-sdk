@@ -7,7 +7,7 @@ open class ByteArraySource <: Source {
     var closed = false
     public ByteArraySource(let byteArray: Array<UInt8>) {}
 
-    public func read(bytes: ByteArrayStream, byteCount: Int64): Int64 {
+    public func read(bytes: ByteBuffer, byteCount: Int64): Int64 {
         if (pos >= this.byteArray.size) {
             return 0
         }

@@ -7,17 +7,17 @@ class StreamRequestBody <: RequestBody {
     StreamRequestBody(
         inputStream: InputStream
     ) {
-        let byteArrayStream = ByteArrayStream()
+        let byteBuffer = ByteBuffer()
         let buf = Array<Byte>(4096, repeat: 0)
         while (true) {
             let n = inputStream.read(buf)
             if (n == 0) {
                 break
             }
-            byteArrayStream.write(buf[..n])
+            byteBuffer.write(buf[..n])
         }
 
-        data = byteArrayStream.readToEnd()
+        data = byteBuffer.bytes()
     }
 
     public func contentType(): Option<MediaType> {
@@ -33,7 +33,7 @@ class StreamRequestBody <: RequestBody {
     }
 
     public func get(): InputStream {
-        let stream = ByteArrayStream()
+        let stream = ByteBuffer()
         stream.write(data)
         return stream
     }

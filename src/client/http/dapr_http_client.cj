@@ -159,6 +159,229 @@ public class DaprHttpClient <: DaprClient {
         }
     }
 
+    public func invokeActor(
+        actorType: String,
+        actorId: String,
+        method: String,
+        request: Request
+    ): Response {
+        if (actorType == "") {
+            throw IllegalArgumentException("empty actorType")
+        }
+        if (actorId == "") {
+            throw IllegalArgumentException("empty actorId")
+        }
+        if (method == "") {
+            throw IllegalArgumentException("empty method")
+        }
+        let url = request.getUrl().replace(
+            scheme: "http",
+            hostName: host,
+            port: port.toString(),
+            path: "/v1.0/actors/${actorType}/${actorId}/method/${method}"
+        )
+
+        let res = httpClient.newCall(
+            request.newBuilder().url(url)
+                .build()
+        ).execute()
+
+        return match (res.getCode()) {
+            case 500 => throw res.getAs<DaprException>()
+            case _ => res
+        }
+    }
+
+    public func saveActorStateTransactionally(
+        actorType: String,
+        actorId: String,
+        operations: Array<ActorStateOperation>
+    ): Unit {
+        if (actorType == "") {
+            throw IllegalArgumentException("empty actorType")
+        }
+        if (actorId == "") {
+            throw IllegalArgumentException("empty actorId")
+        }
+
+        var url = "http://${host}:${port}/v1.0/actors/${actorType}/${actorId}/state"
+        let res = httpClient.newCall(
+            Request.builder().url(url).post(
+                RealRequestBody.create(
+                    MediaType.parse("application/json"),
+                    operations.serialize().toJson().toJsonString()
+                )
+            ).build()
+        ).execute()
+        return match (res.getCode()) {
+            case 204 => ()
+            case _ => throw res.getAs<DaprException>()
+        }
+    }
+
+    public func getActorState(
+        actorType: String,
+        actorId: String,
+        key: String
+    ): DataModel {
+        if (actorType == "") {
+            throw IllegalArgumentException("empty actorType")
+        }
+        if (actorId == "") {
+            throw IllegalArgumentException("empty actorId")
+        }
+        if (key == "") {
+            throw IllegalArgumentException("empty key")
+        }
+
+        var url = "http://${host}:${port}/v1.0/actors/${actorType}/${actorId}/state/${key}"
+        let res = httpClient.newCall(
+            Request.builder().url(url).get().build()
+        ).execute()
+        return match (res.getCode()) {
+            case 200 => res.getAsDataModel()
+            case 204 => DataModelNull()
+            case _ => throw res.getAs<DaprException>()
+        }
+    }
+
+    public func registerActorReminder(
+        actorType: String,
+        actorId: String,
+        name: String,
+        reminder: ActorReminder
+    ): Unit {
+        if (actorType == "") {
+            throw IllegalArgumentException("empty actorType")
+        }
+        if (actorId == "") {
+            throw IllegalArgumentException("empty actorId")
+        }
+        if (name == "") {
+            throw IllegalArgumentException("empty name")
+        }
+
+        var url = "http://${host}:${port}/v1.0/actors/${actorType}/${actorId}/reminders/${name}"
+        let res = httpClient.newCall(
+            Request.builder().url(url).post(
+                RealRequestBody.create(
+                    MediaType.parse("application/json"),
+                    reminder.serialize().toJson().toJsonString()
+                )
+            ).build()
+        ).execute()
+        return match (res.getCode()) {
+            case 204 => ()
+            case _ => throw res.getAs<DaprException>()
+        }
+    }
+
+    public func getActorReminder(
+        actorType: String,
+        actorId: String,
+        name: String
+    ): ?ActorReminder {
+        if (actorType == "") {
+            throw IllegalArgumentException("empty actorType")
+        }
+        if (actorId == "") {
+            throw IllegalArgumentException("empty actorId")
+        }
+        if (name == "") {
+            throw IllegalArgumentException("empty name")
+        }
+
+        var url = "http://${host}:${port}/v1.0/actors/${actorType}/${actorId}/reminders/${name}"
+        let res = httpClient.newCall(
+            Request.builder().url(url).get().build()
+        ).execute()
+        return match (res.getCode()) {
+            case 200 => res.getAs<Option<ActorReminder>>()
+            case _ => throw res.getAs<DaprException>()
+        }
+    }
+
+    public func unregisterActorReminder(
+        actorType: String,
+        actorId: String,
+        name: String
+    ): Unit {
+        if (actorType == "") {
+            throw IllegalArgumentException("empty actorType")
+        }
+        if (actorId == "") {
+            throw IllegalArgumentException("empty actorId")
+        }
+        if (name == "") {
+            throw IllegalArgumentException("empty name")
+        }
+
+        var url = "http://${host}:${port}/v1.0/actors/${actorType}/${actorId}/reminders/${name}"
+        let res = httpClient.newCall(
+            Request.builder().url(url).delete(None).build()
+        ).execute()
+        return match (res.getCode()) {
+            case 204 => ()
+            case _ => throw res.getAs<DaprException>()
+        }
+    }
+
+    public func registerActorTimer(
+        actorType: String,
+        actorId: String,
+        name: String,
+        timer: ActorTimer
+    ): Unit {
+        if (actorType == "") {
+            throw IllegalArgumentException("empty actorType")
+        }
+        if (actorId == "") {
+            throw IllegalArgumentException("empty actorId")
+        }
+        if (name == "") {
+            throw IllegalArgumentException("empty name")
+        }
+
+        var url = "http://${host}:${port}/v1.0/actors/${actorType}/${actorId}/timers/${name}"
+        let res = httpClient.newCall(
+            Request.builder().url(url).post(
+                RealRequestBody.create(
+                    MediaType.parse("application/json"),
+                    timer.serialize().toJson().toJsonString()
+                )
+            ).build()
+        ).execute()
+        return match (res.getCode()) {
+            case 204 => ()
+            case _ => throw res.getAs<DaprException>()
+        }
+    }
+
+    public func unregisterActorTimer(
+        actorType: String,
+        actorId: String,
+        name: String
+    ): Unit {
+        if (actorType == "") {
+            throw IllegalArgumentException("empty actorType")
+        }
+        if (actorId == "") {
+            throw IllegalArgumentException("empty actorId")
+        }
+        if (name == "") {
+            throw IllegalArgumentException("empty name")
+        }
+
+        var url = "http://${host}:${port}/v1.0/actors/${actorType}/${actorId}/timers/${name}"
+        let res = httpClient.newCall(
+            Request.builder().url(url).delete(None).build()
+        ).execute()
+        return match (res.getCode()) {
+            case 204 => ()
+            case _ => throw res.getAs<DaprException>()
+        }
+    }
+
     public func getSecret(
         storeName: String,
         key: String,

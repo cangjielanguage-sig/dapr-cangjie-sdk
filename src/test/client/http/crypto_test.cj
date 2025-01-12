@@ -192,7 +192,7 @@ func toStream(str: String): InputStream {
 }
 
 func toStream(arr: Array<Byte>): InputStream {
-    let stream = ByteArrayStream()
+    let stream = ByteBuffer()
     stream.write(arr)
     stream
 }

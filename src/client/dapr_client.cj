@@ -203,6 +203,119 @@ public interface DaprClient {
     ): Response
 
     /**
+     * Invokes an actor method through Dapr.
+     *
+     * @param actorType The actor type.
+     * @param actorId The actor ID.
+     * @param method The name of the method to invoke.
+     * @param request The request to pass to the actor being invoked.
+     * @return The response returned by the invoked actor on the remote app.
+     */
+    func invokeActor(
+        actorType: String,
+        actorId: String,
+        method: String,
+        request: Request
+    ): Response
+
+    /**
+     * Persists the change to the state for an actor as a multi-item transaction.
+     *
+     * @param actorType The actor type.
+     * @param actorId The actor ID.
+     * @param operations With the ActorStateTTL feature enabled, actor clients can set the `ttlInSeconds` field in the transaction metadata to have the state expire after that many seconds. If the `ttlInSeconds` field is not set, the state will not expire.
+     */
+    func saveActorStateTransactionally(
+        actorType: String,
+        actorId: String,
+        operations: Array<ActorStateOperation>
+    ): Unit
+
+    /**
+     * Gets the state for an actor using a specified key.
+     *
+     * @param actorType The actor type.
+     * @param actorId The actor ID.
+     * @param key The key for the state value.
+     * @return The state value.
+     */
+    func getActorState(
+        actorType: String,
+        actorId: String,
+        key: String
+    ): DataModel
+
+    /**
+     * Creates a persistent reminder for an actor.
+     *
+     * @param actorType The actor type.
+     * @param actorId The actor ID.
+     * @param name The name of the reminder to create.
+     * @param reminder The reminder to create.
+     */
+    func registerActorReminder(
+        actorType: String,
+        actorId: String,
+        name: String,
+        reminder: ActorReminder
+    ): Unit
+
+    /**
+     * Gets a reminder for an actor.
+     *
+     * @param actorType The actor type.
+     * @param actorId The actor ID.
+     * @param name The name of the reminder to get.
+     * @return The reminder.
+     */
+    func getActorReminder(
+        actorType: String,
+        actorId: String,
+        name: String
+    ): ?ActorReminder
+
+    /**
+     * Deletes a reminder for an actor.
+     *
+     * @param actorType The actor type.
+     * @param actorId The actor ID.
+     * @param name The name of the reminder to delete.
+     */
+    func unregisterActorReminder(
+        actorType: String,
+        actorId: String,
+        name: String
+    ): Unit
+
+    /**
+     * Creates a timer for an actor.
+     *
+     * @param actorType The actor type.
+     * @param actorId The actor ID.
+     * @param name The name of the timer to create.
+     * @param timer The timer to create.
+     */
+    func registerActorTimer(
+        actorType: String,
+        actorId: String,
+        name: String,
+        timer: ActorTimer
+    ): Unit
+
+    /**
+     * Deletes a timer for an actor.
+     *
+     * @param actorType The actor type.
+     * @param actorId The actor ID.
+     * @param name The name of the timer to delete.
+     */
+    func unregisterActorTimer(
+        actorType: String,
+        actorId: String,
+        name: String
+    ): Unit
+
+    /**
      * Gets the value of a secret for a given secret store.
      * 
      * @param storeName The name of the secret store to get the secret from.

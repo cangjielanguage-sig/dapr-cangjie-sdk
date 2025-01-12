@@ -19,6 +19,10 @@ case "$1" in
         echo "Executing coverage report generation, please ensure that the test has been run"
         cjcov --root=./ -i src -e src/test --html-details -o reports/cov
         ;;
+    clean)
+        echo "Cleaning working directory"
+        rm -r *.gcda *.gcno build_gcno_output .cache target cov_output
+        ;;
     *)
         echo "Invalid argument."
         echo "Usage: $0 [build|test|cov]"

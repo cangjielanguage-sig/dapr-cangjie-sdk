@@ -1,10 +1,9 @@
 [dependencies]
-  httpclient4cj = { git = "https://gitcode.com/Cangjie-TPC/httpclient4cj.git", output-type = "static" }
-  hongtools = { git = "https://gitcode.com/PermissionDog/hongtools" }
+  httpclient4cj = { git = "https://gitcode.com/Cangjie-TPC/httpclient4cj", output-type = "static" }
+  hongtools = { git = "https://gitcode.com/Cangjie-SIG/hongtools" }
 
 [package]
-  cjc-version = "0.55.3"
-  # compile-option = "--debug-macro"
+  cjc-version = "0.57.3"
   compile-option = ""
   description = "nothing here"
   link-option = ""

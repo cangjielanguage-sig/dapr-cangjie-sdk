@@ -16,6 +16,10 @@ if "%~1"=="build" (
 ) else if "%~1"=="cov" (
     echo Executing coverage report generation, please ensure that the test has been run
     cjcov --root=./ -i src -e src/test --html-details -o reports/cov
+) else if "%~1"=="clean" (
+    echo Cleaning working directory
+    del /s *.gcda *.gcno
+    rmdir /s /q build_gcno_output .cache target cov_output
 ) else (
     echo Invalid argument.
     echo Usage: %0 [build^|test^|cov]
