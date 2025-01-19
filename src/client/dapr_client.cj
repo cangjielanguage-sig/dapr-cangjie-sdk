@@ -119,7 +119,6 @@ public interface DaprClient {
      *   ttlInSeconds - The number of seconds for the message to expire\n
      *   rawPayload - Boolean to determine if Dapr should publish the event without wrapping it as CloudEvent\n
      * @note Additional metadata parameters are available based on each pubsub component.
-     * @return A BulkPublishResponse containing information about failed entries.
      */
     func publishEvent(
         pubsubName: String,
@@ -159,6 +158,7 @@ public interface DaprClient {
      * @param meta Optional metadata. This can include the following:\n
      *   rawPayload - Boolean to determine if Dapr should publish the event without wrapping it as CloudEvent\n
      *   maxBulkPubBytes - Maximum bytes to publish in a bulk publish request\n
+     * @return A BulkPublishResponse containing information about failed entries.
      */
     func bulkPublishEvent(
         pubsubName: String,
