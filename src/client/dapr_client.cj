@@ -173,6 +173,7 @@ public interface DaprClient {
      * @param bindingName The name of the binding store.
      * @param operation Dapr bindings support various operations, such as `create`. See the [different specs](https://docs.dapr.io/reference/components-reference/supported-bindings/) on each binding to see the list of supported operations.
      * @param data The payload to be sent to the output binding.
+     * @return Response
      */
     func invokeBinding(
         bindingName: String,
@@ -194,6 +195,7 @@ public interface DaprClient {
      * @param operation Dapr bindings support various operations, such as `create`. See the [different specs](https://docs.dapr.io/reference/components-reference/supported-bindings/) on each binding to see the list of supported operations.
      * @param data The payload to be sent to the output binding.
      * @param meta Optional metadata.
+     * @return Response
      */
     func invokeBinding(
         bindingName: String,
@@ -430,7 +432,7 @@ public interface DaprClient {
     /**
      * Acquires a lock by supplying a named lock owner and the resource ID to lock
      *
-     * @param storeName The name of the configuration store, which can be found in the metadata.name field in the component file.
+     * @param storeName The name of the lock store, which can be found in the metadata.name field in the component file.
      * @param resourceId The ID of the resource to lock.
      * @param lockOwner The name of the lock owner. Should be set to a unique value per-request.
      * @param expiryInSeconds The time in seconds to hold the lock before it expires.
@@ -446,7 +448,7 @@ public interface DaprClient {
     /**
      * Unlocks an existing lock based on the lock owner and resource id
      * 
-     * @param storeName The name of the configuration store, which can be found in the metadata.name field in the component file.
+     * @param storeName The name of the lock store, which can be found in the metadata.name field in the component file.
      * @param resourceId The ID of the resource to lock.
      * @param lockOwner The name of the lock owner. Should be set to a unique value per-request.
      * @return Unlock result.
