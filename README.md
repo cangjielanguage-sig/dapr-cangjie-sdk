@@ -557,7 +557,288 @@ dapr_cangjie_sdk = { git = "https://gitcode.com/PermissionDog/dapr-cangjie-sdk",
 
 ### 功能示例
 
-TODO
+#### 远程服务调用示例
+
+功能示例描述:
+
+使用Node.js实现一个加法服务，在仓颉平台上通过名称自动发现该服务并调用。
+
+加法服务代码如下：
+
+```javascript
+import express from 'express'
+const app = express()
+app.post('/add', (req, res) => {
+    let nums: number[] = req.body.nums 
+    res.json({
+        result: nums.reduce((a, b) => a + b, 0)
+    })
+})
+```
+
+仓颉调用代码如下：
+```cangjie
+// 创建 dapr 客户端
+let client = DaprHttpClientBuilder()
+    .host("localhost")  // 指定 dapr sidecar 地址
+    .port(3500)         // 指定 dapr sidecar 端口号
+    .build()
+// 要调用的服务名称
+let serviceName = "add-service"
+// 要调用的方法
+let method = "add"
+let nums = [ 1, 2, 3 ]
+// 调用服务
+let res = client.invokeMethod(serviceName, method, Request
+    .builder().post(RealRequestBody.create(
+        MediaType.parse("application/json; charset=utf-8"),
+        """
+        {
+            "nums": [${nums}]
+        }
+        """))
+    .build())
+let data = res.getBody().getOrThrow().getString()
+```
+
+执行结果如下：
+
+```bash
+6
+```
+
+#### 事件发布示例
+
+功能示例描述:
+
+使用Node.js实现一个简易的订单服务并订阅订单事件，在仓颉平台上发布订单事件。
+
+订单服务代码如下：
+
+```javascript
+import express from 'express'
+const app = express()
+// 订阅 event.type 为 order 的事件
+app.post('/orders', (req, res) => {
+    console.log('/orders', req.headers['content-type'], req.body)
+    res.json({ok: true})
+})
+
+// 订阅 event.type 不为 order 的事件
+app.post('/otherorders', (req, res) => {
+    console.log('/otherorders', req.headers['content-type'], req.body)
+    res.json({ok: true})
+})
+
+// 声明订阅的事件及路由规则
+app.get('/dapr/subscribe', (req, res) => {
+    res.json([
+        {
+            pubsubname: "my-pubsub",
+            topic: "newOrder",
+            routes: {
+                rules: [
+                    {
+                        match: 'event.type == "order"',
+                        path: '/orders'
+                    },
+                ],
+                default: '/otherorders'
+            }
+        }
+    ])
+})
+```
+
+仓颉事件发布代码如下：
+
+```cangjie
+// 创建 dapr 客户端
+let client = DaprHttpClientBuilder()
+    .host("localhost")  // 指定 dapr sidecar 地址
+    .port(3500)         // 指定 dapr sidecar 端口号
+    .build()
+// pubsub 名称
+let pubsubName = "my-pubsub"
+// 主题
+let topic = "newOrder"
+// 发送事件数据，由 dapr 封装为 CloudEvent
+// 未指定事件类型，将被路由至 /otherorders
+client.publishEvent(pubsubName, topic, 
+    HashMap<String, String>([
+        ("foo", "bar")                 // 事件数据
+    ]).serialize()
+)
+
+// 创建自定义 CloudEvent
+// 指定事件类型为 order，将被路由至 /orders
+let cloudEvent = CloudEventBuilder<HashMap<String, String>>()
+    .id("A123-456-789")
+    .subject("mysubject")
+    .eventType("order")                // 指定事件类型
+    .source("mysource")
+    .data(HashMap<String, String>([
+        ("foo", "bar")                 // 事件数据
+    ]))
+    .build()
+// 发送原始 CloudEvent 数据
+client.publishEvent(pubsubName, topic, 
+    cloudEvent.serialize())
+```
+
+执行结果如下（Node.js订单服务输出）：
+
+```bash
+/otherorders application/cloudevents+json {
+  data: { key1: 'value1' },
+  datacontenttype: 'application/json',
+  id: '70c3cacd-cd82-4b63-910d-f253ae61370b',
+  pubsubname: 'my-pubsub',
+  source: 'cj',
+  specversion: '1.0',
+  time: '2025-01-09T09:08:30Z',
+  topic: 'newOrder',
+  traceid: '00-b3a53c7b4dadfb4f9effa6b53c70f641-45fd7c0198ec93ce-01',
+  traceparent: '00-b3a53c7b4dadfb4f9effa6b53c70f641-45fd7c0198ec93ce-01',
+  tracestate: '',
+  type: 'com.dapr.event.sent'
+}
+/orders application/cloudevents+json {
+  data: { key1: 'value1' },
+  id: 'A123-456-789',
+  pubsubname: 'my-pubsub',
+  source: 'mysource',
+  specversion: '1.0',
+  subject: 'mysubject',
+  time: '2025-01-09T09:09:22Z',
+  topic: 'newOrder',
+  traceid: '00-af55508c64e4e2dc2f739df94f0f0636-18ccf48645039501-01',
+  traceparent: '00-af55508c64e4e2dc2f739df94f0f0636-18ccf48645039501-01',
+  tracestate: '',
+  type: 'order'
+}
+```
+
+#### 获取配置信息示例
+
+功能示例描述:
+
+通过store名称和键从数据库（如redis）中获取配置信息，支持同时获取多个值。
+
+示例代码如下：
+
+```cangjie
+// 创建 dapr 客户端
+let client = DaprHttpClientBuilder()
+    .host("localhost")  // 指定 dapr sidecar 地址
+    .port(3500)         // 指定 dapr sidecar 端口号
+    .build()
+// 对应的 configuration store
+let storeName = "store-name"
+// 要查询的键
+let keys = ["key1", "key2"]
+// 得到查询到的配置信息
+client.getConfiguration(storeName, keys)
+```
+
+执行结果如下（使用JSON表示）：
+
+```json
+{
+  "key1": {
+    "value": "foobar",
+    "version": "2"
+  },
+  "key2": {
+    "value": "foo"
+  }
+}
+```
+
+#### 分布式锁示例
+
+功能示例描述:
+
+通过store名称和资源ID为某个资源添加分布式锁。
+
+示例代码如下：
+
+```cangjie
+// 创建 dapr 客户端
+let client = DaprHttpClientBuilder()
+    .host("localhost")  // 指定 dapr sidecar 地址
+    .port(3500)         // 指定 dapr sidecar 端口号
+    .build()
+// 对应的 lock store
+let storeName = "store-name"
+// 用于标识资源的 ID
+let resourceId = "foo-bar"
+// 标记所有者
+let owner = "owner-name"
+// 标记过期时间，单位为秒
+let expiryInSeconds = 60
+// 上锁
+try {
+    client.lock(storeName, resourceId, owner, expiryInSeconds)
+    println("上锁成功")
+} catch (e: DaprException) {
+    println("上锁失败")
+}
+// 重复上锁
+try {
+    client.lock(storeName, resourceId, owner, expiryInSeconds)
+    println("上锁成功")
+} catch (e: DaprException) {
+    println("上锁失败")
+}
+// 解锁
+client.unlock(storeName, resourceId, owner)
+// 上锁
+try {
+    client.lock(storeName, resourceId, owner, expiryInSeconds)
+    println("上锁成功")
+} catch (e: DaprException) {
+    println("上锁失败")
+}
+```
+
+执行结果如下：
+
+```bash
+上锁成功
+上锁失败
+上锁成功
+```
+
+#### 获取秘密
+
+功能示例描述:
+
+通过store名称和键获取密钥、密码或数据库连接字符串等不便于存放在代码中的数据。
+
+示例代码如下：
+
+```cangjie
+// 创建 dapr 客户端
+let client = DaprHttpClientBuilder()
+    .host("localhost")  // 指定 dapr sidecar 地址
+    .port(3500)         // 指定 dapr sidecar 端口号
+    .build()
+// 对应的 secret store
+let storeName = "store-name"
+// 要获取的键
+let key = "ConnectionStrings:TextItemContext"
+// 获取 secret
+client.getSecret(storeName, "ConnectionStrings:TextItemContext")
+```
+
+执行结果如下：
+
+```json
+{
+    "ConnectionStrings:TextItemContext": "Server=recall-sqldata;Database=RecAll.TextListDb;User Id=sa;Password=Pass@word;TrustServerCertificate=true"
+}
+```
 
 ## 约束与限制
 
