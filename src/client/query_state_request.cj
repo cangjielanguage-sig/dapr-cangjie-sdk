@@ -81,7 +81,7 @@ extend QueryStateFilter <: Serializable<QueryStateFilter> {
         }
     }
     public static func deserialize(
-        dm: DataModel
+        _: DataModel
     ): QueryStateFilter {
         throw UnsupportedException()
     }
