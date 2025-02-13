@@ -1,8 +1,5 @@
 package dapr_cangjie_sdk.client
 
-import hongtools.macros.*
-
-@HTSerializable
 public class ActorReminder {
     public ActorReminder(
         public var dueTime: ?String,
@@ -10,4 +7,28 @@ public class ActorReminder {
         public var ttl: ?String,
         public var data: DataModel
     ) {}
+}
+
+extend ActorReminder <: Serializable<ActorReminder> {
+    public func serialize(): DataModel {
+        return DataModelStruct()
+            .add(field("dueTime", dueTime))
+            .add(field("period", period))
+            .add(field("ttl", ttl))
+            .add(Field("data", data))
+    }
+    public static func deserialize(
+        dm: DataModel
+    ): ActorReminder {
+        let dms = match(dm) {
+            case d: DataModelStruct => d
+            case _ => throw Exception("this data is not DataModelStruct")
+        }
+        return ActorReminder( 
+            Option<String>.deserialize(dms.get("dueTime")),
+            Option<String>.deserialize(dms.get("period")),
+            Option<String>.deserialize(dms.get("ttl")),
+            dms.get("data")
+        )
+    }
 }

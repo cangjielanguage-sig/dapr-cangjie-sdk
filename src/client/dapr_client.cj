@@ -1,6 +1,6 @@
 package dapr_cangjie_sdk.client
 
-private let emptyStringMap = EmptyMap<String, String>()
+private let emptyStringMap = HashMap<String, String>()
 
 public interface DaprClient {
 
@@ -166,6 +166,238 @@ public interface DaprClient {
         data: Array<DataModel>,
         meta: Map<String, String>
     ): BulkPublishResponse
+
+    /**
+     * Saves an array of state objects.
+     *
+     * @param storeName The name of the state store.
+     * @param states The states to be saved.
+     * @param meta Optional metadata. This can include the following:\n
+     *   ttlInSeconds - The number of seconds for the message to expire.
+     */
+    func saveState(
+        storeName: String,
+        states: Array<StateItem>,
+        meta: Map<String, String>
+    ): Unit
+
+    /**
+     * Saves an array of state objects.
+     *
+     * @param storeName The name of the state store.
+     * @param states The states to be saved.
+     */
+    func saveState(
+        storeName: String,
+        states: Array<StateItem>
+    ): Unit {
+        saveState(storeName, states, emptyStringMap)
+    }
+
+    /**
+     * Get the state for a specific key.
+     *
+     * @param storeName The name of the state store.
+     * @param key The key of the desired state.
+     * @param consistency Read consistency mode.
+     * @param meta Optional metadata.
+     * @return The state.
+     */
+    func getState(
+        storeName: String,
+        key: String,
+        consistency: ?StateConsistency,
+        meta: Map<String, String>
+    ): StateItem
+
+    /**
+     * Get the state for a specific key.
+     *
+     * @param storeName The name of the state store.
+     * @param key The key of the desired state.
+     * @param meta Optional metadata.
+     * @return The state.
+     */
+    func getState(
+        storeName: String,
+        key: String
+    ): StateItem {
+        return getState(
+            storeName,
+            key,
+            None,
+            emptyStringMap
+        )
+    }
+
+    /**
+     * Get a list of states for a given list of keys.
+     *
+     * @param storeName The name of the state store.
+     * @param keys The list of keys to get values for.
+     * @param parallelism The number of concurrent get operations the Dapr runtime will issue to the state store. a value equal to or smaller than 0 means max parallelism.
+     * @param meta Optional metadata.
+     * @return The list of states. If a state is not found, the corresponding StateItem value will be set to DataModelNull.
+     */
+    func getBulkState(
+        storeName: String,
+        keys: Array<String>,
+        parallelism: Int,
+        meta: Map<String, String>
+    ): Array<StateItem>
+
+    /**
+     * Get a list of states for a given list of keys.
+     *
+     * @param storeName The name of the state store.
+     * @param keys The list of keys to get values for.
+     * @param parallelism The number of concurrent get operations the Dapr runtime will issue to the state store. a value equal to or smaller than 0 means max parallelism.
+     * @return The list of states. If a state is not found, the corresponding StateItem value will be set to DataModelNull.
+     */
+    func getBulkState(
+        storeName: String,
+        keys: Array<String>,
+        parallelism: Int
+    ): Array<StateItem> {
+        return getBulkState(
+            storeName,
+            keys,
+            parallelism,
+            emptyStringMap
+        )
+    }
+    
+    /**
+     * Delete the state for a specific key.
+     *
+     * @param storeName The name of the state store.
+     * @param key The key of the state.
+     * @param options Delete options.
+     * @param etag ETag associated with the key to be deleted.
+     * @param meta Optional metadata.
+     */
+    func deleteState(
+        storeName: String,
+        key: String,
+        options: ?StateOptions,
+        etag: ?String,
+        meta: Map<String, String>
+    ): Unit
+
+    /**
+     * Delete the state for a specific key.
+     *
+     * @param storeName The name of the state store.
+     * @param key The key of the state.
+     * @param options Delete options.
+     * @param etag ETag associated with the key to be deleted.
+     */
+    func deleteState(
+        storeName: String,
+        key: String,
+        options: ?StateOptions,
+        etag: ?String
+    ): Unit {
+        deleteState(
+            storeName,
+            key,
+            options,
+            etag,
+            emptyStringMap
+        )
+    }
+
+    /**
+     * Delete the state for a specific key.
+     *
+     * @param storeName The name of the state store.
+     * @param key The key of the state.
+     */
+    func deleteState(
+        storeName: String,
+        key: String
+    ): Unit {
+        deleteState(storeName, key, None, None)
+    }
+
+    /**
+     * Query the key/value state.
+     * 
+     * @param storeName The name of the state store.
+     * @param request The query request.
+     * @param meta Optional metadata.
+     * @return An array of objects along with a token
+     */
+    func queryState(
+        storeName: String,
+        request: QueryStateRequest,
+        meta: Map<String, String>
+    ): QueryStateResponse
+
+    /**
+     * Query the key/value state.
+     * 
+     * @param storeName The name of the state store.
+     * @param request The query request.
+     * @return An array of objects along with a token
+     */
+    func queryState(
+        storeName: String,
+        request: QueryStateRequest
+    ): QueryStateResponse {
+        return queryState(storeName, request, emptyStringMap)
+    }
+
+    /**
+     * Execute state transaction.
+     *
+     * @param storeName The name of the state store.
+     * @param request The state transaction request.
+     */
+    func execStateTransaction(
+        storeName: String,
+        request: StateTransactionRequest
+    ): Unit
+
+    /**
+     * Execute state transaction.
+     *
+     * @param storeName The name of the state store.
+     * @param operations An array of state operation.
+     * @param meta The metadata for the transaction that applies to all operations.
+     */
+    func execStateTransaction(
+        storeName: String,
+        operations: Array<StateOperation>,
+        meta: HashMap<String, String>
+    ): Unit {
+        execStateTransaction(
+            storeName,
+            StateTransactionRequest(
+                operations,
+                meta
+            )
+        )
+    }
+
+    /**
+     * Execute state transaction.
+     *
+     * @param storeName The name of the state store.
+     * @param operations An array of state operation.
+     */
+    func execStateTransaction(
+        storeName: String,
+        operations: Array<StateOperation>
+    ): Unit {
+        execStateTransaction(
+            storeName,
+            StateTransactionRequest(
+                operations,
+                None
+            )
+        )
+    }
 
     /**
      * Invokes a Dapr output binding.

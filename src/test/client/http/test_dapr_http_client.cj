@@ -48,6 +48,7 @@ class MockInterceptor <: Interceptor {
 class TestDaprHttpClientBuilder {
     var mockCode: Int64 = 200
     var mockBody: Option<ResponseBody> = None
+    let mockHeaders = HashMap<String, Array<String>>()
 
     var requestInterceptor: (Request) -> Unit = { _ => }
 
@@ -87,6 +88,11 @@ class TestDaprHttpClientBuilder {
         ))
         this
     }
+    
+    public func header(name: String, values: Array<String>) {
+        this.mockHeaders[name] = values
+        this
+    }
 
     public func request(requestInterceptor: (Request) -> Unit) {
         this.requestInterceptor = requestInterceptor
@@ -94,13 +100,17 @@ class TestDaprHttpClientBuilder {
     }
 
     public func build(): DaprClient {
+        let responseBuilder = Response.builder()
+            .code(mockCode)
+            .body(mockBody)
+        mockHeaders |> forEach { header =>
+            responseBuilder.header(header[0], header[1])
+        }
+        let response = responseBuilder.build()
         DaprHttpClientBuilder()
             .httpClient(HttpClient.builder()
                 .addInterceptor(MockInterceptor(
-                    Response.builder()
-                        .code(mockCode)
-                        .body(mockBody)
-                        .build(),
+                    response,
                     requestInterceptor
                 )).build())
             .host("mockhost")

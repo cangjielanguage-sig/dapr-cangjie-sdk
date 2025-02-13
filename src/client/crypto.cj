@@ -1,7 +1,5 @@
 package dapr_cangjie_sdk.client
 
-import hongtools.macros.*
-
 public enum KeyWrapAlgorithm <: ToString {
     | A256KW
     | A128CBC

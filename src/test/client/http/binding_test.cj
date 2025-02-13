@@ -1,13 +1,28 @@
 package dapr_cangjie_sdk.test.client.http
 
 import std.unittest.testmacro.*
-import hongtools.macros.*
-
-@HTSerializable
 private class TestData {
     TestData(
         let message: String
     ) {}
+}
+
+extend TestData <: Serializable<TestData> {
+    public func serialize(): DataModel {
+        return DataModelStruct()
+            .add(field("message", message))
+    }
+    public static func deserialize(
+        dm: DataModel
+    ): TestData {
+        let dms = match(dm) {
+            case d: DataModelStruct => d
+            case _ => throw Exception("this data is not DataModelStruct")
+        }
+        return TestData( 
+            String.deserialize(dms.get("message"))
+        )
+    }
 }
 
 @Test

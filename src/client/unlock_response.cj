@@ -1,12 +1,27 @@
 package dapr_cangjie_sdk.client
 
-import hongtools.macros.*
-
-@HTSerializable
 public class UnlockResponse {
     public UnlockResponse(
         public var status: UnlockResponseStatus
     ) {}
+}
+
+extend UnlockResponse <: Serializable<UnlockResponse> {
+    public func serialize(): DataModel {
+        return DataModelStruct()
+            .add(field("status", status))
+    }
+    public static func deserialize(
+        dm: DataModel
+    ): UnlockResponse {
+        let dms = match(dm) {
+            case d: DataModelStruct => d
+            case _ => throw Exception("this data is not DataModelStruct")
+        }
+        return UnlockResponse( 
+            UnlockResponseStatus.deserialize(dms.get("status"))
+        )
+    }
 }
 
 public enum UnlockResponseStatus <: Serializable<UnlockResponseStatus> {

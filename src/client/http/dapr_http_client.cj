@@ -96,7 +96,7 @@ public class DaprHttpClient <: DaprClient {
 
         let request = ArrayList<BulkPublishRequest>()
         for (i in 0..data.size) {
-            request.append(BulkPublishRequest(
+            request.add(BulkPublishRequest(
                 "${i}",
                 data[i],
                 if (isCloudEvent(data[i])) {
@@ -122,6 +122,208 @@ public class DaprHttpClient <: DaprClient {
             case 500 => res.getAs<BulkPublishResponse>()
             case _ => throw res.getAs<DaprException>()
         }
+    }
+
+    public func saveState(
+        storeName: String,
+        states: Array<StateItem>,
+        meta: Map<String, String>
+    ): Unit {
+        if (storeName == "") {
+            throw IllegalArgumentException("empty storeName")
+        }
+        
+        var url = "http://${host}:${port}/v1.0/state/${storeName}"
+        let query = Form()
+        for ((k, v) in meta) {
+            query.add("metadata.${k}", v)
+        }
+        // supports json only
+        query.add("metadata.contentType", "application/json")
+
+        if (!query.isEmpty()) {
+            url += "?${query.toEncodeString()}"
+        }
+
+        let res = httpClient.newCall(
+            Request.builder().url(url).post(RealRequestBody.create(
+                MediaType.parse("application/json"),
+                states.serialize().toJson().toJsonString()
+            )).build()
+        ).execute()
+        return match (res.getCode()) {
+            case 204 => ()
+            case _ => throw res.getAs<DaprException>()
+        }
+    }
+
+    public func getState(
+        storeName: String,
+        key: String,
+        consistency: ?StateConsistency,
+        meta: Map<String, String>
+    ): StateItem {
+        if (storeName == "") {
+            throw IllegalArgumentException("empty storeName")
+        }
+        if (key == "") {
+            throw IllegalArgumentException("empty key")
+        }
+
+        var url = "http://${host}:${port}/v1.0/state/${storeName}/${key}"
+        let query = Form()
+        for ((k, v) in meta) {
+            query.add("metadata.${k}", v)
+        }
+        if (let Some(v) <- consistency) {
+            query.add("consistency", v.toString())
+        }
+
+        if (!query.isEmpty()) {
+            url += "?${query.toEncodeString()}"
+        }
+
+        let res = httpClient.newCall(
+            Request.builder().url(url).get().build()
+        ).execute()
+        let value = match (res.getCode()) {
+            case 200 => res.getAsDataModel()
+            case 204 => DataModelNull()
+            case _ => throw res.getAs<DaprException>()
+        }
+        let etag = res.getHeader("Etag")
+        return StateItem(key, value, etag, None, None)
+    }
+
+    public func getBulkState(
+        storeName: String,
+        keys: Array<String>,
+        parallelism: Int,
+        meta: Map<String, String>
+    ): Array<StateItem> {
+        if (storeName == "") {
+            throw IllegalArgumentException("empty storeName")
+        }
+
+        var url = "http://${host}:${port}/v1.0/state/${storeName}/bulk"
+        let query = Form()
+        for ((k, v) in meta) {
+            query.add("metadata.${k}", v)
+        }
+
+        if (!meta.isEmpty()) {
+            url += "?${query.toEncodeString()}"
+        }
+
+        let request = GetBulkStateRequest(keys, parallelism)
+
+        let res = httpClient.newCall(
+            Request.builder().url(url).post(RealRequestBody.create(
+                MediaType.parse("application/json"),
+                request.serialize().toJson().toJsonString()
+            )).build()
+        ).execute()
+        return match (res.getCode()) {
+            case 200 => res.getAs<Array<StateItem>>()
+            case _ => throw res.getAs<DaprException>()
+        }
+    }
+
+    public func deleteState(
+        storeName: String,
+        key: String,
+        options: ?StateOptions,
+        etag: ?String,
+        meta: Map<String, String>
+    ): Unit {
+        if (storeName == "") {
+            throw IllegalArgumentException("empty storeName")
+        }
+        if (key == "") {
+            throw IllegalArgumentException("empty key")
+        }
+
+        var url = "http://${host}:${port}/v1.0/state/${storeName}/${key}"
+        let query = Form()
+        for ((k, v) in meta) {
+            query.add("metadata.${k}", v)
+        }
+        if (let Some(opt) <- options) {
+            if (let Some(v) <- opt.consistency) {
+                query.add("consistency", v.toString())
+            }
+            if (let Some(v) <- opt.concurrency) {
+                query.add("concurrency", v.toString())
+            }
+        }
+
+        if (!query.isEmpty()) {
+            url += "?${query.toEncodeString()}"
+        }
+
+        let req = Request.builder().url(url).delete(None)
+        if (let Some(v) <- etag) {
+            req.header("If-Match", v)
+        }
+        let res = httpClient.newCall(
+            req.build()
+        ).execute()
+        match (res.getCode()) {
+            case 204 => ()
+            case _ => throw res.getAs<DaprException>()
+        }
+    }
+
+    public func queryState(
+        storeName: String,
+        request: QueryStateRequest,
+        meta: Map<String, String>
+    ): QueryStateResponse {
+        if (storeName == "") {
+            throw IllegalArgumentException("empty storeName")
+        }
+        
+        var url = "http://${host}:${port}/v1.0-alpha1/state/${storeName}/query"
+        let query = Form()
+        for ((k, v) in meta) {
+            query.add("metadata.${k}", v)
+        }
+
+        if (!query.isEmpty()) {
+            url += "?${query.toEncodeString()}"
+        }
+
+        let res = httpClient.newCall(
+            Request.builder().url(url).post(RealRequestBody.create(
+                MediaType.parse("application/json"),
+                request.serialize().toJson().toJsonString()
+            )).build()
+        ).execute()
+        return match (res.getCode()) {
+            case 200 => res.getAs<QueryStateResponse>()
+            case _ => throw res.getAs<DaprException>()
+        }       
+    }
+
+    public func execStateTransaction(
+        storeName: String,
+        request: StateTransactionRequest
+    ): Unit {
+        if (storeName == "") {
+            throw IllegalArgumentException("empty storeName")
+        }
+
+        var url = "http://${host}:${port}/v1.0/state/${storeName}/transaction"
+
+        let req = Request.builder().url(url).post(RealRequestBody.create(
+                MediaType.parse("application/json"),
+                request.serialize().toJson().toJsonString()
+        )).build()
+        let res = httpClient.newCall(req).execute()
+        match (res.getCode()) {
+            case 204 => ()
+            case _ => throw res.getAs<DaprException>()
+        }       
     }
 
     public func invokeBinding(
@@ -469,7 +671,7 @@ public class DaprHttpClient <: DaprClient {
         ).execute()
         return match (res.getCode()) {
             case 200 => res.getAs<HashMap<String, ConfigurationItem>>()
-            case 204 => EmptyMap<String, ConfigurationItem>()
+            case 204 => HashMap<String, ConfigurationItem>()
             case _ => throw res.getAs<DaprException>()
         }
     }
