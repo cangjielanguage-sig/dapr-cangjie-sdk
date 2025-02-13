@@ -950,5 +950,56 @@ public class DaprHttpClient <: DaprClient {
             case _ => throw res.getAs<DaprException>()
         }
     }
+
+    public func scheduleJob(
+        job: Job
+    ): Unit {
+        if (job.name == "") {
+            throw IllegalArgumentException("empty job name")
+        }
+        var url = "http://${host}:${port}/v1.0-alpha1/jobs/${job.name}"
+
+        let req = Request.builder().url(url).post(RealRequestBody.create(
+                MediaType.parse("application/json"),
+                job.serialize().toJson().toJsonString()
+        )).build()
+        let res = httpClient.newCall(req).execute()
+        match (res.getCode()) {
+            case 204 => ()
+            case _ => throw res.getAs<DaprException>()
+        }       
+    }
+
+    public func getJob(
+        name: String
+    ): Job {
+        if (name == "") {
+            throw IllegalArgumentException("empty job name")
+        }
+        var url = "http://${host}:${port}/v1.0-alpha1/jobs/${name}"
+
+        let req = Request.builder().url(url).get().build()
+        let res = httpClient.newCall(req).execute()
+        match (res.getCode()) {
+            case 200 => res.getAs<Job>()
+            case _ => throw res.getAs<DaprException>()
+        }       
+    }
+
+    public func deleteJob(
+        name: String
+    ): Unit {
+        if (name == "") {
+            throw IllegalArgumentException("empty job name")
+        }
+        var url = "http://${host}:${port}/v1.0-alpha1/jobs/${name}"
+
+        let req = Request.builder().url(url).delete(None).build()
+        let res = httpClient.newCall(req).execute()
+        match (res.getCode()) {
+            case 204 => ()
+            case _ => throw res.getAs<DaprException>()
+        }       
+    }
 }
 

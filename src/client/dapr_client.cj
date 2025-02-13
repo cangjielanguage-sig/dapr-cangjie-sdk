@@ -757,4 +757,33 @@ public interface DaprClient {
         stream: InputStream,
         keyName: String
     ): InputStream
+
+
+    /**
+     * Schedules a job with a name.
+     *
+     * @param job The job to be created.
+     */
+    func scheduleJob(
+        job: Job
+    ): Unit
+
+    /**
+     * Gets a job from its name.
+     *
+     * @param name The name of the job.
+     * @return Job data.
+     */
+    func getJob(
+        name: String
+    ): Job
+
+    /**
+     * Deletes a named job.
+     *
+     * @param name The name of the job.
+     */
+    func deleteJob(
+        name: String
+    ): Unit
 }
