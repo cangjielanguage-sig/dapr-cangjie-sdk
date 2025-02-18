@@ -1,6 +1,7 @@
 [dependencies]
   # httpclient4cj = { git = "https://gitcode.com/Cangjie-TPC/httpclient4cj", output-type = "static" }
   httpclient4cj = { git = "https://gitcode.com/PermissionDog/httpclient4cj", output-type = "static", branch = "no-o2" }
+  tea = { git = "https://gitcode.com/yishengTH/tea.git" }
 
 [package]
   cjc-version = "0.58.3"
