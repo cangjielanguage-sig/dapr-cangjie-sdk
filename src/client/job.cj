@@ -37,7 +37,7 @@ extend Job <: Serializable<Job> {
             s.add(field("repeats", v))
         }
         ifSome(ttl) { v =>
-            s.add(field("ttl", ttl))
+            s.add(field("ttl", v))
         }
         return s
     }
