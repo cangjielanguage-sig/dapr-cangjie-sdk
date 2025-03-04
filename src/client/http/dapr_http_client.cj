@@ -365,8 +365,8 @@ public class DaprHttpClient <: DaprClient {
         actorType: String,
         actorId: String,
         method: String,
-        request: Request
-    ): Response {
+        param: ?DataModel
+    ): DataModel {
         if (actorType == "") {
             throw IllegalArgumentException("empty actorType")
         }
@@ -376,21 +376,28 @@ public class DaprHttpClient <: DaprClient {
         if (method == "") {
             throw IllegalArgumentException("empty method")
         }
-        let url = request.getUrl().replace(
-            scheme: "http",
-            hostName: host,
-            port: port.toString(),
-            path: "/v1.0/actors/${actorType}/${actorId}/method/${method}"
-        )
-
+        let url = "http://${host}:${port}/v1.0/actors/${actorType}/${actorId}/method/${method}"
+        let body = if (let Some(p) <- param) {
+            p.toJson().toJsonString()
+        } else {
+            ""
+        }
         let res = httpClient.newCall(
-            request.newBuilder().url(url)
-                .build()
+            Request.builder().url(url).post(
+                RealRequestBody.create(
+                    MediaType.parse("application/json"),
+                    body
+                )
+            ).build()
         ).execute()
 
         return match (res.getCode()) {
             case 500 => throw res.getAs<DaprException>()
-            case _ => res
+            case _ => if (res.getBody().isSome()) {
+                res.getAsDataModel()
+            } else {
+                DataModelNull()
+            }
         }
     }
 
@@ -425,7 +432,7 @@ public class DaprHttpClient <: DaprClient {
         actorType: String,
         actorId: String,
         key: String
-    ): DataModel {
+    ): ?DataModel {
         if (actorType == "") {
             throw IllegalArgumentException("empty actorType")
         }
@@ -442,7 +449,7 @@ public class DaprHttpClient <: DaprClient {
         ).execute()
         return match (res.getCode()) {
             case 200 => res.getAsDataModel()
-            case 204 => DataModelNull()
+            case 204 => None
             case _ => throw res.getAs<DaprException>()
         }
     }

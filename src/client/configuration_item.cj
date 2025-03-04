@@ -3,7 +3,7 @@ package dapr_cangjie_sdk.client
 public class ConfigurationItem {
     public ConfigurationItem(
         public var value: String,
-        public var version: String
+        public var version: ?String
     ) {}
 }
 
@@ -22,7 +22,7 @@ extend ConfigurationItem <: Serializable<ConfigurationItem> {
         }
         return ConfigurationItem( 
             String.deserialize(dms.get("value")),
-            String.deserialize(dms.get("version"))
+            Option<String>.deserialize(dms.get("version"))
         )
     }
 }

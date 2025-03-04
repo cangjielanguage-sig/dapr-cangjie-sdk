@@ -442,15 +442,31 @@ public interface DaprClient {
      * @param actorType The actor type.
      * @param actorId The actor ID.
      * @param method The name of the method to invoke.
-     * @param request The request to pass to the actor being invoked.
+     * @return The response returned by the invoked actor on the remote app.
+     */
+    func invokeActor(
+        actorType: String,
+        actorId: String,
+        method: String
+    ): DataModel {
+        return invokeActor(actorType, actorId, method, None)
+    }
+
+    /**
+     * Invokes an actor method through Dapr.
+     *
+     * @param actorType The actor type.
+     * @param actorId The actor ID.
+     * @param method The name of the method to invoke.
+     * @param param The param to pass to the actor being invoked.
      * @return The response returned by the invoked actor on the remote app.
      */
     func invokeActor(
         actorType: String,
         actorId: String,
         method: String,
-        request: Request
-    ): Response
+        param: ?DataModel
+    ): DataModel
 
     /**
      * Persists the change to the state for an actor as a multi-item transaction.
@@ -477,7 +493,7 @@ public interface DaprClient {
         actorType: String,
         actorId: String,
         key: String
-    ): DataModel
+    ): ?DataModel
 
     /**
      * Creates a persistent reminder for an actor.

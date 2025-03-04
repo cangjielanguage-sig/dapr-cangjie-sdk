@@ -5,17 +5,20 @@ public const metadataKeyTtlInSeconds = "ttlInSeconds"
 public class ActorStateOperationRequest {
     public ActorStateOperationRequest(
         public var key: String,
-        public var value: DataModel,
+        public var value: ?DataModel,
         public var metadata: ?HashMap<String, String>
     ) {}
 }
 
 extend ActorStateOperationRequest <: Serializable<ActorStateOperationRequest> {
     public func serialize(): DataModel {
-        return DataModelStruct()
+        let r = DataModelStruct()
             .add(field("key", key))
-            .add(Field("value", value))
             .add(field("metadata", metadata))
+        ifSome(value) { v =>
+            r.add(Field("value", v))
+        }
+        return r
     }
     public static func deserialize(
         dm: DataModel
@@ -26,7 +29,10 @@ extend ActorStateOperationRequest <: Serializable<ActorStateOperationRequest> {
         }
         return ActorStateOperationRequest( 
             String.deserialize(dms.get("key")),
-            dms.get("value"),
+            match (dms.get("value")) {
+                case _: DataModelNull => None
+                case other => other
+            },
             Option<HashMap<String, String>>.deserialize(dms.get("metadata"))
         )
     }
@@ -34,7 +40,7 @@ extend ActorStateOperationRequest <: Serializable<ActorStateOperationRequest> {
 
 public class ActorStateOperation {
     public ActorStateOperation(
-        public var operation: String,
+        public var operation: StateOperationType,
         public var request: ActorStateOperationRequest
     ) {}
 }
@@ -53,7 +59,7 @@ extend ActorStateOperation <: Serializable<ActorStateOperation> {
             case _ => throw Exception("this data is not DataModelStruct")
         }
         return ActorStateOperation( 
-            String.deserialize(dms.get("operation")),
+            StateOperationType.deserialize(dms.get("operation")),
             ActorStateOperationRequest.deserialize(dms.get("request"))
         )
     }

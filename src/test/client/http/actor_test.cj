@@ -15,13 +15,7 @@ class ActorTest {
             .build()
 
         client.invokeActor(
-            "stormtrooper", "50", "shoot",
-            Request.builder().post(
-                RealRequestBody.create(
-                    MediaType.parse("application/json"),
-                    "{}".toArray()
-                )
-            ).build()
+            "stormtrooper", "50", "shoot"
         )
     }
 
@@ -37,13 +31,7 @@ class ActorTest {
 
         @AssertThrows[IllegalArgumentException](
             client.invokeActor(
-                "", "50", "shoot",
-                Request.builder().post(
-                    RealRequestBody.create(
-                        MediaType.parse("application/json"),
-                        "{}".toArray()
-                    )
-                ).build()
+                "", "50", "shoot"
             )
         )
     }
@@ -60,13 +48,7 @@ class ActorTest {
 
         @AssertThrows[IllegalArgumentException](
             client.invokeActor(
-                "stormtrooper", "", "shoot",
-                Request.builder().post(
-                    RealRequestBody.create(
-                        MediaType.parse("application/json"),
-                        "{}".toArray()
-                    )
-                ).build()
+                "stormtrooper", "", "shoot"
             )
         )
     }
@@ -83,13 +65,7 @@ class ActorTest {
 
         @AssertThrows[IllegalArgumentException](
             client.invokeActor(
-                "stormtrooper", "50", "",
-                Request.builder().post(
-                    RealRequestBody.create(
-                        MediaType.parse("application/json"),
-                        "{}".toArray()
-                    )
-                ).build()
+                "stormtrooper", "50", ""
             )
         )
     }
@@ -111,13 +87,7 @@ class ActorTest {
 
         let e = @AssertThrows[DaprException](
             client.invokeActor(
-            "stormtrooper", "50", "shoot",
-            Request.builder().post(
-                RealRequestBody.create(
-                    MediaType.parse("application/json"),
-                    "{}".toArray()
-                )
-            ).build()
+            "stormtrooper", "50", "shoot"
         )
         )
         @Assert(e.errorCode, "ERR_ACTOR_RUNTIME_NOT_FOUND")
@@ -138,7 +108,7 @@ class ActorTest {
             "stormtrooper", "50",
             [
                 ActorStateOperation(
-                    "upsert", ActorStateOperationRequest(
+                    Upsert, ActorStateOperationRequest(
                         "key1",
                         "myData".serialize(),
                         HashMap([(metadataKeyTtlInSeconds, "3600")])
@@ -163,7 +133,7 @@ class ActorTest {
                 "", "50",
                 [
                     ActorStateOperation(
-                        "upsert", ActorStateOperationRequest(
+                        Upsert, ActorStateOperationRequest(
                             "key1",
                             "myData".serialize(),
                             HashMap([(metadataKeyTtlInSeconds, "3600")])
@@ -189,7 +159,7 @@ class ActorTest {
                 "stormtrooper", "",
                 [
                     ActorStateOperation(
-                        "upsert", ActorStateOperationRequest(
+                        Upsert, ActorStateOperationRequest(
                             "key1",
                             "myData".serialize(),
                             HashMap([(metadataKeyTtlInSeconds, "3600")])
@@ -220,7 +190,7 @@ class ActorTest {
                 "stormtrooper", "50",
                 [
                     ActorStateOperation(
-                        "upsert", ActorStateOperationRequest(
+                        Upsert, ActorStateOperationRequest(
                             "key1",
                             "myData".serialize(),
                             HashMap([(metadataKeyTtlInSeconds, "3600")])
@@ -261,7 +231,7 @@ class ActorTest {
         let dm = client.getActorState(
             "stormtrooper", "50", "key1"
         )
-        @Assert(String.deserialize(dm), "state")
+        @Assert(String.deserialize(dm.getOrThrow()), "state")
     }
 
     @TestCase
@@ -276,7 +246,7 @@ class ActorTest {
         let dm = client.getActorState(
             "stormtrooper", "50", "key1"
         )
-        @Assert(Option<String>.deserialize(dm).isNone())
+        @Assert(dm.isNone())
     }
 
     @TestCase

@@ -86,7 +86,7 @@ extend StateOperationType <: Serializable<StateOperationType> {
 public class StateOperationRequest {
     public StateOperationRequest(
         public var key: String,
-        public var value: DataModel,
+        public var value: ?DataModel,
         public var etag: ?String,
         public var options: ?StateOptions,
         public var metadata: ?HashMap<String, String>
@@ -95,12 +95,15 @@ public class StateOperationRequest {
 
 extend StateOperationRequest <: Serializable<StateOperationRequest> {
     public func serialize(): DataModel {
-        return DataModelStruct()
+        let r = DataModelStruct()
             .add(field("key", key))
-            .add(Field("value", value))
             .add(field("etag", etag))
             .add(field("options", options))
             .add(field("metadata", metadata))
+        ifSome(value) { v =>
+            r.add(Field("value", v))
+        }
+        return r
     }
     public static func deserialize(
         dm: DataModel
@@ -111,7 +114,10 @@ extend StateOperationRequest <: Serializable<StateOperationRequest> {
         }
         return StateOperationRequest( 
             String.deserialize(dms.get("key")),
-            dms.get("value"),
+            match (dms.get("value")) {
+                case _: DataModelNull => None
+                case other => other
+            },
             Option<String>.deserialize(dms.get("etag")),
             Option<StateOptions>.deserialize(dms.get("options")),
             Option<HashMap<String,String>>.deserialize(dms.get("metadata")),

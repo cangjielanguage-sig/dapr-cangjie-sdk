@@ -4,7 +4,7 @@
 
 <p align="center">
 <img alt="" src="https://img.shields.io/badge/release-v0.1.0-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjc-v0.53.13-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/cjc-v0.58.3-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjcov-87.9%25-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/state-孵化-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/domain-Cloud-brightgreen" style="display: inline-block;" />
@@ -531,17 +531,17 @@ public interface DaprClient {
 在 `cjpm.toml` 中的 `[dependencies]` 内添加如下内容：
 
 ```toml
-dapr_cangjie_sdk = { git = "https://gitcode.com/PermissionDog/dapr-cangjie-sdk", branch = "cj_0.53.13" }
+dapr_cangjie_sdk = { git = "https://gitcode.com/PermissionDog/dapr-cangjie-sdk", branch = "cj-0.58.3" }
 ```
 
 添加后 `cjpm.toml` 如下所示：
 
 ```toml
 [dependencies]
-  dapr_cangjie_sdk = { git = "https://gitcode.com/PermissionDog/dapr-cangjie-sdk", branch = "cj_0.53.13" }
+  dapr_cangjie_sdk = { git = "https://gitcode.com/PermissionDog/dapr-cangjie-sdk", branch = "cj-0.58.3" }
 
 [package]
-  cjc-version = "0.53.13"
+  cjc-version = "0.58.3"
   compile-option = ""
   description = "nothing here"
   link-option = ""
@@ -842,7 +842,7 @@ client.getSecret(storeName, "ConnectionStrings:TextItemContext")
 
 ## 约束与限制
 
-支持仓颉版本 `0.53.13`。
+支持仓颉版本 `0.58.3`。
 
 ## 开源协议
 [MIT License](LICENSE)
