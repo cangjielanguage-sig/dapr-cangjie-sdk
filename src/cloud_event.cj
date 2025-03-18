@@ -34,7 +34,7 @@ public class CloudEvent<T>
         }
         if (time.isSome()) {
             dms.add(field<String>("time",
-                time.getOrThrow().toString(DateTimeFormat.RFC3339)))
+                time.getOrThrow().format(DateTimeFormat.RFC3339)))
         }
         if (datacontenttype.isSome()) {
             dms.add(field<String>("datacontenttype", datacontenttype.getOrThrow()))
