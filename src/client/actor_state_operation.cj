@@ -3,7 +3,7 @@ package dapr_cangjie_sdk.client
 public const metadataKeyTtlInSeconds = "ttlInSeconds"
 
 // remove unused warnings
-let _ = metadataKeyTtlInSeconds
+let _ = { => metadataKeyTtlInSeconds }()
 
 public class ActorStateOperationRequest {
     public ActorStateOperationRequest(
