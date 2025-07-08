@@ -29,7 +29,8 @@ public class TeaActor {
         tea.delete("/actors/:actorType/:actorId") { ctx =>
             let actorType = ctx.param("actorType").getOrThrow()
             let actorId = ctx.param("actorId").getOrThrow()
-            try {
+            // remove warnings
+            let _ = try {
                 runtime.deactivate(actorType, actorId)
             } catch (e: IllegalArgumentException) {
                 ctx.setStatusCode(400)
