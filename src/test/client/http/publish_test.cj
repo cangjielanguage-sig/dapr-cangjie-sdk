@@ -123,7 +123,7 @@ class PublishTest {
             .request{ req =>
                 @Assert(req.url.queryForm.isEmpty())
                 @Assert(req.url.path, "/v1.0/publish/mypubsub/mytopic")
-                @Assert(req.headers.getFirst("Content-Type"), ["application/json"])
+                @Assert(req.headers.getFirst("Content-Type"), "application/json")
             }
             .build()
 
@@ -139,7 +139,7 @@ class PublishTest {
             .request{ req =>
                 @Assert(req.url.queryForm.get("metadata.rawPayload"), "true")
                 @Assert(req.url.path, "/v1.0/publish/mypubsub/mytopic")
-                @Assert(req.headers.getFirst("Content-Type"), ["application/json"])
+                @Assert(req.headers.getFirst("Content-Type"), "application/json")
             }
             .build()
 
