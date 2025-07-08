@@ -13,25 +13,22 @@ public class DaprHttpClient <: DaprClient {
     public func invokeMethod(
         appId: String,
         methodName: String,
-        request: Request
-    ): Response {
+        request: HttpRequest
+    ): HttpResponse {
         if (appId == "") {
             throw IllegalArgumentException("empty appId")
         }
         if (methodName == "") {
             throw IllegalArgumentException("empty methodName")
         }
-        let url = request.getUrl().replace(
+        request.url = request.url.replace().replace(
             scheme: "http",
             hostName: host,
             port: port.toString(),
             path: "/v1.0/invoke/${appId}/method/${methodName}"
         )
 
-        return httpClient.newCall(
-            request.newBuilder().url(url)
-                .build()
-        ).execute()
+        return httpClient.request(request)
     }
     
     public func publishEvent(
@@ -58,16 +55,16 @@ public class DaprHttpClient <: DaprClient {
             url += "?${query.toEncodeString()}"
         }
 
-        let res = httpClient.newCall(
-            Request.builder().url(url).post(RealRequestBody.create(
-                MediaType.parse(dataContentType),
-                data
-            )).build()
-        ).execute()
+        let res = httpClient.request(HttpRequest(
+            method: Post,
+            url: URL.parse(url),
+            headers: HttpHeaders([("Content-Type", [dataContentType])]),
+            body: HttpRequestBody(data)
+        ))
 
-        match (res.getCode()) {
+        match (res.status) {
             case 204 => return
-            case _ => throw res.getAs<DaprException>()
+            case _ => throw res.body.asJson<DaprException>()
         }
     }
 
@@ -111,16 +108,16 @@ public class DaprHttpClient <: DaprClient {
             ))
         }
 
-        let res = httpClient.newCall(
-            Request.builder().url(url).post(RealRequestBody.create(
-                MediaType.parse("application/json"),
-                request.serialize().toJson().toJsonString()
-            )).build()
-        ).execute()
-        return match (res.getCode()) {
+        let res = httpClient.request(HttpRequest(
+            method: Post,
+            url: URL.parse(url),
+            headers: HttpHeaders([("Content-Type", ["application/json"])]),
+            body: HttpRequestBody.fromJson(request)
+        ))
+        return match (res.status) {
             case 204 => BulkPublishResponse([])
-            case 500 => res.getAs<BulkPublishResponse>()
-            case _ => throw res.getAs<DaprException>()
+            case 500 => res.body.asJson<BulkPublishResponse>()
+            case _ => throw res.body.asJson<DaprException>()
         }
     }
 
@@ -145,15 +142,15 @@ public class DaprHttpClient <: DaprClient {
             url += "?${query.toEncodeString()}"
         }
 
-        let res = httpClient.newCall(
-            Request.builder().url(url).post(RealRequestBody.create(
-                MediaType.parse("application/json"),
-                states.serialize().toJson().toJsonString()
-            )).build()
-        ).execute()
-        return match (res.getCode()) {
+        let res = httpClient.request(HttpRequest(
+            method: Post,
+            url: URL.parse(url),
+            headers: HttpHeaders([("Content-Type", ["application/json"])]),
+            body: HttpRequestBody.fromJson(states)
+        ))
+        return match (res.status) {
             case 204 => ()
-            case _ => throw res.getAs<DaprException>()
+            case _ => throw res.body.asJson<DaprException>()
         }
     }
 
@@ -183,15 +180,16 @@ public class DaprHttpClient <: DaprClient {
             url += "?${query.toEncodeString()}"
         }
 
-        let res = httpClient.newCall(
-            Request.builder().url(url).get().build()
-        ).execute()
-        let value = match (res.getCode()) {
-            case 200 => res.getAsDataModel()
+        let res = httpClient.request(HttpRequest(
+            method: Get,
+            url: URL.parse(url),
+        ))
+        let value = match (res.status) {
+            case 200 => res.body.asJsonDataModel()
             case 204 => DataModelNull()
-            case _ => throw res.getAs<DaprException>()
+            case _ => throw res.body.asJson<DaprException>()
         }
-        let etag = res.getHeader("Etag")
+        let etag = res.headers.getFirst("Etag")
         return StateItem(key, value, etag, None, None)
     }
 
@@ -217,15 +215,15 @@ public class DaprHttpClient <: DaprClient {
 
         let request = GetBulkStateRequest(keys, parallelism)
 
-        let res = httpClient.newCall(
-            Request.builder().url(url).post(RealRequestBody.create(
-                MediaType.parse("application/json"),
-                request.serialize().toJson().toJsonString()
-            )).build()
-        ).execute()
-        return match (res.getCode()) {
-            case 200 => res.getAs<Array<StateItem>>()
-            case _ => throw res.getAs<DaprException>()
+        let res = httpClient.request(HttpRequest(
+            method: Post,
+            url: URL.parse(url),
+            headers: HttpHeaders([("Content-Type", ["application/json"])]),
+            body: HttpRequestBody.fromJson(request)
+        ))
+        return match (res.status) {
+            case 200 => res.body.asJson<Array<StateItem>>()
+            case _ => throw res.body.asJson<DaprException>()
         }
     }
 
@@ -261,16 +259,17 @@ public class DaprHttpClient <: DaprClient {
             url += "?${query.toEncodeString()}"
         }
 
-        let req = Request.builder().url(url).delete(None)
+        let req = HttpRequest(
+            method: HttpMethod.Delete,
+            url: URL.parse(url),
+        )
         if (let Some(v) <- etag) {
-            req.header("If-Match", v)
+            req.headers.add("If-Match", v)
         }
-        let res = httpClient.newCall(
-            req.build()
-        ).execute()
-        match (res.getCode()) {
+        let res = httpClient.request(req)
+        match (res.status) {
             case 204 => ()
-            case _ => throw res.getAs<DaprException>()
+            case _ => throw res.body.asJson<DaprException>()
         }
     }
 
@@ -293,15 +292,15 @@ public class DaprHttpClient <: DaprClient {
             url += "?${query.toEncodeString()}"
         }
 
-        let res = httpClient.newCall(
-            Request.builder().url(url).post(RealRequestBody.create(
-                MediaType.parse("application/json"),
-                request.serialize().toJson().toJsonString()
-            )).build()
-        ).execute()
-        return match (res.getCode()) {
-            case 200 => res.getAs<QueryStateResponse>()
-            case _ => throw res.getAs<DaprException>()
+        let res = httpClient.request(HttpRequest(
+            method: Post,
+            url: URL.parse(url),
+            headers: HttpHeaders([("Content-Type", ["application/json"])]),
+            body: HttpRequestBody.fromJson(request)
+        ))
+        return match (res.status) {
+            case 200 => res.body.asJson<QueryStateResponse>()
+            case _ => throw res.body.asJson<DaprException>()
         }       
     }
 
@@ -315,14 +314,16 @@ public class DaprHttpClient <: DaprClient {
 
         var url = "http://${host}:${port}/v1.0/state/${storeName}/transaction"
 
-        let req = Request.builder().url(url).post(RealRequestBody.create(
-                MediaType.parse("application/json"),
-                request.serialize().toJson().toJsonString()
-        )).build()
-        let res = httpClient.newCall(req).execute()
-        match (res.getCode()) {
+        let req = HttpRequest(
+            method: Post,
+            url: URL.parse(url),
+            headers: HttpHeaders([("Content-Type", ["application/json"])]),
+            body: HttpRequestBody.fromJson(request)
+        )
+        let res = httpClient.request(req)
+        match (res.status) {
             case 204 => ()
-            case _ => throw res.getAs<DaprException>()
+            case _ => throw res.body.asJson<DaprException>()
         }       
     }
 
@@ -331,7 +332,7 @@ public class DaprHttpClient <: DaprClient {
         operation: String,
         data: DataModel,
         meta: Map<String, String>
-    ): Response {
+    ): HttpResponse {
         if (bindingName == "") {
             throw IllegalArgumentException("empty bindingName")
         }
@@ -345,19 +346,17 @@ public class DaprHttpClient <: DaprClient {
             operation
         )
 
-        let res = httpClient.newCall(
-            Request.builder().url(url).post(
-                RealRequestBody.create(
-                    MediaType.parse("application/json"),
-                    request.serialize().toJson().toJsonString()
-                )
-            ).build()
-        ).execute()
+        let res = httpClient.request(HttpRequest(
+            method: Post,
+            url: URL.parse(url),
+            headers: HttpHeaders([("Content-Type", ["application/json"])]),
+            body:  HttpRequestBody.fromJson(request)
+        ))
 
-        return if (res.getCode() >= 200 && res.getCode() < 300) {
+        return if (res.status >= 200 && res.status < 300) {
             res
         } else {
-            throw res.getAs<DaprException>()
+            throw res.body.asJson<DaprException>()
         }
     }
 
@@ -382,20 +381,18 @@ public class DaprHttpClient <: DaprClient {
         } else {
             ""
         }
-        let res = httpClient.newCall(
-            Request.builder().url(url).post(
-                RealRequestBody.create(
-                    MediaType.parse("application/json"),
-                    body
-                )
-            ).build()
-        ).execute()
+        let res = httpClient.request(HttpRequest(
+            method: Post,
+            url: URL.parse(url),
+            headers: HttpHeaders([("Content-Type", ["application/json"])]),
+            body:  HttpRequestBody.fromJson(body)
+        ))
 
-        return match (res.getCode()) {
-            case 500 => throw res.getAs<DaprException>()
-            case _ => if (res.getBody().isSome()) {
-                res.getAsDataModel()
-            } else {
+        return match (res.status) {
+            case 500 => throw res.body.asJson<DaprException>()
+            case _ => try {
+                res.body.asJsonDataModel()
+            } catch (_: Exception) {
                 DataModelNull()
             }
         }
@@ -414,17 +411,15 @@ public class DaprHttpClient <: DaprClient {
         }
 
         var url = "http://${host}:${port}/v1.0/actors/${actorType}/${actorId}/state"
-        let res = httpClient.newCall(
-            Request.builder().url(url).post(
-                RealRequestBody.create(
-                    MediaType.parse("application/json"),
-                    operations.serialize().toJson().toJsonString()
-                )
-            ).build()
-        ).execute()
-        return match (res.getCode()) {
+        let res = httpClient.request(HttpRequest(
+            method: Post,
+            url: URL.parse(url),
+            headers: HttpHeaders([("Content-Type", ["application/json"])]),
+            body:  HttpRequestBody.fromJson(operations)
+        ))
+        return match (res.status) {
             case 204 => ()
-            case _ => throw res.getAs<DaprException>()
+            case _ => throw res.body.asJson<DaprException>()
         }
     }
 
@@ -444,13 +439,14 @@ public class DaprHttpClient <: DaprClient {
         }
 
         var url = "http://${host}:${port}/v1.0/actors/${actorType}/${actorId}/state/${key}"
-        let res = httpClient.newCall(
-            Request.builder().url(url).get().build()
-        ).execute()
-        return match (res.getCode()) {
-            case 200 => res.getAsDataModel()
+        let res = httpClient.request(HttpRequest(
+            method: Get,
+            url: URL.parse(url)
+        ))
+        return match (res.status) {
+            case 200 => res.body.asJsonDataModel()
             case 204 => None
-            case _ => throw res.getAs<DaprException>()
+            case _ => throw res.body.asJson<DaprException>()
         }
     }
 
@@ -471,17 +467,15 @@ public class DaprHttpClient <: DaprClient {
         }
 
         var url = "http://${host}:${port}/v1.0/actors/${actorType}/${actorId}/reminders/${name}"
-        let res = httpClient.newCall(
-            Request.builder().url(url).post(
-                RealRequestBody.create(
-                    MediaType.parse("application/json"),
-                    reminder.serialize().toJson().toJsonString()
-                )
-            ).build()
-        ).execute()
-        return match (res.getCode()) {
+        let res = httpClient.request(HttpRequest(
+            method: Post,
+            url: URL.parse(url),
+            headers: HttpHeaders([("Content-Type", ["application/json"])]),
+            body:  HttpRequestBody.fromJson(reminder)
+        ))
+        return match (res.status) {
             case 204 => ()
-            case _ => throw res.getAs<DaprException>()
+            case _ => throw res.body.asJson<DaprException>()
         }
     }
 
@@ -501,12 +495,13 @@ public class DaprHttpClient <: DaprClient {
         }
 
         var url = "http://${host}:${port}/v1.0/actors/${actorType}/${actorId}/reminders/${name}"
-        let res = httpClient.newCall(
-            Request.builder().url(url).get().build()
-        ).execute()
-        return match (res.getCode()) {
-            case 200 => res.getAs<Option<ActorReminder>>()
-            case _ => throw res.getAs<DaprException>()
+        let res = httpClient.request(HttpRequest(
+            method: Get,
+            url: URL.parse(url),
+        ))
+        return match (res.status) {
+            case 200 => res.body.asJson<Option<ActorReminder>>()
+            case _ => throw res.body.asJson<DaprException>()
         }
     }
 
@@ -526,12 +521,13 @@ public class DaprHttpClient <: DaprClient {
         }
 
         var url = "http://${host}:${port}/v1.0/actors/${actorType}/${actorId}/reminders/${name}"
-        let res = httpClient.newCall(
-            Request.builder().url(url).delete(None).build()
-        ).execute()
-        return match (res.getCode()) {
+        let res = httpClient.request(HttpRequest(
+            method: HttpMethod.Delete,
+            url: URL.parse(url)
+        ))
+        return match (res.status) {
             case 204 => ()
-            case _ => throw res.getAs<DaprException>()
+            case _ => throw res.body.asJson<DaprException>()
         }
     }
 
@@ -552,17 +548,15 @@ public class DaprHttpClient <: DaprClient {
         }
 
         var url = "http://${host}:${port}/v1.0/actors/${actorType}/${actorId}/timers/${name}"
-        let res = httpClient.newCall(
-            Request.builder().url(url).post(
-                RealRequestBody.create(
-                    MediaType.parse("application/json"),
-                    timer.serialize().toJson().toJsonString()
-                )
-            ).build()
-        ).execute()
-        return match (res.getCode()) {
+        let res = httpClient.request(HttpRequest(
+            method: Post,
+            url: URL.parse(url),
+            headers: HttpHeaders([("Content-Type", ["application/json"])]),
+            body:  HttpRequestBody.fromJson(timer)
+        ))
+        return match (res.status) {
             case 204 => ()
-            case _ => throw res.getAs<DaprException>()
+            case _ => throw res.body.asJson<DaprException>()
         }
     }
 
@@ -582,12 +576,13 @@ public class DaprHttpClient <: DaprClient {
         }
 
         var url = "http://${host}:${port}/v1.0/actors/${actorType}/${actorId}/timers/${name}"
-        let res = httpClient.newCall(
-            Request.builder().url(url).delete(None).build()
-        ).execute()
-        return match (res.getCode()) {
+        let res = httpClient.request(HttpRequest(
+            method: HttpMethod.Delete,
+            url: URL.parse(url)
+        ))
+        return match (res.status) {
             case 204 => ()
-            case _ => throw res.getAs<DaprException>()
+            case _ => throw res.body.asJson<DaprException>()
         }
     }
 
@@ -614,12 +609,13 @@ public class DaprHttpClient <: DaprClient {
             url += "?${query.toEncodeString()}"
         }
 
-        let res = httpClient.newCall(
-            Request.builder().url(url).get().build()
-        ).execute()
-        return match (res.getCode()) {
-            case 200 => res.getAs<HashMap<String, String>>()
-            case _ => throw res.getAs<DaprException>()
+        let res = httpClient.request(HttpRequest(
+            method: Get,
+            url: URL.parse(url)
+        ))
+        return match (res.status) {
+            case 200 => res.body.asJson<HashMap<String, String>>()
+            case _ => throw res.body.asJson<DaprException>()
         }
     }
 
@@ -641,17 +637,18 @@ public class DaprHttpClient <: DaprClient {
             url += "?${query.toEncodeString()}"
         }
 
-        let res = httpClient.newCall(
-            Request.builder().url(url).get().build()
-        ).execute()
-        return match (res.getCode()) {
+        let res = httpClient.request(HttpRequest(
+            method: Get,
+            url: URL.parse(url)
+        ))
+        return match (res.status) {
             case 200 =>
-                res.getAs<HashMap<
+                res.body.asJson<HashMap<
                     String, HashMap<String, String>
                 >>() |> map { entry =>
                     (entry as (String, Map<String, String>)).getOrThrow()
                 } |> collectHashMap
-            case _ => throw res.getAs<DaprException>()
+            case _ => throw res.body.asJson<DaprException>()
         }
     }
 
@@ -673,13 +670,14 @@ public class DaprHttpClient <: DaprClient {
             url += "?${query.toEncodeString()}"
         }
 
-        let res = httpClient.newCall(
-            Request.builder().url(url).get().build()
-        ).execute()
-        return match (res.getCode()) {
-            case 200 => res.getAs<HashMap<String, ConfigurationItem>>()
+        let res = httpClient.request(HttpRequest(
+            method: Get,
+            url: URL.parse(url)
+        ))
+        return match (res.status) {
+            case 200 => res.body.asJson<HashMap<String, ConfigurationItem>>()
             case 204 => HashMap<String, ConfigurationItem>()
-            case _ => throw res.getAs<DaprException>()
+            case _ => throw res.body.asJson<DaprException>()
         }
     }
 
@@ -701,12 +699,13 @@ public class DaprHttpClient <: DaprClient {
             url += "?${query.toEncodeString()}"
         }
 
-        let res = httpClient.newCall(
-            Request.builder().url(url).get().build()
-        ).execute()
-        return match (res.getCode()) {
-            case 200 => res.getAs<SubscribeConfigurationResponse>().id
-            case _ => throw res.getAs<DaprException>()
+        let res = httpClient.request(HttpRequest(
+            method: Get,
+            url: URL.parse(url)
+        ))
+        return match (res.status) {
+            case 200 => res.body.asJson<SubscribeConfigurationResponse>().id
+            case _ => throw res.body.asJson<DaprException>()
         }
     }
 
@@ -722,18 +721,19 @@ public class DaprHttpClient <: DaprClient {
         }
         var url = "http://${host}:${port}/v1.0/configuration/${storeName}/${subscriptionId}/unsubscribe"
 
-        let res = httpClient.newCall(
-            Request.builder().url(url).get().build()
-        ).execute()
-        return match (res.getCode()) {
+        let res = httpClient.request(HttpRequest(
+            method: Get,
+            url: URL.parse(url)
+        ))
+        return match (res.status) {
             case 200 | 500 => 
-                let r = res.getAs<UnsubscribeConfigurationResponse>()
+                let r = res.body.asJson<UnsubscribeConfigurationResponse>()
                 if (r.ok ?? false) {
                     return
                 } else {
                     throw DaprException("", r.message ?? "")
                 }
-            case _ => throw res.getAs<DaprException>()
+            case _ => throw res.body.asJson<DaprException>()
         }   
     }
 
@@ -763,17 +763,15 @@ public class DaprHttpClient <: DaprClient {
         )
 
         var url = "http://${host}:${port}/v1.0-alpha1/lock/${storeName}"
-        let res = httpClient.newCall(
-            Request.builder().url(url).post(
-                RealRequestBody.create(
-                    MediaType.parse("application/json"),
-                    request.serialize().toJson().toJsonString()
-                )
-            ).build()
-        ).execute()
-        return match (res.getCode()) {
-            case 200 => res.getAs<LockResponse>().success
-            case _ => throw res.getAs<DaprException>()
+        let res = httpClient.request(HttpRequest(
+            method: Post,
+            url: URL.parse(url),
+            headers: HttpHeaders([("Content-Type", ["application/json"])]),
+            body:  HttpRequestBody.fromJson(request)
+        ))
+        return match (res.status) {
+            case 200 => res.body.asJson<LockResponse>().success
+            case _ => throw res.body.asJson<DaprException>()
         }
     }
 
@@ -798,17 +796,15 @@ public class DaprHttpClient <: DaprClient {
         )
 
         var url = "http://${host}:${port}/v1.0-alpha1/unlock/${storeName}"
-        let res = httpClient.newCall(
-            Request.builder().url(url).post(
-                RealRequestBody.create(
-                    MediaType.parse("application/json"),
-                    request.serialize().toJson().toJsonString()
-                )
-            ).build()
-        ).execute()
-        return match (res.getCode()) {
-            case 200 => res.getAs<UnlockResponse>().status
-            case _ => throw res.getAs<DaprException>()
+        let res = httpClient.request(HttpRequest(
+            method: Post,
+            url: URL.parse(url),
+            headers: HttpHeaders([("Content-Type", ["application/json"])]),
+            body:  HttpRequestBody.fromJson(request)
+        ))
+        return match (res.status) {
+            case 200 => res.body.asJson<UnlockResponse>().status
+            case _ => throw res.body.asJson<DaprException>()
         }
     }
 
@@ -819,10 +815,11 @@ public class DaprHttpClient <: DaprClient {
      */
     public func checkHealth(): Bool {
         var url = "http://${host}:${port}/v1.0/healthz"
-        let res = httpClient.newCall(
-            Request.builder().url(url).get().build()
-        ).execute()
-        return res.getCode() >= 200 && res.getCode() < 300
+        let res = httpClient.request(HttpRequest(
+            method: Get,
+            url: URL.parse(url)
+        ))
+        return res.status >= 200 && res.status < 300
     }
 
     /**
@@ -832,10 +829,11 @@ public class DaprHttpClient <: DaprClient {
      */
     public func checkOutboundHealth(): Bool {
         var url = "http://${host}:${port}/v1.0/healthz/outbound"
-        let res = httpClient.newCall(
-            Request.builder().url(url).get().build()
-        ).execute()
-        return res.getCode() >= 200 && res.getCode() < 300
+        let res = httpClient.request(HttpRequest(
+            method: Get,
+            url: URL.parse(url)
+        ))
+        return res.status >= 200 && res.status < 300
     }
 
     /**
@@ -856,11 +854,12 @@ public class DaprHttpClient <: DaprClient {
     public func getMetadata(): GetMetadataResponse {
         var url = "http://${host}:${port}/v1.0/metadata"
 
-        let res = httpClient.newCall(
-            Request.builder().url(url).get().build()
-        ).execute()
-        return match (res.getCode()) {
-            case 200 => res.getAs<GetMetadataResponse>()
+        let res = httpClient.request(HttpRequest(
+            method: Get,
+            url: URL.parse(url)
+        ))
+        return match (res.status) {
+            case 200 => res.body.asJson<GetMetadataResponse>()
             case _ => throw Exception("getting metadata failed")
         }
     }
@@ -872,13 +871,13 @@ public class DaprHttpClient <: DaprClient {
         
         var url = "http://${host}:${port}/v1.0/metadata/${attributeName}"
 
-        let res = httpClient.newCall(
-            Request.builder().url(url).put(RealRequestBody.create(
-                MediaType.parse("text/plain"),
-                attributeValue
-            )).build()
-        ).execute()
-        if (res.getCode() < 200 || res.getCode() >= 300) {
+        let res = httpClient.request(HttpRequest(
+            method: Put,
+            url: URL.parse(url),
+            headers: HttpHeaders([("Content-Type", ["text/plain"])]),
+            body:  HttpRequestBody.fromJson(attributeValue)
+        ))
+        if (res.status < 200 || res.status >= 300) {
             throw Exception("setting metadata failed")
         }
     }
@@ -899,33 +898,26 @@ public class DaprHttpClient <: DaprClient {
         
         var url = "http://${host}:${port}/v1.0-alpha1/crypto/${storeName}/encrypt"
 
-        let res = httpClient.newCall(
-            Request.builder().url(url).put(StreamRequestBody(
-                stream
-            ))
-            .header("dapr-key-name", keyName)
-            .header(
-                "dapr-key-wrap-algorithm",
-                encryptOptions.keyWrapAlgorithm.toString()
-            )
-            .header(
-                "dapr-omit-decryption-key-name",
-                encryptOptions.omitDecryptionKeyName?.toString() ?? ""
-            )
-            .header(
-                "dapr-decryption-key-name",
-                encryptOptions.decryptionKeyName ?? ""
-            )
-            .header(
-                "dapr-data-encryption-cipher",
-                encryptOptions.dataEncryptionCipher?.toString() ?? ""
-            )
-            .build()
-        ).execute()
+        let buffer = ByteBuffer()
+        copy(stream, to: buffer)
 
-        return match (res.getCode()) {
-            case 200 => res.getBody().getOrThrow().getSource() |> toInputStream
-            case _ => throw res.getAs<DaprException>()
+        let res = httpClient.request(HttpRequest(
+            method: Put,
+            url: URL.parse(url),
+            headers: HttpHeaders([
+                ("Content-Type", ["application/octet-stream"]),
+                ("dapr-key-name", [keyName]),
+                ("dapr-key-wrap-algorithm", [encryptOptions.keyWrapAlgorithm.toString()]),
+                ("dapr-omit-decryption-key-name", [encryptOptions.omitDecryptionKeyName?.toString() ?? ""]),
+                ("dapr-decryption-key-name", [encryptOptions.decryptionKeyName ?? ""]),
+                ("dapr-data-encryption-cipher", [encryptOptions.dataEncryptionCipher?.toString() ?? ""])
+            ]),
+            body:  HttpRequestBody.from(buffer.bytes())
+        ))
+
+        return match (res.status) {
+            case 200 => res.body.asInputStream()
+            case _ => throw res.body.asJson<DaprException>()
         }
     }
 
@@ -944,17 +936,22 @@ public class DaprHttpClient <: DaprClient {
         
         var url = "http://${host}:${port}/v1.0-alpha1/crypto/${storeName}/decrypt"
 
-        let res = httpClient.newCall(
-            Request.builder().url(url).put(StreamRequestBody(
-                stream
-            ))
-            .header("dapr-key-name", keyName)
-            .build()
-        ).execute()
+        let buffer = ByteBuffer()
+        copy(stream, to: buffer)
+
+        let res = httpClient.request(HttpRequest(
+            method: Put,
+            url: URL.parse(url),
+            headers: HttpHeaders([
+                ("Content-Type", ["application/octet-stream"]),
+                ("dapr-key-name", [keyName])
+            ]),
+            body:  HttpRequestBody.fromJson(buffer.bytes())
+        ))
         
-        return match (res.getCode()) {
-            case 200 => res.getBody().getOrThrow().getSource() |> toInputStream
-            case _ => throw res.getAs<DaprException>()
+        return match (res.status) {
+            case 200 => res.body.asInputStream()
+            case _ => throw res.body.asJson<DaprException>()
         }
     }
 
@@ -966,14 +963,16 @@ public class DaprHttpClient <: DaprClient {
         }
         var url = "http://${host}:${port}/v1.0-alpha1/jobs/${job.name}"
 
-        let req = Request.builder().url(url).post(RealRequestBody.create(
-                MediaType.parse("application/json"),
-                job.serialize().toJson().toJsonString()
-        )).build()
-        let res = httpClient.newCall(req).execute()
-        match (res.getCode()) {
+        let req = HttpRequest(
+            method: Post,
+            url: URL.parse(url),
+            headers: HttpHeaders([("Content-Type", ["application/json"])]),
+            body:  HttpRequestBody.fromJson(job)
+        )
+        let res = httpClient.request(req)
+        match (res.status) {
             case 204 => ()
-            case _ => throw res.getAs<DaprException>()
+            case _ => throw res.body.asJson<DaprException>()
         }       
     }
 
@@ -985,11 +984,14 @@ public class DaprHttpClient <: DaprClient {
         }
         var url = "http://${host}:${port}/v1.0-alpha1/jobs/${name}"
 
-        let req = Request.builder().url(url).get().build()
-        let res = httpClient.newCall(req).execute()
-        match (res.getCode()) {
-            case 200 => res.getAs<Job>()
-            case _ => throw res.getAs<DaprException>()
+        let req = HttpRequest(
+            method: Get,
+            url: URL.parse(url)
+        )
+        let res = httpClient.request(req)
+        match (res.status) {
+            case 200 => res.body.asJson<Job>()
+            case _ => throw res.body.asJson<DaprException>()
         }       
     }
 
@@ -1001,11 +1003,14 @@ public class DaprHttpClient <: DaprClient {
         }
         var url = "http://${host}:${port}/v1.0-alpha1/jobs/${name}"
 
-        let req = Request.builder().url(url).delete(None).build()
-        let res = httpClient.newCall(req).execute()
-        match (res.getCode()) {
+        let req = HttpRequest(
+            method: HttpMethod.Delete,
+            url: URL.parse(url)
+        )
+        let res = httpClient.request(req)
+        match (res.status) {
             case 204 => ()
-            case _ => throw res.getAs<DaprException>()
+            case _ => throw res.body.asJson<DaprException>()
         }       
     }
 }

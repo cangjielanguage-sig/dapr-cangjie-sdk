@@ -1,7 +1,7 @@
 package dapr_cangjie_sdk.test.client.http
 
 import std.unittest.testmacro.*
-import encoding.url.*
+import stdx.encoding.url.*
 
 @Test
 class LockTest {
@@ -10,8 +10,8 @@ class LockTest {
         let client = TestDaprHttpClientBuilder()
             .code(500)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.isEmpty())
-                @Assert(req.getUrl().path, "/v1.0-alpha1/lock/")
+                @Assert(req.url.queryForm.isEmpty())
+                @Assert(req.url.path, "/v1.0-alpha1/lock/")
             }
             .build()
 
@@ -25,8 +25,8 @@ class LockTest {
         let client = TestDaprHttpClientBuilder()
             .code(500)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.isEmpty())
-                @Assert(req.getUrl().path, "/v1.0-alpha1/lock/lockstore")
+                @Assert(req.url.queryForm.isEmpty())
+                @Assert(req.url.path, "/v1.0-alpha1/lock/lockstore")
             }
             .build()
 
@@ -40,8 +40,8 @@ class LockTest {
         let client = TestDaprHttpClientBuilder()
             .code(500)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.isEmpty())
-                @Assert(req.getUrl().path, "/v1.0-alpha1/lock/lockstore")
+                @Assert(req.url.queryForm.isEmpty())
+                @Assert(req.url.path, "/v1.0-alpha1/lock/lockstore")
             }
             .build()
 
@@ -55,8 +55,8 @@ class LockTest {
         let client = TestDaprHttpClientBuilder()
             .code(500)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.isEmpty())
-                @Assert(req.getUrl().path, "/v1.0-alpha1/lock/lockstore")
+                @Assert(req.url.queryForm.isEmpty())
+                @Assert(req.url.path, "/v1.0-alpha1/lock/lockstore")
             }
             .build()
 
@@ -80,8 +80,8 @@ class LockTest {
                 }
             """)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.isEmpty())
-                @Assert(req.getUrl().path, "/v1.0-alpha1/lock/lockstore")
+                @Assert(req.url.queryForm.isEmpty())
+                @Assert(req.url.path, "/v1.0-alpha1/lock/lockstore")
             }
             .build()
 
@@ -102,8 +102,8 @@ class LockTest {
                 }
             """)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.isEmpty())
-                @Assert(req.getUrl().path, "/v1.0-alpha1/lock/lockstore")
+                @Assert(req.url.queryForm.isEmpty())
+                @Assert(req.url.path, "/v1.0-alpha1/lock/lockstore")
             }
             .build()
 
@@ -120,8 +120,8 @@ class LockTest {
                 }
             """)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.isEmpty())
-                @Assert(req.getUrl().path, "/v1.0-alpha1/lock/lockstore")
+                @Assert(req.url.queryForm.isEmpty())
+                @Assert(req.url.path, "/v1.0-alpha1/lock/lockstore")
             }
             .build()
 
@@ -133,8 +133,8 @@ class LockTest {
         let client = TestDaprHttpClientBuilder()
             .code(500)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.isEmpty())
-                @Assert(req.getUrl().path, "/v1.0-alpha1/unlock/")
+                @Assert(req.url.queryForm.isEmpty())
+                @Assert(req.url.path, "/v1.0-alpha1/unlock/")
             }
             .build()
 
@@ -148,8 +148,8 @@ class LockTest {
         let client = TestDaprHttpClientBuilder()
             .code(500)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.isEmpty())
-                @Assert(req.getUrl().path, "/v1.0-alpha1/unlock/lockstore")
+                @Assert(req.url.queryForm.isEmpty())
+                @Assert(req.url.path, "/v1.0-alpha1/unlock/lockstore")
             }
             .build()
 
@@ -163,8 +163,8 @@ class LockTest {
         let client = TestDaprHttpClientBuilder()
             .code(500)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.isEmpty())
-                @Assert(req.getUrl().path, "/v1.0-alpha1/unlock/lockstore")
+                @Assert(req.url.queryForm.isEmpty())
+                @Assert(req.url.path, "/v1.0-alpha1/unlock/lockstore")
             }
             .build()
 
@@ -184,8 +184,8 @@ class LockTest {
                 }
             """)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.isEmpty())
-                @Assert(req.getUrl().path, "/v1.0-alpha1/unlock/lockstore")
+                @Assert(req.url.queryForm.isEmpty())
+                @Assert(req.url.path, "/v1.0-alpha1/unlock/lockstore")
             }
             .build()
 
@@ -206,8 +206,8 @@ class LockTest {
                 }
             """)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.isEmpty())
-                @Assert(req.getUrl().path, "/v1.0-alpha1/unlock/lockstore")
+                @Assert(req.url.queryForm.isEmpty())
+                @Assert(req.url.path, "/v1.0-alpha1/unlock/lockstore")
             }
             .build()
 
@@ -229,8 +229,8 @@ class LockTest {
                 }
             """)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.isEmpty())
-                @Assert(req.getUrl().path, "/v1.0-alpha1/unlock/lockstore")
+                @Assert(req.url.queryForm.isEmpty())
+                @Assert(req.url.path, "/v1.0-alpha1/unlock/lockstore")
             }
             .build()
 
@@ -252,8 +252,8 @@ class LockTest {
                 }
             """)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.isEmpty())
-                @Assert(req.getUrl().path, "/v1.0-alpha1/unlock/lockstore")
+                @Assert(req.url.queryForm.isEmpty())
+                @Assert(req.url.path, "/v1.0-alpha1/unlock/lockstore")
             }
             .build()
 
@@ -275,8 +275,8 @@ class LockTest {
                 }
             """)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.isEmpty())
-                @Assert(req.getUrl().path, "/v1.0-alpha1/unlock/lockstore")
+                @Assert(req.url.queryForm.isEmpty())
+                @Assert(req.url.path, "/v1.0-alpha1/unlock/lockstore")
             }
             .build()
 

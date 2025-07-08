@@ -9,11 +9,9 @@ class BulkPublishTest {
         let client = TestDaprHttpClientBuilder()
             .code(500)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.isEmpty())
-                @Assert(req.getUrl().path, "/v1.0-alpha1/publish/bulk//mytopic")
-                let body = req.getBody().getOrThrow()
-                @Assert(body.contentType().getOrThrow().getType(), "application")
-                @Assert(body.contentType().getOrThrow().getSubtype(), "json")
+                @Assert(req.url.queryForm.isEmpty())
+                @Assert(req.url.path, "/v1.0-alpha1/publish/bulk//mytopic")
+                @Assert(req.headers.getFirst("Content-Type"), "application/json")
             }
             .build()
 
@@ -27,11 +25,9 @@ class BulkPublishTest {
         let client = TestDaprHttpClientBuilder()
             .code(500)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.isEmpty())
-                @Assert(req.getUrl().path, "/v1.0-alpha1/publish/bulk/mypubsub/")
-                let body = req.getBody().getOrThrow()
-                @Assert(body.contentType().getOrThrow().getType(), "application")
-                @Assert(body.contentType().getOrThrow().getSubtype(), "json")
+                @Assert(req.url.queryForm.isEmpty())
+                @Assert(req.url.path, "/v1.0-alpha1/publish/bulk/mypubsub/")
+                @Assert(req.headers.getFirst("Content-Type"), "application/json")
             }
             .build()
 
@@ -51,11 +47,9 @@ class BulkPublishTest {
             }
             """)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.isEmpty())
-                @Assert(req.getUrl().path, "/v1.0-alpha1/publish/bulk/mypubsub/mytopic")
-                let body = req.getBody().getOrThrow()
-                @Assert(body.contentType().getOrThrow().getType(), "application")
-                @Assert(body.contentType().getOrThrow().getSubtype(), "json")
+                @Assert(req.url.queryForm.isEmpty())
+                @Assert(req.url.path, "/v1.0-alpha1/publish/bulk/mypubsub/mytopic")
+                @Assert(req.headers.getFirst("Content-Type"), "application/json")
             }
             .build()
 
@@ -82,11 +76,9 @@ class BulkPublishTest {
             }
             """)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.isEmpty())
-                @Assert(req.getUrl().path, "/v1.0-alpha1/publish/bulk/mypubsub/mytopic")
-                let body = req.getBody().getOrThrow()
-                @Assert(body.contentType().getOrThrow().getType(), "application")
-                @Assert(body.contentType().getOrThrow().getSubtype(), "json")
+                @Assert(req.url.queryForm.isEmpty())
+                @Assert(req.url.path, "/v1.0-alpha1/publish/bulk/mypubsub/mytopic")
+                @Assert(req.headers.getFirst("Content-Type"), "application/json")
             }
             .build()
 
@@ -105,11 +97,9 @@ class BulkPublishTest {
         let client = TestDaprHttpClientBuilder()
             .code(204)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.isEmpty())
-                @Assert(req.getUrl().path, "/v1.0-alpha1/publish/bulk/mypubsub/mytopic")
-                let body = req.getBody().getOrThrow()
-                @Assert(body.contentType().getOrThrow().getType(), "application")
-                @Assert(body.contentType().getOrThrow().getSubtype(), "json")
+                @Assert(req.url.queryForm.isEmpty())
+                @Assert(req.url.path, "/v1.0-alpha1/publish/bulk/mypubsub/mytopic")
+                @Assert(req.headers.getFirst("Content-Type"), "application/json")
             }
             .build()
 
@@ -125,11 +115,9 @@ class BulkPublishTest {
         let client = TestDaprHttpClientBuilder()
             .code(204)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.isEmpty())
-                @Assert(req.getUrl().path, "/v1.0-alpha1/publish/bulk/mypubsub/mytopic")
-                let body = req.getBody().getOrThrow()
-                @Assert(body.contentType().getOrThrow().getType(), "application")
-                @Assert(body.contentType().getOrThrow().getSubtype(), "json")
+                @Assert(req.url.queryForm.isEmpty())
+                @Assert(req.url.path, "/v1.0-alpha1/publish/bulk/mypubsub/mytopic")
+                @Assert(req.headers.getFirst("Content-Type"), "application/json")
             }
             .build()
 
@@ -142,11 +130,9 @@ class BulkPublishTest {
         let client = TestDaprHttpClientBuilder()
             .code(204)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.get("metadata.rawPayload"), "true")
-                @Assert(req.getUrl().path, "/v1.0-alpha1/publish/bulk/mypubsub/mytopic")
-                let body = req.getBody().getOrThrow()
-                @Assert(body.contentType().getOrThrow().getType(), "application")
-                @Assert(body.contentType().getOrThrow().getSubtype(), "json")
+                @Assert(req.url.queryForm.get("metadata.rawPayload"), "true")
+                @Assert(req.url.path, "/v1.0-alpha1/publish/bulk/mypubsub/mytopic")
+                @Assert(req.headers.getFirst("Content-Type"), "application/json")
             }
             .build()
 
@@ -164,11 +150,9 @@ class BulkPublishTest {
         let client = TestDaprHttpClientBuilder()
             .code(204)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.isEmpty())
-                @Assert(req.getUrl().path, "/v1.0-alpha1/publish/bulk/mypubsub/mytopic")
-                let body = req.getBody().getOrThrow()
-                @Assert(body.contentType().getOrThrow().getType(), "application")
-                @Assert(body.contentType().getOrThrow().getSubtype(), "json")
+                @Assert(req.url.queryForm.isEmpty())
+                @Assert(req.url.path, "/v1.0-alpha1/publish/bulk/mypubsub/mytopic")
+                @Assert(req.headers.getFirst("Content-Type"), "application/json")
             }
             .build()
 
@@ -183,11 +167,9 @@ class BulkPublishTest {
         let client = TestDaprHttpClientBuilder()
             .code(204)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.get("metadata.rawPayload"), "true")
-                @Assert(req.getUrl().path, "/v1.0-alpha1/publish/bulk/mypubsub/mytopic")
-                let body = req.getBody().getOrThrow()
-                @Assert(body.contentType().getOrThrow().getType(), "application")
-                @Assert(body.contentType().getOrThrow().getSubtype(), "json")
+                @Assert(req.url.queryForm.get("metadata.rawPayload"), "true")
+                @Assert(req.url.path, "/v1.0-alpha1/publish/bulk/mypubsub/mytopic")
+                @Assert(req.headers.getFirst("Content-Type"), "application/json")
             }
             .build()
 
@@ -206,11 +188,9 @@ class BulkPublishTest {
         let client = TestDaprHttpClientBuilder()
             .code(204)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.isEmpty())
-                @Assert(req.getUrl().path, "/v1.0-alpha1/publish/bulk/mypubsub/mytopic")
-                let body = req.getBody().getOrThrow()
-                @Assert(body.contentType().getOrThrow().getType(), "application")
-                @Assert(body.contentType().getOrThrow().getSubtype(), "json")
+                @Assert(req.url.queryForm.isEmpty())
+                @Assert(req.url.path, "/v1.0-alpha1/publish/bulk/mypubsub/mytopic")
+                @Assert(req.headers.getFirst("Content-Type"), "application/json")
             }
             .build()
 
@@ -228,11 +208,9 @@ class BulkPublishTest {
         let client = TestDaprHttpClientBuilder()
             .code(204)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.get("metadata.rawPayload"), "true")
-                @Assert(req.getUrl().path, "/v1.0-alpha1/publish/bulk/mypubsub/mytopic")
-                let body = req.getBody().getOrThrow()
-                @Assert(body.contentType().getOrThrow().getType(), "application")
-                @Assert(body.contentType().getOrThrow().getSubtype(), "json")
+                @Assert(req.url.queryForm.get("metadata.rawPayload"), "true")
+                @Assert(req.url.path, "/v1.0-alpha1/publish/bulk/mypubsub/mytopic")
+                @Assert(req.headers.getFirst("Content-Type"), "application/json")
             }
             .build()
 
@@ -253,11 +231,9 @@ class BulkPublishTest {
         let client = TestDaprHttpClientBuilder()
             .code(204)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.isEmpty())
-                @Assert(req.getUrl().path, "/v1.0-alpha1/publish/bulk/mypubsub/mytopic")
-                let body = req.getBody().getOrThrow()
-                @Assert(body.contentType().getOrThrow().getType(), "application")
-                @Assert(body.contentType().getOrThrow().getSubtype(), "json")
+                @Assert(req.url.queryForm.isEmpty())
+                @Assert(req.url.path, "/v1.0-alpha1/publish/bulk/mypubsub/mytopic")
+                @Assert(req.headers.getFirst("Content-Type"), "application/json")
             }
             .build()
 
@@ -276,11 +252,9 @@ class BulkPublishTest {
         let client = TestDaprHttpClientBuilder()
             .code(204)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.get("metadata.rawPayload"), "true")
-                @Assert(req.getUrl().path, "/v1.0-alpha1/publish/bulk/mypubsub/mytopic")
-                let body = req.getBody().getOrThrow()
-                @Assert(body.contentType().getOrThrow().getType(), "application")
-                @Assert(body.contentType().getOrThrow().getSubtype(), "json")
+                @Assert(req.url.queryForm.get("metadata.rawPayload"), "true")
+                @Assert(req.url.path, "/v1.0-alpha1/publish/bulk/mypubsub/mytopic")
+                @Assert(req.headers.getFirst("Content-Type"), "application/json")
             }
             .build()
 

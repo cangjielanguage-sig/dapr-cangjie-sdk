@@ -9,7 +9,7 @@ class JobTest {
         let client = TestDaprHttpClientBuilder()
             .code(204)   
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0-alpha1/jobs/job_a")
+                @Assert(req.url.path, "/v1.0-alpha1/jobs/job_a")
             }
             .build()
 
@@ -25,7 +25,7 @@ class JobTest {
         let client = TestDaprHttpClientBuilder()
             .code(204)
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0-alpha1/jobs/")
+                @Assert(req.url.path, "/v1.0-alpha1/jobs/")
             }
             .build()
 
@@ -49,7 +49,7 @@ class JobTest {
             }
             """)
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0-alpha1/jobs/job_a")
+                @Assert(req.url.path, "/v1.0-alpha1/jobs/job_a")
             }
             .build()
 
@@ -77,7 +77,7 @@ class JobTest {
             }
             """)
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0-alpha1/jobs/jobforjabba")
+                @Assert(req.url.path, "/v1.0-alpha1/jobs/jobforjabba")
             }
             .build()
 
@@ -94,7 +94,7 @@ class JobTest {
         let client = TestDaprHttpClientBuilder()
             .ok()   
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0-alpha1/jobs/")
+                @Assert(req.url.path, "/v1.0-alpha1/jobs/")
             }
             .build()
 
@@ -114,7 +114,7 @@ class JobTest {
             }
             """)
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0-alpha1/jobs/job_a")
+                @Assert(req.url.path, "/v1.0-alpha1/jobs/job_a")
             }
             .build()
 
@@ -130,7 +130,7 @@ class JobTest {
         let client = TestDaprHttpClientBuilder()
             .code(204)   
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0-alpha1/jobs/jobforjabba")
+                @Assert(req.url.path, "/v1.0-alpha1/jobs/jobforjabba")
             }
             .build()
 
@@ -142,7 +142,7 @@ class JobTest {
         let client = TestDaprHttpClientBuilder()
             .code(204)   
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0-alpha1/jobs/")
+                @Assert(req.url.path, "/v1.0-alpha1/jobs/")
             }
             .build()
 
@@ -162,7 +162,7 @@ class JobTest {
             }
             """)
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0-alpha1/jobs/job_a")
+                @Assert(req.url.path, "/v1.0-alpha1/jobs/job_a")
             }
             .build()
 

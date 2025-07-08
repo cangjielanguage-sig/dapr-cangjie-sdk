@@ -15,8 +15,8 @@ public interface DaprClient {
     func invokeMethod(
         appId: String,
         methodName: String,
-        request: Request
-    ): Response
+        request: HttpRequest
+    ): HttpResponse
 
     /**
      * Publishes a message to a given topic.
@@ -411,7 +411,7 @@ public interface DaprClient {
         bindingName: String,
         operation: String,
         data: DataModel
-    ): Response {
+    ): HttpResponse {
         return invokeBinding(
             bindingName,
             operation,
@@ -434,7 +434,7 @@ public interface DaprClient {
         operation: String,
         data: DataModel,
         meta: Map<String, String>
-    ): Response
+    ): HttpResponse
 
     /**
      * Invokes an actor method through Dapr.

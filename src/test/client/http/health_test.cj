@@ -11,7 +11,7 @@ class HealthTest {
         let client = TestDaprHttpClientBuilder()
             .code(204)
             .request { req =>
-                @Assert(req.getUrl().path, "/v1.0/healthz")
+                @Assert(req.url.path, "/v1.0/healthz")
             }
             .build()
 
@@ -23,7 +23,7 @@ class HealthTest {
         let client = TestDaprHttpClientBuilder()
             .code(500)
             .request { req =>
-                @Assert(req.getUrl().path, "/v1.0/healthz")
+                @Assert(req.url.path, "/v1.0/healthz")
             }
             .build()
 
@@ -35,7 +35,7 @@ class HealthTest {
         let client = TestDaprHttpClientBuilder()
             .code(204)
             .request { req =>
-                @Assert(req.getUrl().path, "/v1.0/healthz/outbound")
+                @Assert(req.url.path, "/v1.0/healthz/outbound")
             }
             .build()
 
@@ -47,7 +47,7 @@ class HealthTest {
         let client = TestDaprHttpClientBuilder()
             .code(500)
             .request { req =>
-                @Assert(req.getUrl().path, "/v1.0/healthz/outbound")
+                @Assert(req.url.path, "/v1.0/healthz/outbound")
             }
             .build()
 
@@ -59,7 +59,7 @@ class HealthTest {
         let client = TestDaprHttpClientBuilder()
             .code(204)
             .request { req =>
-                @Assert(req.getUrl().path, "/v1.0/healthz/outbound")
+                @Assert(req.url.path, "/v1.0/healthz/outbound")
             }
             .build()
         client.waitForSidecar()
@@ -70,7 +70,7 @@ class HealthTest {
         let client = TestDaprHttpClientBuilder()
             .code(500)
             .request { req =>
-                @Assert(req.getUrl().path, "/v1.0/healthz/outbound")
+                @Assert(req.url.path, "/v1.0/healthz/outbound")
             }
             .build()
         let stop = Box({ => })

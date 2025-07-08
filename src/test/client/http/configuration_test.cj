@@ -1,7 +1,7 @@
 package dapr_cangjie_sdk.test.client.http
 
 import std.unittest.testmacro.*
-import encoding.url.*
+import stdx.encoding.url.*
 
 @Test
 class ConfigurationTest {
@@ -10,8 +10,8 @@ class ConfigurationTest {
         let client = TestDaprHttpClientBuilder()
             .code(500)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.isEmpty())
-                @Assert(req.getUrl().path, "/v1.0/configuration/")
+                @Assert(req.url.queryForm.isEmpty())
+                @Assert(req.url.path, "/v1.0/configuration/")
             }
             .build()
 
@@ -31,8 +31,8 @@ class ConfigurationTest {
                 }
             """)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.isEmpty())
-                @Assert(req.getUrl().path, "/v1.0/configuration/configstore")
+                @Assert(req.url.queryForm.isEmpty())
+                @Assert(req.url.path, "/v1.0/configuration/configstore")
             }
             .build()
 
@@ -48,8 +48,8 @@ class ConfigurationTest {
         let client = TestDaprHttpClientBuilder()
             .code(204)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.isEmpty())
-                @Assert(req.getUrl().path, "/v1.0/configuration/configstore")
+                @Assert(req.url.queryForm.isEmpty())
+                @Assert(req.url.path, "/v1.0/configuration/configstore")
             }
             .build()
 
@@ -74,8 +74,8 @@ class ConfigurationTest {
                 }
             """)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.isEmpty())
-                @Assert(req.getUrl().path, "/v1.0/configuration/configstore")
+                @Assert(req.url.queryForm.isEmpty())
+                @Assert(req.url.path, "/v1.0/configuration/configstore")
             }
             .build()
 
@@ -104,11 +104,11 @@ class ConfigurationTest {
                 }
             """)
             .request{ req =>
-                let keys = req.getUrl().queryForm.getAll("key")
+                let keys = req.url.queryForm.getAll("key")
                 @Assert(keys.size, 2)
                 @Assert(keys.contains("orderId1"))
                 @Assert(keys.contains("orderId2"))
-                @Assert(req.getUrl().path, "/v1.0/configuration/configstore")
+                @Assert(req.url.path, "/v1.0/configuration/configstore")
             }
             .build()
 
@@ -127,8 +127,8 @@ class ConfigurationTest {
         let client = TestDaprHttpClientBuilder()
             .code(500)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.isEmpty())
-                @Assert(req.getUrl().path, "/v1.0/configuration//subscribe")
+                @Assert(req.url.queryForm.isEmpty())
+                @Assert(req.url.path, "/v1.0/configuration//subscribe")
             }
             .build()
 
@@ -148,8 +148,8 @@ class ConfigurationTest {
                 }
             """)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.isEmpty())
-                @Assert(req.getUrl().path, "/v1.0/configuration/configstore/subscribe")
+                @Assert(req.url.queryForm.isEmpty())
+                @Assert(req.url.path, "/v1.0/configuration/configstore/subscribe")
             }
             .build()
 
@@ -170,8 +170,8 @@ class ConfigurationTest {
                 }
             """)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.isEmpty())
-                @Assert(req.getUrl().path, "/v1.0/configuration/configstore/subscribe")
+                @Assert(req.url.queryForm.isEmpty())
+                @Assert(req.url.path, "/v1.0/configuration/configstore/subscribe")
             }
             .build()
 
@@ -189,11 +189,11 @@ class ConfigurationTest {
                 }
             """)
             .request{ req =>
-                let keys = req.getUrl().queryForm.getAll("key")
+                let keys = req.url.queryForm.getAll("key")
                 @Assert(keys.size, 2)
                 @Assert(keys.contains("orderId1"))
                 @Assert(keys.contains("orderId2"))
-                @Assert(req.getUrl().path, "/v1.0/configuration/configstore/subscribe")
+                @Assert(req.url.path, "/v1.0/configuration/configstore/subscribe")
             }
             .build()
 
@@ -208,8 +208,8 @@ class ConfigurationTest {
         let client = TestDaprHttpClientBuilder()
             .code(500)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.isEmpty())
-                @Assert(req.getUrl().path, "/v1.0/configuration//6d531d9c-ebbf-4967-85c6-31baac3fb15c/unsubscribe")
+                @Assert(req.url.queryForm.isEmpty())
+                @Assert(req.url.path, "/v1.0/configuration//6d531d9c-ebbf-4967-85c6-31baac3fb15c/unsubscribe")
             }
             .build()
 
@@ -226,8 +226,8 @@ class ConfigurationTest {
         let client = TestDaprHttpClientBuilder()
             .code(500)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.isEmpty())
-                @Assert(req.getUrl().path, "/v1.0/configuration/configstore//unsubscribe")
+                @Assert(req.url.queryForm.isEmpty())
+                @Assert(req.url.path, "/v1.0/configuration/configstore//unsubscribe")
             }
             .build()
 
@@ -250,8 +250,8 @@ class ConfigurationTest {
                 }
             """)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.isEmpty())
-                @Assert(req.getUrl().path, "/v1.0/configuration/configstore/6d531d9c-ebbf-4967-85c6-31baac3fb15c/unsubscribe")
+                @Assert(req.url.queryForm.isEmpty())
+                @Assert(req.url.path, "/v1.0/configuration/configstore/6d531d9c-ebbf-4967-85c6-31baac3fb15c/unsubscribe")
             }
             .build()
 
@@ -275,8 +275,8 @@ class ConfigurationTest {
                 }
             """)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.isEmpty())
-                @Assert(req.getUrl().path, "/v1.0/configuration/configstore/6d531d9c-ebbf-4967-85c6-31baac3fb15c/unsubscribe")
+                @Assert(req.url.queryForm.isEmpty())
+                @Assert(req.url.path, "/v1.0/configuration/configstore/6d531d9c-ebbf-4967-85c6-31baac3fb15c/unsubscribe")
             }
             .build()
 
@@ -300,8 +300,8 @@ class ConfigurationTest {
                 }
             """)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.isEmpty())
-                @Assert(req.getUrl().path, "/v1.0/configuration/configstore/6d531d9c-ebbf-4967-85c6-31baac3fb15c/unsubscribe")
+                @Assert(req.url.queryForm.isEmpty())
+                @Assert(req.url.path, "/v1.0/configuration/configstore/6d531d9c-ebbf-4967-85c6-31baac3fb15c/unsubscribe")
             }
             .build()
 

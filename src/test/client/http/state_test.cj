@@ -9,9 +9,9 @@ class StateTest {
         let client = TestDaprHttpClientBuilder()
             .code(204)   
             .request{ req =>
-                @Assert(req.getUrl().queryForm.get("metadata.contentType"), "application/json")
-                @Assert(req.getUrl().queryForm.get("metadata.a"), "b")
-                @Assert(req.getUrl().path, "/v1.0/state/starwars")
+                @Assert(req.url.queryForm.get("metadata.contentType"), "application/json")
+                @Assert(req.url.queryForm.get("metadata.a"), "b")
+                @Assert(req.url.path, "/v1.0/state/starwars")
             }
             .build()
 
@@ -37,7 +37,7 @@ class StateTest {
         let client = TestDaprHttpClientBuilder()
             .code(204)
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0/state/")
+                @Assert(req.url.path, "/v1.0/state/")
             }
             .build()
 
@@ -57,7 +57,7 @@ class StateTest {
             }
             """)
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0/state/statestore")
+                @Assert(req.url.path, "/v1.0/state/statestore")
             }
             .build()
 
@@ -75,9 +75,9 @@ class StateTest {
             .json('"DeathStar"')
             .header("Etag", "1234")
             .request{ req =>
-                @Assert(req.getUrl().queryForm.get("metadata.a"), "b")
-                @Assert(req.getUrl().queryForm.get("consistency"), "strong")
-                @Assert(req.getUrl().path, "/v1.0/state/starwars/weapon")
+                @Assert(req.url.queryForm.get("metadata.a"), "b")
+                @Assert(req.url.queryForm.get("consistency"), "strong")
+                @Assert(req.url.path, "/v1.0/state/starwars/weapon")
             }
             .build()
 
@@ -99,7 +99,7 @@ class StateTest {
         let client = TestDaprHttpClientBuilder()
             .code(204)   
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0/state/starwars/weapon")
+                @Assert(req.url.path, "/v1.0/state/starwars/weapon")
             }
             .build()
 
@@ -114,7 +114,7 @@ class StateTest {
         let client = TestDaprHttpClientBuilder()
             .code(204)
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0/state//weapon")
+                @Assert(req.url.path, "/v1.0/state//weapon")
             }
             .build()
 
@@ -128,7 +128,7 @@ class StateTest {
         let client = TestDaprHttpClientBuilder()
             .code(204)
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0/state/starwars/")
+                @Assert(req.url.path, "/v1.0/state/starwars/")
             }
             .build()
 
@@ -148,7 +148,7 @@ class StateTest {
             }
             """)
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0/state/statestore/k")
+                @Assert(req.url.path, "/v1.0/state/statestore/k")
             }
             .build()
 
@@ -164,7 +164,7 @@ class StateTest {
         let client = TestDaprHttpClientBuilder()
             .code(204)
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0/state//bulk")
+                @Assert(req.url.path, "/v1.0/state//bulk")
             }
             .build()
 
@@ -184,7 +184,7 @@ class StateTest {
             }
             """)
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0/state/statestore/bulk")
+                @Assert(req.url.path, "/v1.0/state/statestore/bulk")
             }
             .build()
 
@@ -214,8 +214,8 @@ class StateTest {
             ]
             """)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.get("metadata.partitionKey"), "mypartitionKey")
-                @Assert(req.getUrl().path, "/v1.0/state/statestore/bulk")
+                @Assert(req.url.queryForm.get("metadata.partitionKey"), "mypartitionKey")
+                @Assert(req.url.path, "/v1.0/state/statestore/bulk")
             }
             .build()
 
@@ -239,11 +239,11 @@ class StateTest {
         let client = TestDaprHttpClientBuilder()
             .code(204)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.get("concurrency"), "last-write")
-                @Assert(req.getUrl().queryForm.get("consistency"), "eventual")
-                @Assert(req.getUrl().queryForm.get("metadata.contentType"), "application/json")
-                @Assert(req.getUrl().path, "/v1.0/state/statestore/k")
-                @Assert(req.getHeader("If-Match"), "my-etag")
+                @Assert(req.url.queryForm.get("concurrency"), "last-write")
+                @Assert(req.url.queryForm.get("consistency"), "eventual")
+                @Assert(req.url.queryForm.get("metadata.contentType"), "application/json")
+                @Assert(req.url.path, "/v1.0/state/statestore/k")
+                @Assert(req.headers.getFirst("If-Match"), "my-etag")
             }
             .build()
 
@@ -263,11 +263,11 @@ class StateTest {
         let client = TestDaprHttpClientBuilder()
             .code(204)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.get("concurrency"), "last-write")
-                @Assert(req.getUrl().queryForm.get("consistency"), "eventual")
-                @Assert(req.getUrl().queryForm.get("metadata.contentType"), "application/json")
-                @Assert(req.getUrl().path, "/v1.0/state//k")
-                @Assert(req.getHeader("If-Match"), "my-etag")
+                @Assert(req.url.queryForm.get("concurrency"), "last-write")
+                @Assert(req.url.queryForm.get("consistency"), "eventual")
+                @Assert(req.url.queryForm.get("metadata.contentType"), "application/json")
+                @Assert(req.url.path, "/v1.0/state//k")
+                @Assert(req.headers.getFirst("If-Match"), "my-etag")
             }
             .build()
 
@@ -289,11 +289,11 @@ class StateTest {
         let client = TestDaprHttpClientBuilder()
             .code(204)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.get("concurrency"), "last-write")
-                @Assert(req.getUrl().queryForm.get("consistency"), "eventual")
-                @Assert(req.getUrl().queryForm.get("metadata.contentType"), "application/json")
-                @Assert(req.getUrl().path, "/v1.0/state/statestore/")
-                @Assert(req.getHeader("If-Match"), "my-etag")
+                @Assert(req.url.queryForm.get("concurrency"), "last-write")
+                @Assert(req.url.queryForm.get("consistency"), "eventual")
+                @Assert(req.url.queryForm.get("metadata.contentType"), "application/json")
+                @Assert(req.url.path, "/v1.0/state/statestore/")
+                @Assert(req.headers.getFirst("If-Match"), "my-etag")
             }
             .build()
 
@@ -321,11 +321,11 @@ class StateTest {
             }
             """)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.get("concurrency"), "last-write")
-                @Assert(req.getUrl().queryForm.get("consistency"), "eventual")
-                @Assert(req.getUrl().queryForm.get("metadata.contentType"), "application/json")
-                @Assert(req.getUrl().path, "/v1.0/state/statestore/k")
-                @Assert(req.getHeader("If-Match"), "my-etag")
+                @Assert(req.url.queryForm.get("concurrency"), "last-write")
+                @Assert(req.url.queryForm.get("consistency"), "eventual")
+                @Assert(req.url.queryForm.get("metadata.contentType"), "application/json")
+                @Assert(req.url.path, "/v1.0/state/statestore/k")
+                @Assert(req.headers.getFirst("If-Match"), "my-etag")
             }
             .build()
 
@@ -392,8 +392,8 @@ class StateTest {
             }
             """)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.get("metadata.a"), "b")
-                @Assert(req.getUrl().path, "/v1.0-alpha1/state/mystore/query")
+                @Assert(req.url.queryForm.get("metadata.a"), "b")
+                @Assert(req.url.path, "/v1.0-alpha1/state/mystore/query")
             }
             .build()
 
@@ -439,7 +439,7 @@ class StateTest {
         let client = TestDaprHttpClientBuilder()
             .ok()
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0-alpha1/state//query")
+                @Assert(req.url.path, "/v1.0-alpha1/state//query")
             }
             .build()
 
@@ -462,7 +462,7 @@ class StateTest {
             }
             """)
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0-alpha1/state/mystore/query")
+                @Assert(req.url.path, "/v1.0-alpha1/state/mystore/query")
             }
             .build()
 
@@ -481,7 +481,7 @@ class StateTest {
         let client = TestDaprHttpClientBuilder()
             .code(204)
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0/state/mystore/transaction")
+                @Assert(req.url.path, "/v1.0/state/mystore/transaction")
             }
             .build()
 
@@ -496,7 +496,7 @@ class StateTest {
         let client = TestDaprHttpClientBuilder()
             .code(204)
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0/state//transaction")
+                @Assert(req.url.path, "/v1.0/state//transaction")
             }
             .build()
 
@@ -519,7 +519,7 @@ class StateTest {
             }
             """)
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0/state/mystore/transaction")
+                @Assert(req.url.path, "/v1.0/state/mystore/transaction")
             }
             .build()
 

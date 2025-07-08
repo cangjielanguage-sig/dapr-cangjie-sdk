@@ -10,7 +10,7 @@ class ActorTest {
             .ok()
             .json("{}")
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0/actors/stormtrooper/50/method/shoot")
+                @Assert(req.url.path, "/v1.0/actors/stormtrooper/50/method/shoot")
             }
             .build()
 
@@ -25,7 +25,7 @@ class ActorTest {
             .ok()
             .json("{}")
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0/actors//50/method/shoot")
+                @Assert(req.url.path, "/v1.0/actors//50/method/shoot")
             }
             .build()
 
@@ -42,7 +42,7 @@ class ActorTest {
             .ok()
             .json("{}")
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0/actors/stormtrooper//method/shoot")
+                @Assert(req.url.path, "/v1.0/actors/stormtrooper//method/shoot")
             }
             .build()
 
@@ -59,7 +59,7 @@ class ActorTest {
             .ok()
             .json("{}")
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0/actors/stormtrooper/50/method/")
+                @Assert(req.url.path, "/v1.0/actors/stormtrooper/50/method/")
             }
             .build()
 
@@ -81,7 +81,7 @@ class ActorTest {
             }
             """)
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0/actors/stormtrooper/50/method/shoot")
+                @Assert(req.url.path, "/v1.0/actors/stormtrooper/50/method/shoot")
             }
             .build()
 
@@ -100,7 +100,7 @@ class ActorTest {
             .code(204)
             .json("{}")
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0/actors/stormtrooper/50/state")
+                @Assert(req.url.path, "/v1.0/actors/stormtrooper/50/state")
             }
             .build()
 
@@ -124,7 +124,7 @@ class ActorTest {
             .code(204)
             .json("{}")
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0/actors//50/state")
+                @Assert(req.url.path, "/v1.0/actors//50/state")
             }
             .build()
 
@@ -150,7 +150,7 @@ class ActorTest {
             .code(204)
             .json("{}")
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0/actors/stormtrooper//state")
+                @Assert(req.url.path, "/v1.0/actors/stormtrooper//state")
             }
             .build()
 
@@ -181,7 +181,7 @@ class ActorTest {
                 }
             """)
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0/actors/stormtrooper/50/state")
+                @Assert(req.url.path, "/v1.0/actors/stormtrooper/50/state")
             }
             .build()
 
@@ -209,7 +209,7 @@ class ActorTest {
             .code(200)
             .json("{}")
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0/actors/stormtrooper/50/state/key1")
+                @Assert(req.url.path, "/v1.0/actors/stormtrooper/50/state/key1")
             }
             .build()
 
@@ -224,7 +224,7 @@ class ActorTest {
             .code(200)
             .json("\"state\"")
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0/actors/stormtrooper/50/state/key1")
+                @Assert(req.url.path, "/v1.0/actors/stormtrooper/50/state/key1")
             }
             .build()
 
@@ -239,7 +239,7 @@ class ActorTest {
         let client = TestDaprHttpClientBuilder()
             .code(204)
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0/actors/stormtrooper/50/state/key1")
+                @Assert(req.url.path, "/v1.0/actors/stormtrooper/50/state/key1")
             }
             .build()
 
@@ -255,7 +255,7 @@ class ActorTest {
             .code(200)
             .json("{}")
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0/actors//50/state/key1")
+                @Assert(req.url.path, "/v1.0/actors//50/state/key1")
             }
             .build()
 
@@ -272,7 +272,7 @@ class ActorTest {
             .code(200)
             .json("{}")
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0/actors/stormtrooper//state/key1")
+                @Assert(req.url.path, "/v1.0/actors/stormtrooper//state/key1")
             }
             .build()
 
@@ -289,7 +289,7 @@ class ActorTest {
             .code(204)
             .json("{}")
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0/actors/stormtrooper/50/state/")
+                @Assert(req.url.path, "/v1.0/actors/stormtrooper/50/state/")
             }
             .build()
 
@@ -311,7 +311,7 @@ class ActorTest {
                 }
             """)
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0/actors/stormtrooper/50/state/key1")
+                @Assert(req.url.path, "/v1.0/actors/stormtrooper/50/state/key1")
             }
             .build()
 
@@ -329,7 +329,7 @@ class ActorTest {
         let client = TestDaprHttpClientBuilder()
             .code(204)
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0/actors/stormtrooper/50/reminders/checkRebels")
+                @Assert(req.url.path, "/v1.0/actors/stormtrooper/50/reminders/checkRebels")
             }
             .build()
 
@@ -349,7 +349,7 @@ class ActorTest {
         let client = TestDaprHttpClientBuilder()
             .code(204)
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0/actors//50/reminders/checkRebels")
+                @Assert(req.url.path, "/v1.0/actors//50/reminders/checkRebels")
             }
             .build()
 
@@ -371,7 +371,7 @@ class ActorTest {
         let client = TestDaprHttpClientBuilder()
             .code(204)
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0/actors/stormtrooper//reminders/checkRebels")
+                @Assert(req.url.path, "/v1.0/actors/stormtrooper//reminders/checkRebels")
             }
             .build()
 
@@ -393,7 +393,7 @@ class ActorTest {
         let client = TestDaprHttpClientBuilder()
             .code(204)
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0/actors/stormtrooper/50/reminders/")
+                @Assert(req.url.path, "/v1.0/actors/stormtrooper/50/reminders/")
             }
             .build()
 
@@ -421,7 +421,7 @@ class ActorTest {
                 }
             """)
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0/actors/stormtrooper/50/reminders/checkRebels")
+                @Assert(req.url.path, "/v1.0/actors/stormtrooper/50/reminders/checkRebels")
             }
             .build()
 
@@ -452,7 +452,7 @@ class ActorTest {
                 }
             """)
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0/actors/stormtrooper/50/reminders/checkRebels")
+                @Assert(req.url.path, "/v1.0/actors/stormtrooper/50/reminders/checkRebels")
             }
             .build()
 
@@ -471,7 +471,7 @@ class ActorTest {
             .ok()
             .json("null")
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0/actors/stormtrooper/50/reminders/checkRebels")
+                @Assert(req.url.path, "/v1.0/actors/stormtrooper/50/reminders/checkRebels")
             }
             .build()
 
@@ -486,7 +486,7 @@ class ActorTest {
         let client = TestDaprHttpClientBuilder()
             .ok()
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0/actors//50/reminders/checkRebels")
+                @Assert(req.url.path, "/v1.0/actors//50/reminders/checkRebels")
             }
             .build()
 
@@ -502,7 +502,7 @@ class ActorTest {
         let client = TestDaprHttpClientBuilder()
             .ok()
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0/actors/stormtrooper//reminders/checkRebels")
+                @Assert(req.url.path, "/v1.0/actors/stormtrooper//reminders/checkRebels")
             }
             .build()
 
@@ -518,7 +518,7 @@ class ActorTest {
         let client = TestDaprHttpClientBuilder()
             .ok()
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0/actors/stormtrooper/50/reminders/")
+                @Assert(req.url.path, "/v1.0/actors/stormtrooper/50/reminders/")
             }
             .build()
 
@@ -540,7 +540,7 @@ class ActorTest {
                 }
             """)
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0/actors/stormtrooper/50/reminders/checkRebels")
+                @Assert(req.url.path, "/v1.0/actors/stormtrooper/50/reminders/checkRebels")
             }
             .build()
 
@@ -558,7 +558,7 @@ class ActorTest {
         let client = TestDaprHttpClientBuilder()
             .code(204)
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0/actors/stormtrooper/50/reminders/checkRebels")
+                @Assert(req.url.path, "/v1.0/actors/stormtrooper/50/reminders/checkRebels")
             }
             .build()
 
@@ -572,7 +572,7 @@ class ActorTest {
         let client = TestDaprHttpClientBuilder()
             .ok()
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0/actors//50/reminders/checkRebels")
+                @Assert(req.url.path, "/v1.0/actors//50/reminders/checkRebels")
             }
             .build()
 
@@ -588,7 +588,7 @@ class ActorTest {
         let client = TestDaprHttpClientBuilder()
             .ok()
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0/actors/stormtrooper//reminders/checkRebels")
+                @Assert(req.url.path, "/v1.0/actors/stormtrooper//reminders/checkRebels")
             }
             .build()
 
@@ -604,7 +604,7 @@ class ActorTest {
         let client = TestDaprHttpClientBuilder()
             .ok()
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0/actors/stormtrooper/50/reminders/")
+                @Assert(req.url.path, "/v1.0/actors/stormtrooper/50/reminders/")
             }
             .build()
 
@@ -626,7 +626,7 @@ class ActorTest {
                 }
             """)
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0/actors/stormtrooper/50/reminders/checkRebels")
+                @Assert(req.url.path, "/v1.0/actors/stormtrooper/50/reminders/checkRebels")
             }
             .build()
 
@@ -644,7 +644,7 @@ class ActorTest {
         let client = TestDaprHttpClientBuilder()
             .code(204)
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0/actors/stormtrooper/50/timers/checkRebels")
+                @Assert(req.url.path, "/v1.0/actors/stormtrooper/50/timers/checkRebels")
             }
             .build()
 
@@ -665,7 +665,7 @@ class ActorTest {
         let client = TestDaprHttpClientBuilder()
             .code(204)
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0/actors//50/timers/checkRebels")
+                @Assert(req.url.path, "/v1.0/actors//50/timers/checkRebels")
             }
             .build()
 
@@ -688,7 +688,7 @@ class ActorTest {
         let client = TestDaprHttpClientBuilder()
             .code(204)
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0/actors/stormtrooper//timers/checkRebels")
+                @Assert(req.url.path, "/v1.0/actors/stormtrooper//timers/checkRebels")
             }
             .build()
 
@@ -711,7 +711,7 @@ class ActorTest {
         let client = TestDaprHttpClientBuilder()
             .code(204)
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0/actors/stormtrooper/50/timers/")
+                @Assert(req.url.path, "/v1.0/actors/stormtrooper/50/timers/")
             }
             .build()
 
@@ -740,7 +740,7 @@ class ActorTest {
                 }
             """)
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0/actors/stormtrooper/50/timers/checkRebels")
+                @Assert(req.url.path, "/v1.0/actors/stormtrooper/50/timers/checkRebels")
             }
             .build()
 
@@ -765,7 +765,7 @@ class ActorTest {
         let client = TestDaprHttpClientBuilder()
             .code(204)
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0/actors/stormtrooper/50/timers/checkRebels")
+                @Assert(req.url.path, "/v1.0/actors/stormtrooper/50/timers/checkRebels")
             }
             .build()
 
@@ -779,7 +779,7 @@ class ActorTest {
         let client = TestDaprHttpClientBuilder()
             .ok()
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0/actors//50/timers/checkRebels")
+                @Assert(req.url.path, "/v1.0/actors//50/timers/checkRebels")
             }
             .build()
 
@@ -795,7 +795,7 @@ class ActorTest {
         let client = TestDaprHttpClientBuilder()
             .ok()
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0/actors/stormtrooper//timers/checkRebels")
+                @Assert(req.url.path, "/v1.0/actors/stormtrooper//timers/checkRebels")
             }
             .build()
 
@@ -811,7 +811,7 @@ class ActorTest {
         let client = TestDaprHttpClientBuilder()
             .ok()
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0/actors/stormtrooper/50/timers/")
+                @Assert(req.url.path, "/v1.0/actors/stormtrooper/50/timers/")
             }
             .build()
 
@@ -833,7 +833,7 @@ class ActorTest {
                 }
             """)
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0/actors/stormtrooper/50/timers/checkRebels")
+                @Assert(req.url.path, "/v1.0/actors/stormtrooper/50/timers/checkRebels")
             }
             .build()
 

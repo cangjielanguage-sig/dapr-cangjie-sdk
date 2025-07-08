@@ -32,7 +32,7 @@ class BindingTest {
         let client = TestDaprHttpClientBuilder()
             .code(204)
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0/bindings/kafka-binding")
+                @Assert(req.url.path, "/v1.0/bindings/kafka-binding")
             }
             .build()
 
@@ -44,7 +44,7 @@ class BindingTest {
         let client = TestDaprHttpClientBuilder()
             .code(204)
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0/bindings/")
+                @Assert(req.url.path, "/v1.0/bindings/")
             }
             .build()
 
@@ -58,7 +58,7 @@ class BindingTest {
         let client = TestDaprHttpClientBuilder()
             .code(204)
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0/bindings/kafka-binding")
+                @Assert(req.url.path, "/v1.0/bindings/kafka-binding")
             }
             .build()
 
@@ -78,7 +78,7 @@ class BindingTest {
             }
             """)
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0/bindings/kafka-binding")
+                @Assert(req.url.path, "/v1.0/bindings/kafka-binding")
             }
             .build()
 
@@ -100,7 +100,7 @@ class BindingTest {
             }
             """)
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0/bindings/kafka-binding")
+                @Assert(req.url.path, "/v1.0/bindings/kafka-binding")
             }
             .build()
 

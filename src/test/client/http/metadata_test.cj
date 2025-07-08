@@ -78,7 +78,7 @@ class MetadataTest {
                 }
             """)
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0/metadata")
+                @Assert(req.url.path, "/v1.0/metadata")
             }
             .build()
 
@@ -128,7 +128,7 @@ class MetadataTest {
         let client = TestDaprHttpClientBuilder()
             .code(500)
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0/metadata")
+                @Assert(req.url.path, "/v1.0/metadata")
             }
             .build()
 
@@ -140,7 +140,7 @@ class MetadataTest {
         let client = TestDaprHttpClientBuilder()
             .ok()
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0/metadata/a")
+                @Assert(req.url.path, "/v1.0/metadata/a")
             }
             .build()
 
@@ -152,7 +152,7 @@ class MetadataTest {
         let client = TestDaprHttpClientBuilder()
             .ok()
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0/metadata/")
+                @Assert(req.url.path, "/v1.0/metadata/")
             }
             .build()
 
@@ -166,7 +166,7 @@ class MetadataTest {
         let client = TestDaprHttpClientBuilder()
             .code(500)
             .request{ req =>
-                @Assert(req.getUrl().path, "/v1.0/metadata/a")
+                @Assert(req.url.path, "/v1.0/metadata/a")
             }
             .build()
 

@@ -2,55 +2,24 @@ package dapr_cangjie_sdk.test.client.http
 
 import std.io.*
 
-open class ByteArraySource <: Source {
-    var pos = 0
-    var closed = false
-    public ByteArraySource(let byteArray: Array<UInt8>) {}
-
-    public func read(bytes: ByteBuffer, byteCount: Int64): Int64 {
-        if (pos >= this.byteArray.size) {
-            return 0
-        }
-        let len = if (byteCount > this.byteArray.size) {
-            this.byteArray.size
-        } else {
-            byteCount
-        }
-        bytes.write(byteArray.slice(pos, len))
-        pos += len
-        len
-    }
-    public func close(): Unit {
-        closed = true
-    }
-    public func isClosed(): Bool {
-        closed
-    }
-}
-class StringSource <: ByteArraySource {
-    public init(string: String) {
-        super(string.toArray())
-    }
-}
-
-class MockInterceptor <: Interceptor {
-    public MockInterceptor(
-        let response: Response,
-        let requestInterceptor: (Request) -> Unit
+class MockHttpClient <: HttpClient {
+    MockHttpClient(
+        private let interceptor: (HttpRequest) -> Unit,
+        private let response: HttpResponse
     ) {}
 
-    public func intercept(chain: Chain): Response {
-        requestInterceptor(chain.getRequest())
-        response
+    public func request(req: HttpRequest): HttpResponse {
+        interceptor(req)
+        return response
     }
 }
 
 class TestDaprHttpClientBuilder {
     var mockCode: Int64 = 200
-    var mockBody: Option<ResponseBody> = None
-    let mockHeaders = HashMap<String, Array<String>>()
+    var mockBody: HttpResponseBody = BytesHttpResponseBody([])
+    let mockHeaders = HttpHeaders()
 
-    var requestInterceptor: (Request) -> Unit = { _ => }
+    var requestInterceptor: (HttpRequest) -> Unit = { _ => }
 
     public func code(code: Int64) {
         mockCode = code
@@ -63,56 +32,41 @@ class TestDaprHttpClientBuilder {
     }
 
     public func json(json: String) {
-        mockBody = Option.Some(ResponseBody(
-            "application/json; charset=utf-8",
-            json.size,
-            StringSource(json)
-        ))
+        mockHeaders.add("Content-Type", ["application/json"])
+        mockBody = BytesHttpResponseBody(json.toArray())
         this
     }
 
     public func body(str: String) {
-        mockBody = Some(ResponseBody(
-            "text/plain",
-            str.size,
-            StringSource(str)
-        ))
+        mockHeaders.add("Content-Type", ["plain/text"])
+        mockBody = BytesHttpResponseBody(str.toArray())
         this
     }
 
     public func body(byteArray: Array<Byte>) {
-        mockBody = Some(ResponseBody(
-            "application/octet-stream",
-            byteArray.size,
-            ByteArraySource(byteArray)
-        ))
+        mockHeaders.add("Content-Type", ["application/octet-stream"])
+        mockBody = BytesHttpResponseBody(byteArray)
         this
     }
     
     public func header(name: String, values: Array<String>) {
-        this.mockHeaders[name] = values
+        mockHeaders.add(name, values)
         this
     }
 
-    public func request(requestInterceptor: (Request) -> Unit) {
+    public func request(requestInterceptor: (HttpRequest) -> Unit) {
         this.requestInterceptor = requestInterceptor
         this
     }
 
     public func build(): DaprClient {
-        let responseBuilder = Response.builder()
-            .code(mockCode)
-            .body(mockBody)
-        mockHeaders |> forEach { header =>
-            responseBuilder.header(header[0], header[1])
-        }
-        let response = responseBuilder.build()
-        DaprHttpClientBuilder()
-            .httpClient(HttpClient.builder()
-                .addInterceptor(MockInterceptor(
-                    response,
-                    requestInterceptor
-                )).build())
+        let res = HttpResponse(
+            status: mockCode,
+            headers: mockHeaders,
+            body: mockBody
+        )
+        return DaprHttpClientBuilder()
+            .httpClient(MockHttpClient(requestInterceptor, res))
             .host("mockhost")
             .port(3500)
             .build()

@@ -9,8 +9,8 @@ class PublishTest {
         let client = TestDaprHttpClientBuilder()
             .code(500)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.isEmpty())
-                @Assert(req.getUrl().path, "/v1.0/publish//mytopic")
+                @Assert(req.url.queryForm.isEmpty())
+                @Assert(req.url.path, "/v1.0/publish//mytopic")
             }
             .build()
 
@@ -24,8 +24,8 @@ class PublishTest {
         let client = TestDaprHttpClientBuilder()
             .code(500)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.isEmpty())
-                @Assert(req.getUrl().path, "/v1.0/publish/mypubsub/")
+                @Assert(req.url.queryForm.isEmpty())
+                @Assert(req.url.path, "/v1.0/publish/mypubsub/")
             }
             .build()
 
@@ -45,8 +45,8 @@ class PublishTest {
             }
             """)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.isEmpty())
-                @Assert(req.getUrl().path, "/v1.0/publish/mypubsub/mytopic")
+                @Assert(req.url.queryForm.isEmpty())
+                @Assert(req.url.path, "/v1.0/publish/mypubsub/mytopic")
             }
             .build()
 
@@ -62,8 +62,8 @@ class PublishTest {
         let client = TestDaprHttpClientBuilder()
             .code(204)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.isEmpty())
-                @Assert(req.getUrl().path, "/v1.0/publish/mypubsub/mytopic")
+                @Assert(req.url.queryForm.isEmpty())
+                @Assert(req.url.path, "/v1.0/publish/mypubsub/mytopic")
             }
             .build()
 
@@ -75,8 +75,8 @@ class PublishTest {
         let client = TestDaprHttpClientBuilder()
             .code(204)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.get("metadata.rawPayload"), "true")
-                @Assert(req.getUrl().path, "/v1.0/publish/mypubsub/mytopic")
+                @Assert(req.url.queryForm.get("metadata.rawPayload"), "true")
+                @Assert(req.url.path, "/v1.0/publish/mypubsub/mytopic")
             }
             .build()
 
@@ -90,8 +90,8 @@ class PublishTest {
         let client = TestDaprHttpClientBuilder()
             .code(204)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.isEmpty())
-                @Assert(req.getUrl().path, "/v1.0/publish/mypubsub/mytopic")
+                @Assert(req.url.queryForm.isEmpty())
+                @Assert(req.url.path, "/v1.0/publish/mypubsub/mytopic")
             }
             .build()
 
@@ -103,8 +103,8 @@ class PublishTest {
         let client = TestDaprHttpClientBuilder()
             .code(204)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.get("metadata.rawPayload"), "true")
-                @Assert(req.getUrl().path, "/v1.0/publish/mypubsub/mytopic")
+                @Assert(req.url.queryForm.get("metadata.rawPayload"), "true")
+                @Assert(req.url.path, "/v1.0/publish/mypubsub/mytopic")
             }
             .build()
 
@@ -121,11 +121,9 @@ class PublishTest {
         let client = TestDaprHttpClientBuilder()
             .code(204)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.isEmpty())
-                @Assert(req.getUrl().path, "/v1.0/publish/mypubsub/mytopic")
-                let body = req.getBody().getOrThrow()
-                @Assert(body.contentType().getOrThrow().getType(), "application")
-                @Assert(body.contentType().getOrThrow().getSubtype(), "json")
+                @Assert(req.url.queryForm.isEmpty())
+                @Assert(req.url.path, "/v1.0/publish/mypubsub/mytopic")
+                @Assert(req.headers.getFirst("Content-Type"), ["application/json"])
             }
             .build()
 
@@ -139,11 +137,9 @@ class PublishTest {
         let client = TestDaprHttpClientBuilder()
             .code(204)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.get("metadata.rawPayload"), "true")
-                @Assert(req.getUrl().path, "/v1.0/publish/mypubsub/mytopic")
-                let body = req.getBody().getOrThrow()
-                @Assert(body.contentType().getOrThrow().getType(), "application")
-                @Assert(body.contentType().getOrThrow().getSubtype(), "json")
+                @Assert(req.url.queryForm.get("metadata.rawPayload"), "true")
+                @Assert(req.url.path, "/v1.0/publish/mypubsub/mytopic")
+                @Assert(req.headers.getFirst("Content-Type"), ["application/json"])
             }
             .build()
 
@@ -162,11 +158,9 @@ class PublishTest {
         let client = TestDaprHttpClientBuilder()
             .code(204)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.isEmpty())
-                @Assert(req.getUrl().path, "/v1.0/publish/mypubsub/mytopic")
-                let body = req.getBody().getOrThrow()
-                @Assert(body.contentType().getOrThrow().getType(), "application")
-                @Assert(body.contentType().getOrThrow().getSubtype(), "cloudevents+json")
+                @Assert(req.url.queryForm.isEmpty())
+                @Assert(req.url.path, "/v1.0/publish/mypubsub/mytopic")
+                @Assert(req.headers.getFirst("Content-Type"), "application/cloudevents+json")
             }
             .build()
 
@@ -182,11 +176,9 @@ class PublishTest {
         let client = TestDaprHttpClientBuilder()
             .code(204)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.get("metadata.rawPayload"), "true")
-                @Assert(req.getUrl().path, "/v1.0/publish/mypubsub/mytopic")
-                let body = req.getBody().getOrThrow()
-                @Assert(body.contentType().getOrThrow().getType(), "application")
-                @Assert(body.contentType().getOrThrow().getSubtype(), "cloudevents+json")
+                @Assert(req.url.queryForm.get("metadata.rawPayload"), "true")
+                @Assert(req.url.path, "/v1.0/publish/mypubsub/mytopic")
+                @Assert(req.headers.getFirst("Content-Type"), "application/cloudevents+json")
             }
             .build()
 

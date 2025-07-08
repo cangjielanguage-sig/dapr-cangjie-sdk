@@ -4,7 +4,7 @@ package dapr_cangjie_sdk.client.http
 public class DaprHttpClientBuilder {
     var apiHost: String = "localhost"
     var apiPort: Int32 = 3500
-    var client: HttpClient = HttpClient.builder().build()
+    var client: HttpClient = GingerHttpClient()
 
     public func host(host: String) {
         apiHost = host

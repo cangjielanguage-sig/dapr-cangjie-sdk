@@ -1,8 +1,9 @@
 package dapr_cangjie_sdk.client.http
 
-internal import serialization.serialization.*
-internal import encoding.url.*
-internal import encoding.json.*
-internal import httpclient4cj.*
+internal import std.io.*
+internal import std.collection.*
+internal import stdx.serialization.serialization.*
+internal import stdx.encoding.url.*
+internal import stdx.encoding.json.*
 internal import dapr_cangjie_sdk.client.*
 internal import dapr_cangjie_sdk.client.exception.*

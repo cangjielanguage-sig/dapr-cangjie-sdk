@@ -10,15 +10,16 @@ class InvokeTest {
             .ok()
             .json("{}")
             .request{ req =>
-                @Assert(req.getUrl().queryForm.get("queryArg1"), "v1")
-                @Assert(req.getUrl().queryForm.get("queryArg2"), "v2")
-                @Assert(req.getUrl().path, "/v1.0/invoke/test-service/method/test")
+                @Assert(req.url.queryForm.get("queryArg1"), "v1")
+                @Assert(req.url.queryForm.get("queryArg2"), "v2")
+                @Assert(req.url.path, "/v1.0/invoke/test-service/method/test")
             }
             .build()
 
-        client.invokeMethod("test-service", "test", Request
-            .builder().get().url("http://a/?queryArg1=v1&queryArg2=v2")
-            .build())       
+        client.invokeMethod("test-service", "test", HttpRequest(
+            method: Get,
+            url: URL.parse("http://a/?queryArg1=v1&queryArg2=v2")
+        ))
     }
 
     @TestCase
@@ -27,16 +28,17 @@ class InvokeTest {
             .ok()
             .json("{}")
             .request{ req =>
-                @Assert(req.getUrl().queryForm.get("queryArg1"), "v1")
-                @Assert(req.getUrl().queryForm.get("queryArg2"), "v2")
-                @Assert(req.getUrl().path, "/v1.0/invoke//method/test")
+                @Assert(req.url.queryForm.get("queryArg1"), "v1")
+                @Assert(req.url.queryForm.get("queryArg2"), "v2")
+                @Assert(req.url.path, "/v1.0/invoke//method/test")
             }
             .build()
 
         @AssertThrows[IllegalArgumentException]({
-            client.invokeMethod("", "test", Request
-                .builder().get().url("http://a/?queryArg1=v1&queryArg2=v2")
-                .build())       
+            client.invokeMethod("", "test", HttpRequest(
+                method: Get,
+                url: URL.parse("http://a/?queryArg1=v1&queryArg2=v2")
+            ))
         })
     }
 
@@ -46,16 +48,17 @@ class InvokeTest {
             .ok()
             .json("{}")
             .request{ req =>
-                @Assert(req.getUrl().queryForm.get("queryArg1"), "v1")
-                @Assert(req.getUrl().queryForm.get("queryArg2"), "v2")
-                @Assert(req.getUrl().path, "/v1.0/invoke/test-service/method/")
+                @Assert(req.url.queryForm.get("queryArg1"), "v1")
+                @Assert(req.url.queryForm.get("queryArg2"), "v2")
+                @Assert(req.url.path, "/v1.0/invoke/test-service/method/")
             }
             .build()
 
         @AssertThrows[IllegalArgumentException]({
-            client.invokeMethod("test-service", "", Request
-                .builder().get().url("http://a/?queryArg1=v1&queryArg2=v2")
-                .build())       
+            client.invokeMethod("test-service", "", HttpRequest(
+                method: Get,
+                url: URL.parse("http://a/?queryArg1=v1&queryArg2=v2")
+            ))
         })
     }
 }

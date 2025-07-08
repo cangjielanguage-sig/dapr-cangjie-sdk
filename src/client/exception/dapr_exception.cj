@@ -1,6 +1,6 @@
 package dapr_cangjie_sdk.client.exception
 
-import serialization.serialization.*
+import stdx.serialization.serialization.*
 
 public class DaprException <: Exception & Serializable<DaprException> {
     public DaprException(

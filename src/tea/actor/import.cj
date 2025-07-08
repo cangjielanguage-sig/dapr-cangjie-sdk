@@ -5,5 +5,5 @@ public import tea.*
 public import dapr_cangjie_sdk.actor.*
 public import dapr_cangjie_sdk.tea.client.*
 internal import std.console.*
-internal import serialization.serialization.*
-internal import encoding.json.*
+internal import stdx.serialization.serialization.*
+internal import stdx.encoding.json.*

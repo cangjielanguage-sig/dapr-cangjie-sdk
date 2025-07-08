@@ -10,8 +10,8 @@ class CryptoTest {
         let client = TestDaprHttpClientBuilder()
             .code(500)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.isEmpty())
-                @Assert(req.getUrl().path, "/v1.0-alpha1/crypto//encrypt")
+                @Assert(req.url.queryForm.isEmpty())
+                @Assert(req.url.path, "/v1.0-alpha1/crypto//encrypt")
             }
             .build()
 
@@ -33,8 +33,8 @@ class CryptoTest {
         let client = TestDaprHttpClientBuilder()
             .code(500)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.isEmpty())
-                @Assert(req.getUrl().path, "/v1.0-alpha1/crypto/cryptostore/encrypt")
+                @Assert(req.url.queryForm.isEmpty())
+                @Assert(req.url.path, "/v1.0-alpha1/crypto/cryptostore/encrypt")
             }
             .build()
 
@@ -62,8 +62,8 @@ class CryptoTest {
                 }
             """)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.isEmpty())
-                @Assert(req.getUrl().path, "/v1.0-alpha1/crypto/cryptostore/encrypt")
+                @Assert(req.url.queryForm.isEmpty())
+                @Assert(req.url.path, "/v1.0-alpha1/crypto/cryptostore/encrypt")
             }
             .build()
 
@@ -88,20 +88,20 @@ class CryptoTest {
             .code(200)
             .body("hello world")
             .request{ req =>
-                @Assert(req.getUrl().queryForm.isEmpty())
-                @Assert(req.getUrl().path, "/v1.0-alpha1/crypto/cryptostore/encrypt")
-                @Assert(req.getHeader("dapr-key-name"), "key")
-                @Assert(req.getHeader("dapr-key-wrap-algorithm"), "RSA-OAEP-256")
+                @Assert(req.url.queryForm.isEmpty())
+                @Assert(req.url.path, "/v1.0-alpha1/crypto/cryptostore/encrypt")
+                @Assert(req.headers.getFirst("dapr-key-name"), "key")
+                @Assert(req.headers.getFirst("dapr-key-wrap-algorithm"), "RSA-OAEP-256")
                 @Assert(
-                    req.getHeader("dapr-omit-decryption-key-name"),
+                    req.headers.getFirst("dapr-omit-decryption-key-name"),
                     "true"
                 )
                 @Assert(
-                    req.getHeader("dapr-decryption-key-name"),
+                    req.headers.getFirst("dapr-decryption-key-name"),
                     "name"
                 )
                 @Assert(
-                    req.getHeader("dapr-data-encryption-cipher"),
+                    req.headers.getFirst("dapr-data-encryption-cipher"),
                     "aes-gcm"
                 )
             }
@@ -123,8 +123,8 @@ class CryptoTest {
         let client = TestDaprHttpClientBuilder()
             .code(500)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.isEmpty())
-                @Assert(req.getUrl().path, "/v1.0-alpha1/crypto//decrypt")
+                @Assert(req.url.queryForm.isEmpty())
+                @Assert(req.url.path, "/v1.0-alpha1/crypto//decrypt")
             }
             .build()
 
@@ -138,8 +138,8 @@ class CryptoTest {
         let client = TestDaprHttpClientBuilder()
             .code(500)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.isEmpty())
-                @Assert(req.getUrl().path, "/v1.0-alpha1/crypto/cryptostore/decrypt")
+                @Assert(req.url.queryForm.isEmpty())
+                @Assert(req.url.path, "/v1.0-alpha1/crypto/cryptostore/decrypt")
             }
             .build()
 
@@ -159,8 +159,8 @@ class CryptoTest {
                 }
             """)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.isEmpty())
-                @Assert(req.getUrl().path, "/v1.0-alpha1/crypto/cryptostore/decrypt")
+                @Assert(req.url.queryForm.isEmpty())
+                @Assert(req.url.path, "/v1.0-alpha1/crypto/cryptostore/decrypt")
             }
             .build()
 
@@ -177,9 +177,9 @@ class CryptoTest {
             .code(200)
             .body("hello world")
             .request{ req =>
-                @Assert(req.getUrl().queryForm.isEmpty())
-                @Assert(req.getUrl().path, "/v1.0-alpha1/crypto/cryptostore/decrypt")
-                @Assert(req.getHeader("dapr-key-name"), "key")
+                @Assert(req.url.queryForm.isEmpty())
+                @Assert(req.url.path, "/v1.0-alpha1/crypto/cryptostore/decrypt")
+                @Assert(req.headers.getFirst("dapr-key-name"), "key")
             }
             .build()
 

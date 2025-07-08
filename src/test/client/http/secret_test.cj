@@ -15,9 +15,9 @@ class SecretTest {
             }
             """)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.get("metadata.m1"), "meta1")
-                @Assert(req.getUrl().queryForm.get("metadata.m2"), "meta2")
-                @Assert(req.getUrl().path, "/v1.0/secrets/teststore/k1")
+                @Assert(req.url.queryForm.get("metadata.m1"), "meta1")
+                @Assert(req.url.queryForm.get("metadata.m2"), "meta2")
+                @Assert(req.url.path, "/v1.0/secrets/teststore/k1")
             }
             .build()
 
@@ -38,8 +38,8 @@ class SecretTest {
             }
             """)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.isEmpty())
-                @Assert(req.getUrl().path, "/v1.0/secrets/teststore/k1")
+                @Assert(req.url.queryForm.isEmpty())
+                @Assert(req.url.path, "/v1.0/secrets/teststore/k1")
             }
             .build()
 
@@ -58,8 +58,8 @@ class SecretTest {
             }
             """)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.isEmpty())
-                @Assert(req.getUrl().path, "/v1.0/secrets/teststore/k1")
+                @Assert(req.url.queryForm.isEmpty())
+                @Assert(req.url.path, "/v1.0/secrets/teststore/k1")
             }
             .build()
 
@@ -72,8 +72,8 @@ class SecretTest {
     func getSecret_withoutStore() {
         let client = TestDaprHttpClientBuilder()
             .request{ req =>
-                @Assert(req.getUrl().queryForm.isEmpty())
-                @Assert(req.getUrl().path, "/v1.0/secrets//k1")
+                @Assert(req.url.queryForm.isEmpty())
+                @Assert(req.url.path, "/v1.0/secrets//k1")
             }
             .build()
 
@@ -86,8 +86,8 @@ class SecretTest {
     func getSecret_withoutKey() {
         let client = TestDaprHttpClientBuilder()
             .request{ req =>
-                @Assert(req.getUrl().queryForm.isEmpty())
-                @Assert(req.getUrl().path, "/v1.0/secrets/teststore/")
+                @Assert(req.url.queryForm.isEmpty())
+                @Assert(req.url.path, "/v1.0/secrets/teststore/")
             }
             .build()
 
@@ -130,9 +130,9 @@ class SecretTest {
             }
             """)
             .request{ req =>
-                @Assert(req.getUrl().queryForm.get("metadata.m1"), "meta1")
-                @Assert(req.getUrl().queryForm.get("metadata.m2"), "meta2")
-                @Assert(req.getUrl().path, "/v1.0/secrets/teststore/bulk")
+                @Assert(req.url.queryForm.get("metadata.m1"), "meta1")
+                @Assert(req.url.queryForm.get("metadata.m2"), "meta2")
+                @Assert(req.url.path, "/v1.0/secrets/teststore/bulk")
             }
             .build()
 
@@ -148,8 +148,8 @@ class SecretTest {
     func getBulkSecret_withoutStore() {
         let client = TestDaprHttpClientBuilder()
             .request{ req =>
-                @Assert(req.getUrl().queryForm.isEmpty())
-                @Assert(req.getUrl().path, "/v1.0/secrets//bulk")
+                @Assert(req.url.queryForm.isEmpty())
+                @Assert(req.url.path, "/v1.0/secrets//bulk")
             }
             .build()
 
