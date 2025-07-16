@@ -5,5 +5,4 @@ internal import dapr_cangjie_sdk.client.http.*
 internal import dapr_cangjie_sdk.tea.actor.*
 internal import dapr_cangjie_sdk.util.*
 internal import dapr_cangjie_sdk.test.test_util.*
-internal import ginger.*
 internal import std.unittest.*
