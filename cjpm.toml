@@ -1,5 +1,4 @@
 [dependencies]
-  ginger = { git = "https://gitcode.com/Cangjie-SIG/ginger.git" }
   tea = { git = "https://gitcode.com/yishengTH/tea.git", branch = "cj-1.0.0-no-warnings" }
 
 [package]
