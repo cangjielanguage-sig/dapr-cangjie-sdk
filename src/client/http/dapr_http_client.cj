@@ -912,7 +912,7 @@ public class DaprHttpClient <: DaprClient {
                 ("dapr-decryption-key-name", [encryptOptions.decryptionKeyName ?? ""]),
                 ("dapr-data-encryption-cipher", [encryptOptions.dataEncryptionCipher?.toString() ?? ""])
             ]),
-            body:  HttpRequestBody.from(buffer.bytes())
+            body: HttpRequestBody.from(buffer.bytes())
         ))
 
         return match (res.status) {
@@ -946,7 +946,7 @@ public class DaprHttpClient <: DaprClient {
                 ("Content-Type", ["application/octet-stream"]),
                 ("dapr-key-name", [keyName])
             ]),
-            body:  HttpRequestBody.fromJson(buffer.bytes())
+            body: HttpRequestBody.from(buffer.bytes())
         ))
         
         return match (res.status) {

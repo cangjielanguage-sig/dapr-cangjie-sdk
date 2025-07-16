@@ -71,7 +71,7 @@ public enum HttpMethod <: ToString & Parsable<HttpMethod> {
 public class HttpRequest {
     public HttpRequest(
         public var method!: HttpMethod,
-        public var url!: URL,
+        public var url!: URL = URL(scheme: "", hostName: "", path: ""),
         public var headers!: HttpHeaders = HttpHeaders(),
         public var body!: ?HttpRequestBody = None
     ) {}
