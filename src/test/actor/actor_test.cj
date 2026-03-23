@@ -35,19 +35,19 @@ private class LifeCycleTestActor <: AbstractActor {
 
     @ActorMethod
     public func test(): Unit {
-        called.append("func")
+        called.add("func")
     }
 
     protected override func onActivate() {
-        called.append("activate")
+        called.add("activate")
     }
 
     protected override func onDeactivate() {
-        called.append("deactivate")
+        called.add("deactivate")
     }
 
     protected override func onPreActorMethod(ctx: ActorMethodContext) {
-        called.append("pre-" + match (ctx) {
+        called.add("pre-" + match (ctx) {
             case ActorMethod(m) => "actor-${m}"
             case Reminder(m) => "reminder-${m}"
             case Timer(m) => "timer-${m}"
@@ -55,7 +55,7 @@ private class LifeCycleTestActor <: AbstractActor {
     }
 
     protected override func onPostActorMethod(ctx: ActorMethodContext) {
-        called.append("post-" + match (ctx) {
+        called.add("post-" + match (ctx) {
             case ActorMethod(m) => "actor-${m}"
             case Reminder(m) => "reminder-${m}"
             case Timer(m) => "timer-${m}"
